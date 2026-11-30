@@ -1,0 +1,136 @@
+schema_version: 1
+id: ocha-hdx
+name: Humanitarian Data Exchange (HDX)
+publisher:
+  name: UN OCHA Centre for Humanitarian Data
+  url: https://centre.humdata.org
+  type: intergovernmental
+homepage: https://data.humdata.org
+description: >-
+  An open CKAN catalog run by UN OCHA's Centre for Humanitarian Data, hosting about 27,600 datasets (2026-11-30) from
+  roughly 400 organisations (UN agencies, NGOs, governments, ACLED, IOM DTM, WFP, UNHCR, WHO, ...) on crises in about 250
+  locations: administrative boundaries (CODs), baseline population, 3W operational presence, humanitarian needs, IDPs
+  and refugees, food security (IPC) and food prices, conflict events, health and nutrition. Use it as a discovery
+  layer: search the keyless CKAN API, then check each dataset's own licence and source. Google Data Commons has only
+  national UN SDG and disaster series for these topics; HDX adds admin1/admin2 and site-level operational data
+  (about 12,100 datasets are flagged subnational) that Data Commons lacks. Catalog-only: no adapter or mirror here.
+domains: [humanitarian, global_health, international_development, statistics_aggregator]
+tags: [hdx, humdata, ocha, humanitarian, ckan, aggregator, catalog, idps, refugees, 3w, operational-presence, cod, administrative-boundaries, food-security, ipc, food-prices, conflict, acled, hxl, hapi, crisis, emergency]
+coverage:
+  geography: >-
+    Global, focused on countries with humanitarian operations; 253 HDX locations (countries, territories and a few
+    regions). Many datasets have admin1/admin2 or site/point detail.
+  countries: [AD, AE, AF, AG, AL, AM, AO, AR, AT, AU, AZ, BA, BB, BD, BE, BF, BG, BH, BI, BJ, BN, BO, BR, BS, BT, BW, BY, BZ, CA, CD, CF, CG, CH, CI, CL, CM, CN, CO, CR, CU, CV, CY, CZ, DE, DJ, DK, DM, DO, DZ, EC, EE, EG, ER, ES, ET, FI, FJ, FM, FR, GA, GB, GD, GE, GH, GM, GN, GQ, GR, GT, GW, GY, HN, HR, HT, HU, ID, IE, IL, IN, IQ, IR, IS, IT, JM, JO, JP, KE, KG, KH, KI, KM, KN, KP, KR, KW, KZ, LA, LB, LC, LI, LK, LR, LS, LT, LU, LV, LY, MA, MC, MD, ME, MG, MH, MK, ML, MM, MN, MR, MT, MU, MV, MW, MX, MY, MZ, NA, NE, NG, NI, NL, "NO", NP, NR, NZ, OM, PA, PE, PG, PH, PK, PL, PS, PT, PW, PY, QA, RO, RS, RU, RW, SA, SB, SC, SD, SE, SG, SI, SK, SL, SM, SN, SO, SR, SS, ST, SV, SY, SZ, TD, TG, TH, TJ, TL, TM, TN, TO, TR, TT, TV, TZ, UA, UG, US, UY, UZ, VC, VE, VN, VU, WS, XK, YE, ZA, ZM, ZW]
+  geographic_granularity: [nation, admin1, admin2, site, event, activity]
+  time_range:
+    start: "1990"
+    end: null
+    notes: Varies by dataset; most data is from the 2010s onward and many datasets are updated weekly to yearly. About 7,200 datasets are archived (kept but no longer maintained).
+  temporal_granularity: irregular
+  unit_of_observation: An HDX dataset (CKAN package) with one or more resources (files or links); row grain varies by dataset.
+access:
+  method: restricted
+  endpoints:
+    - url: https://data.humdata.org/api/3/action/package_search
+      description: >-
+        CKAN Action API search (keyless, JSON). Params: q (text), fq (Solr filter, e.g. groups:som for Somalia by
+        lowercase ISO3, organization:<org-name>, license_id:cc-by, res_format:CSV, subnational:1, archived:false),
+        rows/start for paging, sort=metadata_modified desc, facet.field=["license_id"].
+    - url: https://data.humdata.org/api/3/action/package_show
+      description: >-
+        One dataset by id or name (?id=<name>): license_id/license_title, dataset_source, methodology, caveats,
+        dataset_date, data_update_frequency, and resources[] with download URLs (often on third-party hosts) and formats.
+    - url: https://hapi.humdata.org/api/v2/
+      description: >-
+        HDX HAPI: standardised humanitarian indicators (needs, IDPs, refugees, returnees, operational presence,
+        funding, conflict events, national risk, food security, food prices, poverty, baseline population, rainfall)
+        by location/admin1/admin2. Every request needs an app_identifier (base64 of an application name and email).
+  formats: [json, csv, xlsx, geojson, shp]
+  rate_limits: None published for the CKAN API; HAPI returns at most 10,000 records per request (paginate with offset).
+  auth: none
+  restricted_reason: >-
+    Discovery/aggregator entry: HDX is a catalog of ~27,600 datasets from hundreds of contributors, each with its own
+    licence (CC BY, CC BY-IGO, ODbL, CC BY-SA, public domain, or "Other"), format and host, so this server has no
+    adapter or mirror for HDX as a whole. Search HDX's keyless CKAN API and fetch from the dataset's resources
+    after checking its licence. HDX HAPI requires an app_identifier.
+  notes: >-
+    How to use it. (1) Search: GET https://data.humdata.org/api/3/action/package_search?q=cholera&fq=groups:som&rows=20
+    (groups are lowercase ISO3 codes; list them with /api/3/action/group_list; organisations with organization_list).
+    (2) Inspect: /api/3/action/package_show?id=<name> and read license_id, dataset_source, methodology, caveats and
+    dataset_date. (3) Download: each resource's `url` (many are HDX-hosted at data.humdata.org/dataset/<id>/resource/...,
+    others point to the contributor's own server). Many tabular resources carry HXL hashtags (#adm1+code,
+    #affected+idps) in their second row. (4) For standardised cross-country tables use HDX HAPI
+    (https://hdx-hapi.readthedocs.io), generating an app_identifier from your own application name and email at
+    /api/v2/encode_app_identifier. HDX web pages (including the Terms of Service) serve an AWS WAF JavaScript challenge
+    to scripts; the /api/3 endpoints do not.
+update:
+  cadence: continuous
+  expected_lag: Varies by dataset; contributors update on their own schedules (see each dataset's data_update_frequency).
+change_detection:
+  method: none
+  poll_interval_days: 90
+  notes: Catalog-only aggregator entry; individual HDX datasets change constantly and are not tracked here.
+license:
+  name: Varies by dataset (CC BY, CC BY-IGO, ODC-ODbL, CC BY-SA, ODC-BY, PDDL, CC0/public domain, multiple, or "Other")
+  spdx: null
+  url: https://data.humdata.org/about/terms
+  redistribution: link_only
+  commercial_use: unclear
+  attribution: >-
+    Cite the dataset's contributing organisation and dataset_source as given on its HDX page, then "via the
+    Humanitarian Data Exchange (HDX), UN OCHA, https://data.humdata.org/dataset/<name>".
+  evidence: evidence/licenses/ocha-hdx/
+  checked_at: "2026-11-30"
+key_variables:
+  - name: name
+    label: Dataset name
+    definition: Stable CKAN slug for the dataset (use with package_show and in https://data.humdata.org/dataset/<name>).
+  - name: license_id
+    label: Licence
+    definition: Per-dataset licence id (cc-by, cc-by-igo, hdx-odc-odbl, cc-by-sa, hdx-odc-by, hdx-pddl, other-pd-nr, hdx-multi, hdx-other, plus some free-text ids); license_title gives the name.
+  - name: groups
+    label: Locations
+    definition: Locations covered, as HDX groups named by lowercase ISO3 code (e.g. som, cod).
+  - name: organization
+    label: Contributor
+    definition: HDX organisation that maintains the dataset (e.g. iom, unhcr, wfp, acled); dataset_source names the original data producer.
+  - name: dataset_date
+    label: Reference period
+    definition: Solr date range of the data, e.g. "[2023-01-02T00:00:00 TO *]".
+  - name: subnational
+    label: Subnational flag
+    definition: "1 if the dataset has data below national level (admin1/admin2/site)."
+  - name: resources
+    label: Resources
+    definition: Files or links in the dataset, each with url, format, name and last_modified.
+caveats:
+  - >-
+    Licences vary per dataset and HDX's own Terms of Service page could not be read by script (WAF challenge), so this
+    entry is link_only. Check each dataset's license_id before reuse: on 2026-11-30 about 37% were CC BY, 15% CC BY-IGO,
+    14% ODbL (share-alike), 9% CC BY-SA, 20% "Other" (terms in the dataset description, sometimes restrictive or
+    non-commercial) and a handful CC BY-NC.
+  - >-
+    HDX is a host, not a producer: quality, methodology and definitions are the contributor's. Read each dataset's
+    methodology, caveats and dataset_source fields, and cite the original organisation.
+  - >-
+    Datasets on the same topic from different contributors (e.g. IDP counts from IOM DTM vs. a cluster or government)
+    often disagree because of different methods, dates and geographic units. Do not combine them without checking.
+  - >-
+    Administrative boundaries and p-codes change over time; join admin1/admin2 data on p-codes using the COD boundary
+    version that matches the data's date, not on names.
+  - >-
+    Many datasets are archived (~7,200) or stale; check dataset_date, last_modified and data_update_frequency. About
+    100 are "HDX Connect" metadata-only entries whose data must be requested from the contributor.
+  - >-
+    Resource URLs often point to third-party hosts (ArcGIS, contributor sites) that may change or require login; HDX
+    does not guarantee their availability.
+  - >-
+    Some humanitarian data is sensitive (e.g. site-level locations of displaced people); follow the contributor's terms
+    and the OCHA Data Responsibility Guidelines, and do not try to re-identify individuals.
+related: [data-commons]
+status: healthy
+status_reason: Catalog-only discovery entry for the HDX CKAN catalog (per-dataset licences; no adapter or mirror).
+status_since: "2026-11-30"
+last_verified: "2026-11-30"
+adapter: null
+adapter_version: null

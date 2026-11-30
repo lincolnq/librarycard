@@ -1,0 +1,527 @@
+URL: https://www.healthdata.org/explore-gbd-2023-study-estimates-claude
+Final-URL: https://www.healthdata.org/explore-gbd-2023-study-estimates-claude
+Retrieved: 2026-11-30T21:07:29+00:00
+HTTP-Status: 200
+Raw-SHA256: ba707cf4f933e70a4abd46083e39236c102aee9b4903b240c6c5631f524b2a26
+Raw-Bytes: 164273
+---
+Skip to main content
+
+ Institute for Health Metrics and Evaluation
+
+ Contact us 
+
+ Research library 
+
+ Data catalog 
+
+ Give now 
+
+ English
+
+ English 
+ Spanish 
+
+ Main navigation
+
+ Research and analysis
+
+ Close 
+
+ Research and analysis overview
+
+ Health topics
+
+ 21st century threats to health
+
+ Air pollution
+
+ Alcohol use
+
+ Antimicrobial resistance (AMR)
+
+ Burden of Proof
+
+ Child health
+
+ All topics
+
+ English
+
+ English 
+ Spanish 
+
+ Global Burden of Disease (GBD) study
+
+ GBD home
+
+ GBD Collaborator Network
+
+ GBD Learning Center
+
+ English
+
+ English 
+ Spanish 
+
+ Health by location
+
+ Country profiles
+
+ US health
+
+ English
+
+ English 
+ Spanish 
+
+ Health policy and planning
+
+ Health financing
+
+ Health forecasting
+
+ Program and policy evaluations
+
+ Population
+
+ English
+
+ English 
+ Spanish 
+
+ Program in Cardiovascular Health Metrics
+
+ Explore all publications
+
+ English
+
+ English 
+ Spanish 
+
+ Data tools and practices
+
+ Close 
+
+ Data tools and practices overview
+
+ Explore our data tools
+
+ Explore GBD 2023 study estimates with Claude
+
+ Data sources catalog
+
+ Interactive data visuals
+
+ Verbal autopsy tool
+
+ English
+
+ English 
+ Spanish 
+
+ Data practices
+
+ Data access
+
+ Data transparency
+
+ Data use agreement
+
+ How we collect data
+
+ Terms and conditions
+
+ English
+
+ English 
+ Spanish 
+
+ Data for the private sector
+
+ English
+
+ English 
+ Spanish 
+
+ News and events
+
+ Close 
+
+ Newsroom
+
+ Blog
+
+ Media
+
+ News releases
+
+ IHME in the news
+
+ Global Health Insights Podcast
+
+ Videos
+
+ Events
+
+ English
+
+ English 
+ Spanish 
+
+ English
+
+ English 
+ Spanish 
+
+ About us
+
+ Close 
+
+ About IHME
+
+ Who we are
+
+ Vision, mission, values, and principles
+
+ Our people
+
+ Governance
+
+ English
+
+ English 
+ Spanish 
+
+ Work with us
+
+ Careers
+
+ Benefits
+
+ How we hire
+
+ Job openings
+
+ English
+
+ English 
+ Spanish 
+
+ Awarding innovative research
+
+ GBD Emerging Researcher
+
+ Roux Prize
+
+ English
+
+ English 
+ Spanish 
+
+ Partnerships
+
+ Contact us
+
+ Give now
+
+ English
+
+ English 
+ Spanish 
+
+ English
+
+ English 
+ Spanish 
+
+ Search 
+
+ Menu 
+
+ Explore GBD 2023 study estimates with Claude
+
+ Ask anything about the world’s health, in plain language 
+ The GBD 2023 MCP connects Claude to IHME’s published Global Burden of Disease estimates, giving you the most comprehensive picture of population health. Every number comes straight from GBD results: no modeling, no adjustment, no generated values.
+ Free for non-commercial use · Answers optimized for 17 languages 
+ Topics on this page: What you can explore | Getting started | Ready-made profiles to try | Languages | See the MCP in action | Frequently asked questions   
+
+ What you can explore
+
+ Burden : deaths, DALYs, YLLs, and YLDs for any cause, location, or year
+ Risk factors : the diseases a risk drives, plus exposure (SEVs) and attributable burden (PAFs)
+ Mortality & longevity : life expectancy, healthy life expectancy (HALE), child mortality, population, and fertility
+ Comparisons : across locations, causes, risks, age groups, sexes, or time
+ Development context : how a location compares to what’s expected for its Socio-demographic Index (SDI)
+ Detailed data : injuries, impairments (e.g., anemia, vision loss), and the pathogens behind syndromic causes such as diarrhea, respiratory infections, and meningitis
+ Detailed methods:  across all GBD estimates
+ Watch the tutorial 
+
+ Getting started
+
+ Note for GBD Collaborators: These steps are for the public IHME GBD Connector. Please keep using the instructions you were sent to access the Collaborator version, and don’t connect through Settings → Connectors as described below. The FAQs on this page do apply to you, though. 
+ You’ll need a Claude account (any plan) and a free IHME account. You can create the IHME account when you connect. 
+ In Claude, look for “Connectors” (displays vary across users/accounts), often available via “Settings” or “Customize,” search for IHME GBD , and click Connect .  
+ On a Claude Team or Enterprise plan and can’t find IHME GBD? Your organization’s admin may need to enable it.  
+ At this time, the IHME GBD connector works only in Claude. 
+ For more detailed instructions, please refer to the FAQ on this page, titled “ How to connect to the IHME GBD connector . ” 
+ Watch the installation tutorial 
+
+ Ready-made profiles to try
+
+ Ask for a complete, narrative-style overview (for a location, a disease, or a risk factor) and get burden, trends, geography, and comparisons assembled into one report with tables, charts, and maps. Just ask Claude in plain language, for example, “Please generate a Disease Profile for diabetes in Algeria.” 
+ Available profiles include:
+ Location Profile* : a full overview of one place: current burden, trends since 2000, top risks, and how it compares to development-level (SDI) peers.
+ Location Children Profile : a side-by-side comparison of the sub-locations within a larger one (states/provinces within a country, or countries within a region).
+ Disease Profile : a deep dive on one cause: its global scale, where it’s concentrated, its trend over time, and what’s driving it.
+ Disease Children Profile : a comparison of the sub-causes within a parent disease group (for example, breaking cardiovascular disease into its components).
+ Risk and Outcome Profile : traces a single risk factor to the causes it drives, where the attributable burden concentrates, how much could be averted if the risk were eliminated, and how it’s trending.
+ *Subnational profiles are available for the 17 countries estimated at that level in GBD 2023.
+
+ Languages
+
+ The GBD MCP is optimized for Amharic, Arabic, Chinese (Simplified), English, French, German, Indonesian, Italian, Japanese, Korean, Norwegian, Polish, Portuguese, Russian, Spanish, Swedish, and Urdu. If you ask in a language outside this set, you’ll still get an accurate answer, but disease and location names may appear in English. 
+ GBD MCP privacy statement 
+
+ See the MCP in action
+
+ Transcript
+ We are excited to release a new way to explore GBD results through Claude.
+ The GBD 2023 MCP connects Claude to IHME’s published Global Burden of Disease estimates, giving you the most comprehensive picture of population health.
+ Here’s a demo of how the MCP works in Claude.
+ Conversation 1: Nigeria
+ Question: What is life expectancy in Nigeria?
+ Answer: Life expectancy in Nigeria was 64.5 years in 2023 (65.9 for women and 63.1 for men), shown as three colored number cards.
+ Question: Has it improved since 2000?
+ Answer: It rose from 52.9 years in 2000 to 64.5 in 2023, with a dip in 2020. A line chart shows women, men, and both sexes rising together.
+ Question: What are people dying from?
+ Answer: A table of the 10 leading causes of death in 2023. Malaria (216,719 deaths) and neonatal disorders (201,141) led, followed by lower respiratory infections and HIV/AIDS.
+ Question: Which of those causes have changed the most since 2000?
+ Answer: A slope chart compares age-standardized death rates in 2000 and 2023. Diarrheal death rates fell 81% and tuberculosis, 74%. Ischemic heart disease now ranks first.
+ Question: How has child mortality changed?
+ Answer: Under-5 mortality fell 59% from 209.3 to 85.6 deaths per 1,000 live births between 1990 and 2023. A line chart from the MCP’s Nigeria profile shows the steady decline.
+ Question: What risk factors are behind this burden?
+ Answer: A bar chart of risk factors. Child and maternal malnutrition is linked to 26.9% of all DALYs, about three times the next risk, air pollution (9.0%).
+ Question: Show me malaria deaths across Nigeria’s states on a map.
+ Answer: A color-coded map of malaria death rates across Nigeria’s 36 states and the Federal Capital Territory (FCT). The highest rates are in the south: Imo, Abia, and Rivers.
+ Question: Is that higher or lower than expected for Nigeria’s level of development?
+ Answer: Nigeria’s life expectancy is 4.2 years lower than expected for its development level (SDI): 5.5 years lower for women and 3.2 for men. A dot chart compares actual and expected values.
+ Question: Create a full health profile for Nigeria.
+ Answer: Claude builds a full Nigeria health profile covering causes of death, risk factors, child mortality, development comparisons, and pathogens, 2000 to 2023.
+ Conversation 2: Young people’s health
+ Question: What does DALY mean?
+ Answer: One DALY is one lost year of healthy life – the sum of years of life lost to early death (YLLs) and years lived with disability (YLDs).
+ Question: What causes the most DALYs among young people aged 10 to 24?
+ Answer: A bar chart for ages 10 to 24 worldwide. Road injuries lead (19.0 million DALYs), closely followed by anxiety (18.3 million), and depression (13.7 million).
+ Question: How is that different for young women and young men?
+ Answer: Paired bars compare young women and men. Road injuries and self-harm weigh more on young men. Anxiety, depression, headaches, and iron deficiency weigh more on young women.
+ Question: Has depression among young people changed since 1990?
+ Answer: A line chart from 1990 to 2023. The depression DALY rate among 10- to 24-year-olds rose 38%, with a sharp jump in 2020, and is consistently higher for young women.
+ Question: What pathogens cause diarrheal deaths in children under 5 in sub-Saharan Africa?
+ Answer: A bar chart of pathogens. Rotavirus is linked to about 44% of these deaths (102,441), then Shigella (27%), and adenovirus (23%). Shares exceed 100% because of co-infection.
+ Conversation 3: Risks, methods, and languages
+ Question: Which risk factors cause the most deaths worldwide?
+ Answer: A bar chart of global risk factors. High blood pressure is linked to nearly 11 million deaths, (18.3%), followed by air pollution, tobacco, and dietary risks.
+ Question: Where is high blood pressure hitting hardest? Show me a map.
+ Answer: A world map of deaths linked to high blood pressure. Age-standardized rates are highest in Nauru, Tuvalu, Egypt, the Marshall Islands, and Solomon Islands.
+ Question: Which diseases does high blood pressure cause?
+ Answer: A bar chart of outcomes. Ischemic heart disease (4.82 million deaths), stroke (4.06 million), hypertensive heart disease (1.48 million), and chronic kidney disease (0.46 million).
+ Question: What would happen to DALYs in India if tobacco use were eliminated?
+ Answer: About 31.4 million DALYs in India were attributable to tobacco in 2023, 23.5 million among men and 8.0 million among women. This is steady-state attribution, not a first-year forecast.
+ Question: How does GBD 2023 estimate maternal mortality?
+ Answer: Cited passages from the GBD 2023 causes of death methods appendix – data sources, the CODEm model for ages 10 to 54, covariates tested, and adjustments, each with its page number.
+ Question (asked in Portuguese): What are the leading causes of death in Brazil?
+ Answer (in Portuguese): A bar chart of Brazil’s top causes of death in 2023. Ischemic heart disease leads (158,100 deaths), followed by stroke, lower respiratory infections, Alzheimer’s, and diabetes.
+ Thank you for watching. Add the GBD 2023 connector in Claude and start exploring GBD 2023 results today.
+
+ Frequently asked questions
+
+ What is the GBD 2023 MCP?
+
+ The GBD 2023 model context protocol (MCP) is a connector that lets you ask Claude, an AI assistant developed by Anthropic, questions about GBD 2023 estimates for any country, region, cause, or risk. An MCP is a standard way of connecting Claude to an outside data source. Rather than relying on what it learned during training, Claude uses the connector to look up the actual GBD 2023 numbers from IHME’s database, so the answer you get is pulled directly from real GBD estimates.
+ The connector can also generate ready-made profiles (for a location, a cause, or a risk factor) complete with tables, charts, and maps, all from a natural-language request.
+ The GBD 2023 MCP works only within Claude (claude.ai and the Claude apps). It is not available on other AI assistants or platforms. 
+
+ Do I need a paid Claude account?
+
+ No. You can use the connector on a free Claude account. Larger requests (full profiles, maps, or multi-country comparisons) use more of your message allowance than a simple lookup and can reach free-tier limits faster. If you plan to use it regularly, a paid account gives you more room to work. 
+
+ How to connect to the IHME GBD connector
+
+ Note for GBD Collaborators: These steps don’t apply to you. Instead, use the instructions you were sent for the Collaborator version. 
+ Ask Claude questions about the Global Burden of Disease (GBD) 2023 in plain language, such as causes of death, DALYs, risk factors, life expectancy, and Socio-demographic Index (SDI). Claude answers from IHME’s official estimates.
+ What you need 
+ A Claude account on any plan (Free, Pro, Max, Team or Enterprise).
+ A free IHME account. If you don’t have one, you'll create it while you connect. Allow about 5 minutes and have access to your email inbox.
+ Claude Desktop or Claude on the web
+ Watch the installation tutorial 
+ Step 1.  Find the IHME GBD connector
+ Look for “Connectors” (displays vary across users/accounts), often available via “Settings” or “Customize.” 
+ Click the Discover tab, type IHME GBD in the search box and press Enter .
+
+ Search for IHME GBD on the Discover tab. 
+ Step 2.  Open the connector and click Connect to Claude
+ Click IHME GBD in the results (or the + button next to it). On the connector page, click Connect to Claude .
+
+ The IHME GBD connector page. 
+ Step 3.  Sign in to IHME, or register
+ An IHME sign-in page opens.
+
+ The IHME sign-in page. New users click Register. 
+ Have an IHME account?  Enter your email and password and click Sign in .
+ New to IHME?  Click Register and fill in the form: Enter your email and click Send code to email . Enter the code from your inbox to confirm your address.
+ Choose a password of 8–16 characters using at least 3 of: lowercase letters, uppercase letters, numbers, symbols.
+ Add your name, country of residence, and organization or employer.
+ Tell us who you’re using the data on behalf of and for what purpose.
+ Click Register .
+
+ Registration is required.  You won’t be connected until you have signed in with an IHME account.
+ Step 4.  Return to Claude
+ After you sign in, you’re sent back to Claude. In Claude Desktop, you may see “Finish connecting a connector?” . This is expected because you started the connection yourself: click Continue connecting .
+
+ Click Continue connecting to finish. 
+ Step 5.  Check that the connector is on
+ Start a new chat. Click the + button at the bottom left of the message box, then Connectors . Make sure IHME GBD is switched on.
+ Step 6.  Ask a question
+ Try one of these:
+ What are the top causes of death in Nigeria?
+ How has life expectancy in China changed over time?
+ Which risk factors drive the most cardiovascular disease in Latin America?
+ Compare child mortality across India’s states.
+ If your sign-in expires
+ If IHME GBD shows Sign-in expired or a warning icon (⚠), go to the connector page from Step 1 and click Reconnect . Sign in to IHME again.
+ Team and Enterprise plans
+ If you can’t find IHME GBD, your organization’s admin may need to enable it. An Owner or Primary Owner can add it from:
+ Organization settings → Connectors → Browse connectors → IHME GBD → Add to your team. 
+ Each member then connects and signs in with their own IHME account, following the steps described in the preceding sections.
+ Claude Code
+ Use one of these options. Using both adds the connector twice.
+ Option A:  If you sign in to Claude Code with the same Claude account, the connector appears automatically. Run /mcp and sign in.
+ Option B:  Add it directly:
+ claude mcp add --transport http ihme-gbd https://gbdmcp.healthdata.org/mcp 
+ Then run /mcp and choose Authenticate .
+
+ How do I use it?
+
+ The best way to use the GBD 2023 MCP is to treat it like a conversation with a knowledgeable colleague. You don’t need special commands or exact phrasing. Just ask Claude questions naturally. For example: “How does life expectancy in Kenya compare to its neighbors?” 
+ If an answer doesn’t meet your expectations, you don’t need to start over. Ask a follow-up question. You can ask Claude to narrow its focus, broaden it, or look at the topic differently. It will re-query the GBD data as needed. Refining through follow-up questions is a normal and expected part of using the tool.
+ When you get an answer, read it carefully, then continue the conversation: ask for more detail, ask for the information to be broken down differently, question a number that looks off, ask why a result came out the way it did, or request a visual. Claude may sometimes make mistakes; if that happens, ask it to check its own work or look at the estimate again. 
+
+ What topics can I ask about?
+
+ You can ask about a single location or compare many, look at a snapshot in time or how something has changed over decades, and move from a broad overview down to a specific cause, risk, or age group. The connector covers the full range of GBD 2023 estimates:
+ Fatal and non-fatal burden: deaths, DALYs, YLLs, and YLDs
+ Risk factor analysis: deaths, DALYs, YLLs, YLDs, summary exposure values (SEVs), and population attributable fractions (PAFs)
+ Mortality, life expectancy, and healthy life expectancy (HALE) 
+ Population and fertility 
+ Comparisons across age groups, locations, causes, or risks
+ Development context: how a location’s health compares to what’s expected for its Socio-demographic Index (SDI)
+ More detailed data: injuries, impairments (e.g., anemia, vision loss), and etiologies (the pathogens behind syndromic causes like diarrhea, respiratory infections, or meningitis) 
+
+ Which countries support subnational (state/province/territory-level) profiles?
+
+ Subnational profiles are available for the 17 countries estimated at that level in GBD 2023: Brazil, Ethiopia, India, Indonesia, Iran, Italy, Japan, Kenya, Mexico, Nigeria, Norway, Pakistan, Philippines, Poland, South Africa, the UK, and the USA. 
+
+ How do I know if an answer came from GBD data or from Claude's general knowledge?
+
+ Every successful data-returning response includes an “IHME Global Burden of Disease 2023” citation. When you see that citation, the estimate was pulled directly from the connector. Look for the tool-call indicator that appears when the connector is used. By default, the raw results stay collapsed, and you can click the tool-call header to expand them and see the citation for the underlying source.
+ For topics that aren’t modeled in GBD (for example, a condition GBD doesn’t track as a distinct cause), Claude may draw on general knowledge instead, and it will typically say so. If you’re unsure, just ask Claude which source an answer came from. For anything you plan to cite or publish, we recommend confirming the connector was used. If Claude isn’t automatically including the citation in its written answer, you can ask it to do so. 
+
+ What should I do if an answer seems wrong or incomplete?
+
+ Ask Claude to double-check its own work, re-examine the estimate, break the answer down differently, or explain why a result came out the way it did. Narrowing, broadening, or challenging a number is a normal part of using the tool well. If you find what looks like a genuine discrepancy – where the data doesn’t match what’s shown in GBD Compare or the GBD Results Tool , defer to the data found in GBD Compare or the GBD Results Tool.
+
+ Should I use this instead of GBD Compare, the Results Tool, or other VizHub tools? 
+
+ Think of the MCP as a fast, conversational front-end for exploring GBD data. It’s great for scoping a question, generating a first draft, or building a summary. It’s a complement to the existing tools, not a replacement: turn to GBD Compare for canonical interactive visualizations, and the GBD Results Tool for downloading large datasets for offline use.
+
+ Does IHME have access to my chat conversation?
+
+ No, IHME does not have access to the questions you ask. To measure performance and quality, our system logs which MCP tools are called and how quickly they respond, but not your conversations. For example, if you ask, “Which locations have the highest blood pressure burden?” no one can see that question; our logs record only that the relevant tool was called and how long it took.
+
+ Why does the connector keep asking for my permission?
+
+ By default, Claude asks for your approval before a connector takes an action. This is a built-in safety feature, not a bug. You can adjust how often you’re prompted in your connector settings within Claude:
+ Ask every time : Claude checks with you before each action (the default).
+ Allow for this chat / Always allow : Claude proceeds with connector actions without asking, for the current conversation or going forward. 
+
+ How do I cite the MCP in my research?
+
+ If you intend to publish your work, cite any MCP-provided GBD results the way you would normally cite GBD 2023 estimates. You are responsible for reviewing your target journal’s AI guidelines and ensuring compliance before you submit.
+
+ How can I learn more about MCPs?
+
+ For a deeper dive into MCPs, Anthropic's Claude Academy offers a free Introduction to Model Context Protocol course.
+ Learn more 
+
+ Subscribe to our newsletter
+
+ Email Address 
+
+ Institute for Health Metrics and Evaluation
+
+ Hans Rosling Center for Population Health 
+ 3980 15th Ave NE ,  Seattle   WA   98195  
+ UW Campus Box #351615 
+ Phone: +1 (206) 897-2800  
+Fax: +1 (206) 897-2899 
+
+ Twitter 
+
+ LinkedIn 
+
+ YouTube 
+
+ Facebook 
+
+ Bluesky 
+
+ Send comments via email 
+
+ Most popular pages
+
+ Global Burden of Disease (GBD) 
+
+ Interactive data visuals 
+
+ Country profiles 
+
+ Data access 
+
+ GBD Collaborator Network 
+
+ GBD Results 
+
+ Announcing the GBD Fellowship 
+
+ Roux Prize 2026 Recipient: Dr. Emmanuella Amoako 
+
+ Explore GBD 2023 study estimates with Claude 
+
+ Global Burden of Disease 2023: Findings from the GBD 2023 study 
+
+ Datos visuales interactivos 
+
+ GBD Compare 
+
+ 21st century threats to health 
+
+ Data sources 
+
+ About us
+
+ Awards 
+
+ Careers 
+
+ Contact us 
+
+ Mission and vision 
+
+ Our history 
+
+ Our people 
+
+ Privacy policy 
+
+ Terms and conditions

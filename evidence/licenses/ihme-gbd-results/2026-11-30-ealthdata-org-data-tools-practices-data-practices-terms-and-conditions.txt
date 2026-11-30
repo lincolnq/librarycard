@@ -1,0 +1,329 @@
+URL: https://www.healthdata.org/data-tools-practices/data-practices/terms-and-conditions
+Final-URL: https://www.healthdata.org/data-tools-practices/data-practices/terms-and-conditions
+Retrieved: 2026-11-30T21:07:27+00:00
+HTTP-Status: 200
+Raw-SHA256: 4f5159617a3ed6885196fc749ccab0a68d4fccc919e401fd6bcf534f50e5ad8c
+Raw-Bytes: 120710
+---
+Skip to main content
+
+ Institute for Health Metrics and Evaluation
+
+ Contact us 
+
+ Research library 
+
+ Data catalog 
+
+ Give now 
+
+ English
+
+ English 
+ Spanish 
+
+ Main navigation
+
+ Research and analysis
+
+ Close 
+
+ Research and analysis overview
+
+ Health topics
+
+ 21st century threats to health
+
+ Air pollution
+
+ Alcohol use
+
+ Antimicrobial resistance (AMR)
+
+ Burden of Proof
+
+ Child health
+
+ All topics
+
+ English
+
+ English 
+ Spanish 
+
+ Global Burden of Disease (GBD) study
+
+ GBD home
+
+ GBD Collaborator Network
+
+ GBD Learning Center
+
+ English
+
+ English 
+ Spanish 
+
+ Health by location
+
+ Country profiles
+
+ US health
+
+ English
+
+ English 
+ Spanish 
+
+ Health policy and planning
+
+ Health financing
+
+ Health forecasting
+
+ Program and policy evaluations
+
+ Population
+
+ English
+
+ English 
+ Spanish 
+
+ Program in Cardiovascular Health Metrics
+
+ Explore all publications
+
+ English
+
+ English 
+ Spanish 
+
+ Data tools and practices
+
+ Close 
+
+ Data tools and practices overview
+
+ Explore our data tools
+
+ Explore GBD 2023 study estimates with Claude
+
+ Data sources catalog
+
+ Interactive data visuals
+
+ Verbal autopsy tool
+
+ English
+
+ English 
+ Spanish 
+
+ Data practices
+
+ Data access
+
+ Data transparency
+
+ Data use agreement
+
+ How we collect data
+
+ Terms and conditions
+
+ English
+
+ English 
+ Spanish 
+
+ Data for the private sector
+
+ English
+
+ English 
+ Spanish 
+
+ News and events
+
+ Close 
+
+ Newsroom
+
+ Blog
+
+ Media
+
+ News releases
+
+ IHME in the news
+
+ Global Health Insights Podcast
+
+ Videos
+
+ Events
+
+ English
+
+ English 
+ Spanish 
+
+ English
+
+ English 
+ Spanish 
+
+ About us
+
+ Close 
+
+ About IHME
+
+ Who we are
+
+ Vision, mission, values, and principles
+
+ Our people
+
+ Governance
+
+ English
+
+ English 
+ Spanish 
+
+ Work with us
+
+ Careers
+
+ Benefits
+
+ How we hire
+
+ Job openings
+
+ English
+
+ English 
+ Spanish 
+
+ Awarding innovative research
+
+ GBD Emerging Researcher
+
+ Roux Prize
+
+ English
+
+ English 
+ Spanish 
+
+ Partnerships
+
+ Contact us
+
+ Give now
+
+ English
+
+ English 
+ Spanish 
+
+ English
+
+ English 
+ Spanish 
+
+ Search 
+
+ Menu 
+
+ Breadcrumb
+
+ Home 
+
+ Data tools and practices 
+
+ Data practices 
+
+ Terms and conditions
+
+ Terms and conditions of use
+ IHME follows the University of Washington’s website terms and conditions: washington.edu/online/terms/ .
+ Commercial organizations wishing to acquire a license to access and download IHME data should contact  [email protected] .
+ For non-commercial users of IHME websites, including all pages and datasets found on the healthdata.org, vizhub.healthdata.org, and ghdx.healthdata.org domains, the following constitute prior written permission, as required under Section 7 of the University of Washington’s Website Terms and Conditions of Use.
+ Text, graphs, and screenshots of the visualizations on IHME Websites can be copied and redistributed with proper attribution by non-commercial users via a Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International License ( creativecommons.org/licenses/by-nc-nd/4.0/ ).
+ Data made available for download on IHME Websites can be used, shared, modified, or built upon by non-commercial users in accordance with the  IHME FREE-OF-CHARGE NON-COMMERCIAL USER AGREEMENT .
+
+ Subscribe to our newsletter
+
+ Email Address 
+
+ Institute for Health Metrics and Evaluation
+
+ Hans Rosling Center for Population Health 
+ 3980 15th Ave NE ,  Seattle   WA   98195  
+ UW Campus Box #351615 
+ Phone: +1 (206) 897-2800  
+Fax: +1 (206) 897-2899 
+
+ Twitter 
+
+ LinkedIn 
+
+ YouTube 
+
+ Facebook 
+
+ Bluesky 
+
+ Send comments via email 
+
+ Most popular pages
+
+ Global Burden of Disease (GBD) 
+
+ Interactive data visuals 
+
+ Country profiles 
+
+ Data access 
+
+ GBD Collaborator Network 
+
+ GBD Results 
+
+ Announcing the GBD Fellowship 
+
+ Roux Prize 2026 Recipient: Dr. Emmanuella Amoako 
+
+ Explore GBD 2023 study estimates with Claude 
+
+ Global Burden of Disease 2023: Findings from the GBD 2023 study 
+
+ Datos visuales interactivos 
+
+ GBD Compare 
+
+ 21st century threats to health 
+
+ Data sources 
+
+ About us
+
+ Awards 
+
+ Careers 
+
+ Contact us 
+
+ Mission and vision 
+
+ Our history 
+
+ Our people 
+
+ Privacy policy 
+
+ Terms and conditions

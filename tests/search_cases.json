@@ -26,5 +26,7 @@
  "redistricting block population": "census-decennial-2020-pl",
  "county land area latitude longitude": "census-gazetteer",
  "county health outcomes rankings": "county-health-rankings",
- "individual campaign contributions donors": "fec-individual-contributions"
+ "individual campaign contributions donors": "fec-individual-contributions",
+ "global burden of disease dalys": "ihme-gbd-results",
+ "humanitarian data exchange": "ocha-hdx"
 }

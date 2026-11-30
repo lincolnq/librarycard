@@ -1,0 +1,387 @@
+URL: https://www.healthdata.org/data-tools-practices/data-access
+Final-URL: https://www.healthdata.org/data-tools-practices/data-access
+Retrieved: 2026-11-30T21:07:27+00:00
+HTTP-Status: 200
+Raw-SHA256: 03d58d7f42cd12d478a065ed4bc759d8b8e682c108b7129891e9f92836bfabf6
+Raw-Bytes: 128958
+---
+Skip to main content
+
+ Institute for Health Metrics and Evaluation
+
+ Contact us 
+
+ Research library 
+
+ Data catalog 
+
+ Give now 
+
+ English
+
+ English 
+ Spanish 
+
+ Main navigation
+
+ Research and analysis
+
+ Close 
+
+ Research and analysis overview
+
+ Health topics
+
+ 21st century threats to health
+
+ Air pollution
+
+ Alcohol use
+
+ Antimicrobial resistance (AMR)
+
+ Burden of Proof
+
+ Child health
+
+ All topics
+
+ English
+
+ English 
+ Spanish 
+
+ Global Burden of Disease (GBD) study
+
+ GBD home
+
+ GBD Collaborator Network
+
+ GBD Learning Center
+
+ English
+
+ English 
+ Spanish 
+
+ Health by location
+
+ Country profiles
+
+ US health
+
+ English
+
+ English 
+ Spanish 
+
+ Health policy and planning
+
+ Health financing
+
+ Health forecasting
+
+ Program and policy evaluations
+
+ Population
+
+ English
+
+ English 
+ Spanish 
+
+ Program in Cardiovascular Health Metrics
+
+ Explore all publications
+
+ English
+
+ English 
+ Spanish 
+
+ Data tools and practices
+
+ Close 
+
+ Data tools and practices overview
+
+ Explore our data tools
+
+ Explore GBD 2023 study estimates with Claude
+
+ Data sources catalog
+
+ Interactive data visuals
+
+ Verbal autopsy tool
+
+ English
+
+ English 
+ Spanish 
+
+ Data practices
+
+ Data access
+
+ Data transparency
+
+ Data use agreement
+
+ How we collect data
+
+ Terms and conditions
+
+ English
+
+ English 
+ Spanish 
+
+ Data for the private sector
+
+ English
+
+ English 
+ Spanish 
+
+ News and events
+
+ Close 
+
+ Newsroom
+
+ Blog
+
+ Media
+
+ News releases
+
+ IHME in the news
+
+ Global Health Insights Podcast
+
+ Videos
+
+ Events
+
+ English
+
+ English 
+ Spanish 
+
+ English
+
+ English 
+ Spanish 
+
+ About us
+
+ Close 
+
+ About IHME
+
+ Who we are
+
+ Vision, mission, values, and principles
+
+ Our people
+
+ Governance
+
+ English
+
+ English 
+ Spanish 
+
+ Work with us
+
+ Careers
+
+ Benefits
+
+ How we hire
+
+ Job openings
+
+ English
+
+ English 
+ Spanish 
+
+ Awarding innovative research
+
+ GBD Emerging Researcher
+
+ Roux Prize
+
+ English
+
+ English 
+ Spanish 
+
+ Partnerships
+
+ Contact us
+
+ Give now
+
+ English
+
+ English 
+ Spanish 
+
+ English
+
+ English 
+ Spanish 
+
+ Search 
+
+ Menu 
+
+ Breadcrumb
+
+ Home 
+
+ Data tools and practices 
+
+ Data access
+
+ On this page
+ General access and limitations 
+ Access to GBD 2021 resources 
+
+ General access and limitations
+ Eligibility and access levels:  Non-commercial users may use IHME data to improve health policy and practice. Our research and analysis  may be freely explored on our website, and interactive data visuals  are available. Commercial organizations wishing to acquire a license to access and download IHME data should contact [email protected] .
+ Download limits:  The current maximum limit for a single data request through the GBD Results tool is 100,000 rows of data . If you are attempting to select data and receive the warning that you have selected too many parameters, you can try revising your search to reduce the number of results. For example, try selecting fewer years, locations, causes, or age groups. Once you have reached the download limit, you will be restricted from downloading more data and directed to a form to request an increase to your download limit.
+ Data access request process:  All users may request an increase to the download limit by completing a request form . If approved, increases for public users are granted in increments of 100,000 rows  at a time. GBD Collaborators may qualify for access to a Collaborator-specific version of the GBD Results  tool with larger download limits.
+ Approval process:  Users wishing to request permission to download additional rows of data may complete a request form . The following information should be included in the request:
+ A detailed explanation for why these data are needed.
+ Details about the data the user plans to download, if approved. This includes one or more of the following: Measures (e.g., deaths, DALYs)
+ Diseases (e.g., HIV/AIDS, diabetes)
+ Locations (e.g., countries, regions, states)
+ Ages (e.g., 0–4 years, 5–14 years)
+ Sexes (e.g., male, female, both)
+ Years (e.g., 2010–2023)
+
+ A description of how the user intends to use the data
+ Requests for data for global publications:  We are unable to approve requests from the public for increased download limits to author global-level papers. A global GBD paper reports the official GBD estimates across all or most countries for a specific outcome or group of outcomes – such as a cause of death or disability, a risk factor, or a global health theme like Socio-demographic Index, healthy life expectancy, population, or under-5 mortality. Global papers can include estimates for the “Global” location, or they may present national-level estimates for all or most countries, or both. We restrict the creation of independent global papers using GBD results, in accordance with the publication policy for Collaborators, as we strive to ensure quality control, prevent duplication of effort with planned publications, and maintain data security standards. GBD Collaborators interested in writing global papers should review guidelines on the Collaborator Portal.
+ Requests for data for other publications, including national- and regional-level papers:  We will review and may approve requests for increased download limits to write other types of scientific papers, including national- and regional-level papers.
+ Email verification:  To improve service reliability and security, we do not accept registrations or requests from certain unverified email domains. We recommend using an institutional email address.
+ Compliance:  In accordance with US law, we are unable to facilitate data downloads for users or institutions currently subject to US sanctions. 
+
+ Access to GBD 2021 resources
+ Links to data, data visualizations, a sources tool, and other resources from the GBD 2021 study are available in the Global Health Data Exchange .
+ Methods appendices from the GBD 2021 capstones are available by accessing the Supplementary Materials for each publication on The Lancet 's website:
+ Global burden of 288 causes of death and life expectancy decomposition in 204 countries and territories and 811 subnational locations, 1990–2021: a systematic analysis for the Global Burden of Disease Study 2021 
+ Global incidence, prevalence, years lived with disability (YLDs), disability-adjusted life-years (DALYs), and healthy life expectancy (HALE) for 371 diseases and injuries in 204 countries and territories and 811 subnational locations, 1990–2021: a systematic analysis for the Global Burden of Disease Study 2021 
+ Global age-sex-specific mortality, life expectancy, and population estimates in 204 countries and territories and 811 subnational locations, 1950–2021, and the impact of the COVID-19 pandemic: a comprehensive demographic analysis for the Global Burden of Disease Study 2021 
+ Global fertility in 204 countries and territories, 1950–2021, with forecasts to 2100: a comprehensive demographic analysis for the Global Burden of Disease Study 2021 
+ Burden of disease scenarios for 204 countries and territories, 2022–2050: a forecasting analysis for the Global Burden of Disease Study 2021 
+ Risk factors Global burden and strength of evidence for 88 risk factors in 204 countries and 811 subnational locations, 1990–2021: a systematic analysis for the Global Burden of Disease Study 2021 
+
+ Related
+
+ Research study 
+
+ Global Burden of Disease (GBD) 
+
+ Last updated
+
+ November 16, 2026
+
+ Country profiles 
+
+ Health research by location 
+
+ Last updated
+
+ November 14, 2025
+
+ Learn 
+
+ GBD Learning Center 
+
+ Last updated
+
+ November 17, 2026
+
+ Media mention 
+
+ México sufrió una de las mayores reducciones de esperanza de vida en América Latina durante pandemia 
+
+ Milenio
+
+ October 31, 2025
+
+ Subscribe to our newsletter
+
+ Email Address 
+
+ Institute for Health Metrics and Evaluation
+
+ Hans Rosling Center for Population Health 
+ 3980 15th Ave NE ,  Seattle   WA   98195  
+ UW Campus Box #351615 
+ Phone: +1 (206) 897-2800  
+Fax: +1 (206) 897-2899 
+
+ Twitter 
+
+ LinkedIn 
+
+ YouTube 
+
+ Facebook 
+
+ Bluesky 
+
+ Send comments via email 
+
+ Most popular pages
+
+ Global Burden of Disease (GBD) 
+
+ Interactive data visuals 
+
+ Country profiles 
+
+ Data access 
+
+ GBD Collaborator Network 
+
+ GBD Results 
+
+ Announcing the GBD Fellowship 
+
+ Roux Prize 2026 Recipient: Dr. Emmanuella Amoako 
+
+ Explore GBD 2023 study estimates with Claude 
+
+ Global Burden of Disease 2023: Findings from the GBD 2023 study 
+
+ Datos visuales interactivos 
+
+ GBD Compare 
+
+ 21st century threats to health 
+
+ Data sources 
+
+ About us
+
+ Awards 
+
+ Careers 
+
+ Contact us 
+
+ Mission and vision 
+
+ Our history 
+
+ Our people 
+
+ Privacy policy 
+
+ Terms and conditions
