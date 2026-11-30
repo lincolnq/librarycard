@@ -1,0 +1,142 @@
+schema_version: 1
+id: un-world-population-prospects
+name: World Population Prospects 2024 — demographic indicators and population by age and sex, estimates and projections
+publisher:
+  name: United Nations, Department of Economic and Social Affairs, Population Division (UN DESA)
+  url: https://population.un.org/
+  type: intergovernmental
+homepage: https://population.un.org/wpp/
+description: >-
+  The UN's official population estimates (1950-2023) and projections (2024-2100) for 237 countries and areas and
+  hundreds of regional, income and special aggregates. The Population Division reconciles censuses, surveys, vital
+  registration and migration data into consistent cohort-component series for every country, then projects them
+  under a probabilistic Medium variant and a dozen deterministic scenarios (High, Low, Constant fertility, Zero
+  migration, ...). Served here: the full demographic indicators table (population, growth, births, total fertility,
+  life expectancy at several ages, infant, under-five and adult mortality, net migration) for all variants and
+  prediction intervals; population by single year of age and sex (Medium variant); and population by 5-year age
+  group and sex for all variants. Data Commons carries WPP-derived headline national series (via the World Bank)
+  up to the current year only; this source adds the projections to 2100, every scenario variant and uncertainty
+  interval, single-year age-sex detail, the 1950s, and UN regional and income-group aggregates.
+domains: [demographics, global_health, international_development]
+tags: [wpp, un, united-nations, population-division, undesa, population-projections, population-estimates, fertility, total-fertility-rate, tfr, life-expectancy, mortality, infant-mortality, under-five-mortality, migration, age-structure, population-pyramid, single-age, sex, scenarios, variants, probabilistic-projections, prediction-intervals, m49]
+coverage:
+  geography: World — 237 countries and areas (UN M49), plus World, SDG regions, continents and subregions, World Bank income groups, development groups and ~300 special aggregates (regional organisations, ADB/ECA/ESCAP groupings, etc.)
+  countries: ["AD", "AE", "AF", "AG", "AI", "AL", "AM", "AO", "AR", "AS", "AT", "AU", "AW", "AZ", "BA", "BB", "BD", "BE", "BF", "BG", "BH", "BI", "BJ", "BL", "BM", "BN", "BO", "BQ", "BR", "BS", "BT", "BW", "BY", "BZ", "CA", "CD", "CF", "CG", "CH", "CI", "CK", "CL", "CM", "CN", "CO", "CR", "CU", "CV", "CW", "CY", "CZ", "DE", "DJ", "DK", "DM", "DO", "DZ", "EC", "EE", "EG", "EH", "ER", "ES", "ET", "FI", "FJ", "FK", "FM", "FO", "FR", "GA", "GB", "GD", "GE", "GF", "GG", "GH", "GI", "GL", "GM", "GN", "GP", "GQ", "GR", "GT", "GU", "GW", "GY", "HK", "HN", "HR", "HT", "HU", "ID", "IE", "IL", "IM", "IN", "IQ", "IR", "IS", "IT", "JE", "JM", "JO", "JP", "KE", "KG", "KH", "KI", "KM", "KN", "KP", "KR", "KW", "KY", "KZ", "LA", "LB", "LC", "LI", "LK", "LR", "LS", "LT", "LU", "LV", "LY", "MA", "MC", "MD", "ME", "MF", "MG", "MH", "MK", "ML", "MM", "MN", "MO", "MP", "MQ", "MR", "MS", "MT", "MU", "MV", "MW", "MX", "MY", "MZ", "NA", "NC", "NE", "NG", "NI", "NL", "NO", "NP", "NR", "NU", "NZ", "OM", "PA", "PE", "PF", "PG", "PH", "PK", "PL", "PM", "PR", "PS", "PT", "PW", "PY", "QA", "RE", "RO", "RS", "RU", "RW", "SA", "SB", "SC", "SD", "SE", "SG", "SH", "SI", "SK", "SL", "SM", "SN", "SO", "SR", "SS", "ST", "SV", "SX", "SY", "SZ", "TC", "TD", "TG", "TH", "TJ", "TK", "TL", "TM", "TN", "TO", "TR", "TT", "TV", "TW", "TZ", "UA", "UG", "US", "UY", "UZ", "VA", "VC", "VE", "VG", "VI", "VN", "VU", "WF", "WS", "XK", "YE", "YT", "ZA", "ZM", "ZW"]
+  geographic_granularity: [nation, other]
+  time_range:
+    start: "1950"
+    end: "2100"
+    notes: >-
+      Estimates 1950-2023 and projections 2024-2100 (the indicators table also has 2101 rows carrying only the
+      1 January population). Projection variants other than Medium cover 2024-2100 only. Revision WPP 2024 (released
+      11 July 2024), with the Togo interim update of 19 January 2026 applied. The next revision has been postponed
+      to 11 July 2027.
+  temporal_granularity: annual
+  unit_of_observation: >-
+    indicators: location x variant x year; population_single_age: location x year x single age (0..100+), Medium
+    variant; population_age5: location x variant x year x 5-year age group. Male, female and total in one row.
+access:
+  method: bulk_download
+  endpoints:
+    - url: https://population.un.org/wpp/assets/Excel%20Files/1_Indicator%20(Standard)/CSV_FILES/WPP2024_Demographic_Indicators_Medium.csv.gz
+      description: Demographic indicators, Medium variant 1950-2101 (16.6 MB gz). Table indicators.
+    - url: https://population.un.org/wpp/assets/Excel%20Files/1_Indicator%20(Standard)/CSV_FILES/WPP2024_Demographic_Indicators_OtherVariants.csv.gz
+      description: Demographic indicators, all other variants and prediction intervals 2024-2101 (75 MB gz). Table indicators.
+    - url: https://population.un.org/wpp/assets/Excel%20Files/1_Indicator%20(Standard)/CSV_FILES/WPP2024_PopulationBySingleAgeSex_Medium_1950-2023.csv.gz
+      description: Population by single age and sex, estimates (62 MB gz). Table population_single_age.
+    - url: https://population.un.org/wpp/assets/Excel%20Files/1_Indicator%20(Standard)/CSV_FILES/WPP2024_PopulationBySingleAgeSex_Medium_2024-2100.csv.gz
+      description: Population by single age and sex, Medium projection (67 MB gz). Table population_single_age.
+    - url: https://population.un.org/wpp/assets/Excel%20Files/1_Indicator%20(Standard)/CSV_FILES/WPP2024_PopulationByAge5GroupSex_Medium.csv.gz
+      description: Population by 5-year age group and sex, Medium variant 1950-2100 (30 MB gz). Table population_age5.
+    - url: https://population.un.org/wpp/assets/Excel%20Files/1_Indicator%20(Standard)/CSV_FILES/WPP2024_PopulationByAge5GroupSex_OtherVariants.csv.gz
+      description: Population by 5-year age group and sex, other variants 2024-2100 (231 MB gz). Table population_age5.
+    - url: https://population.un.org/wpp/assets/Excel%20Files/1_Indicator%20(Standard)/WPP2024_CSV_files_update.zip
+      description: Interim update of 19 January 2026 (Togo, Medium variant); its rows replace the original Togo rows.
+    - url: https://population.un.org/wpp/assets/downloads.json
+      description: The download page's file manifest (also carries the licence statement); used for change detection.
+  formats: [csv]
+  rate_limits: None published. The adapter streams the gzip files and stops reading once the requested locations are passed.
+  auth: none
+  notes: >-
+    The WPP site is a JavaScript app; file links come from assets/downloads.json. Not served: life tables, fertility
+    and deaths by age, population exposure, 1 January age-sex files, percentage files and the Excel workbooks (all on
+    the same download page). Add a table to FILES in the adapter to widen the scope.
+update:
+  cadence: biennial
+  expected_lag: Each revision carries estimates up to the year before release (WPP 2024 estimates end in 2023).
+  notes: >-
+    Revisions were biennial (2019, 2022, 2024). The 2026 revision was postponed to 11 July 2027; interim errata
+    (e.g. Togo, January 2026) are published as update zips in between.
+change_detection:
+  method: regex
+  url: https://population.un.org/wpp/assets/downloads.json
+  pattern: '(WPP\d{4}_(?:Demographic_Indicators_[A-Za-z]+|PopulationBySingleAgeSex_Medium_[0-9-]+|PopulationByAge5GroupSex_[A-Za-z]+)\.csv\.gz|WPP\d{4}_CSV_files_update\.zip|Release date: [^<]*)'
+  poll_interval_days: 7
+  notes: >-
+    Fingerprints the set of served CSV file names in the download manifest plus the interim-update release date. A new
+    revision (WPP2027 file names) or a new interim update changes it; description edits do not. On a new revision,
+    update REVISION and the file names in the adapter.
+license:
+  name: Creative Commons Attribution 3.0 IGO (CC BY 3.0 IGO)
+  spdx: CC-BY-3.0-IGO
+  url: https://creativecommons.org/licenses/by/3.0/igo/
+  redistribution: allowed
+  commercial_use: "yes"
+  attribution: >-
+    United Nations, Department of Economic and Social Affairs, Population Division (2024). World Population Prospects
+    2024, Online Edition. Licensed under CC BY 3.0 IGO. Served by librarycard with typed values and the January 2026
+    Togo interim update applied; not endorsed by the United Nations.
+  evidence: evidence/licenses/un-world-population-prospects/
+  checked_at: "2026-11-30"
+key_variables:
+  - name: table
+    label: Table
+    definition: "librarycard table: indicators, population_single_age or population_age5. Required filter on the mirror."
+  - name: LocID
+    label: Location code
+    definition: UN M49 numeric code. For countries it equals the ISO 3166-1 numeric code (Nigeria 566); aggregates use UN codes (World 900, Sub-Saharan Africa 947).
+  - name: ISO3_code
+    label: ISO 3166-1 alpha-3
+    definition: Country code; empty for aggregates.
+  - name: VarID
+    label: Projection variant
+    definition: 2 Medium (main projection and all estimates), 3 High, 4 Low, 5 Constant fertility, 6 Instant replacement, 7 Zero migration, 8 Constant mortality, 9 No change, 10 Momentum, 16 Instant replacement zero migration, 17 No fertility below age 18, 18/19 Accelerated adolescent-birth-rate decline (without/with recovery), 202-207 Median and 80%/95% prediction-interval bounds, 208 Mean.
+  - name: Time
+    label: Year
+    definition: Calendar year; values are mid-year (1 July) unless the column says 1 January, and flows (births, deaths) cover the calendar year.
+  - name: TPopulation1July
+    label: Total population, 1 July
+    unit: thousands
+    definition: De facto total population on 1 July (indicators table).
+  - name: TFR
+    label: Total fertility rate
+    unit: live births per woman
+    definition: Average number of live births a woman would have under the year's age-specific fertility rates.
+  - name: LEx
+    label: Life expectancy at birth
+    unit: years
+    definition: Period life expectancy at birth, both sexes (LExMale, LExFemale by sex; LE15, LE65, LE80 at older ages).
+  - name: Q5
+    label: Under-five mortality rate
+    unit: deaths under age 5 per 1,000 live births
+    definition: Probability of dying between birth and age 5 (IMR is the infant equivalent).
+  - name: PopTotal
+    label: Population by age, both sexes
+    unit: thousands
+    definition: Population on 1 July in the row's AgeGrp (PopMale, PopFemale by sex), in the age tables.
+caveats:
+  - "All population and count columns (TPopulation*, Births, Deaths, NetMigrations, PopMale/PopFemale/PopTotal, ...) are in THOUSANDS, not persons."
+  - Years 2024-2100 are projections, not data. Only the Medium variant (VarID 2) covers 1950-2023; other variants start in 2024. Deterministic scenarios (High/Low are +/-0.5 children per woman, Constant fertility, Zero migration, ...) are what-if illustrations, not forecasts; use the prediction-interval variants (VarID 203-207, in the indicators table only) for uncertainty.
+  - Estimates for 1950-2023 are model-based reconstructions reconciled across censuses, surveys and registration, and are revised in every WPP revision, sometimes substantially for countries with weak data. Never mix values from different revisions (or from World Bank WDI/Data Commons, which may lag a revision) in one time series.
+  - Togo's Medium-variant rows were replaced by the 19 January 2026 interim update (InterimUpdate = true); its population was cut by about 10 per cent. Togo's other variants and all aggregates that include Togo (Western Africa, Sub-Saharan Africa, World, ...) were NOT revised, so they are slightly inconsistent with the corrected Togo figures.
+  - Locations mix countries and overlapping aggregates (World, regions, income groups, regional organisations). Filter LocTypeName = 'Country/Area' (or ISO3_code non-empty) before summing, or you will double count. Special aggregates have empty ISO3_code and LocTypeName.
+  - Variant names differ between files (VarID 19 is 'Accelerated ABR decline with rec' in indicators and 'Accelarated ABR decline w/rec.' in the age tables), and the 'Notes' column holds footnote letters whose text is in WPP2024_Locations_notes.csv on the download page. Filter variants by VarID.
+  - The oldest age group is open-ended (AgeGrp '100+'). population_single_age covers the Medium variant only; for other variants use population_age5. Some indicators are empty for very small populations or for 2101 rows.
+  - "Not served here: life tables, age-specific fertility and deaths by age, 1 January age-sex files and population exposure (available on the WPP download page)."
+related: [data-commons, census-pep]
+status: healthy
+status_reason: Onboarded; contract tests pass.
+status_since: "2026-11-30"
+last_verified: "2026-11-30"
+adapter: un_world_population_prospects
+adapter_version: 1.0.0
