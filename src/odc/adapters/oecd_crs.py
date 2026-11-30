@@ -21,18 +21,23 @@ Why not the bulk files: the yearly "CRS <yyyy> data.zip" and CRS.parquet files o
 dataflow's EXT_RESOURCE annotations) answer scripts with a Cloudflare challenge (cf-mitigated: challenge) as of
 2026-11-30; only the readme is served. Per docs/POLICY.md we use the official API instead.
 
-License is link_only (OECD terms page unfetchable; see evidence/licenses/oecd-crs/NOTES.md), so there is no
-mirror_plan(). Measured if it is ever upgraded: a whole year of DD rows for one price base (".......V.DD..",
-2023) is ~93 MB gzip-encoded on the wire and took ~80 s; one recipient-year (Kenya 2022, both price bases) is 17k rows,
-16 MB of CSV. Partition by TIME_PERIOD / RECIPIENT.
+Mirror (license allowed since 2026-11-30; see evidence/licenses/oecd-crs/NOTES.md): one unit per year
+(MIRROR_START_YEAR .. last full year), each a single keyless API request for every DD record of that year in current
+USD (".......V.DD..", ~80 s and ~93 MB gzip on the wire for 2023). The response goes through http.download (the
+license-gated cache) so an interrupted `--resume` run does not request it again, is parsed from disk as a generator,
+and is evicted once the unit is done. Rows are partitioned TIME_PERIOD x RECIPIENT, so "health aid to Kenya, 2022"
+reads one ~1 MB partition. Constant prices (PRICE_BASE Q) are not mirrored: they double the size and ingest time,
+and OECD rebases them every release; the local odc-server still serves them from the API.
 """
 
 from __future__ import annotations
 
+import contextlib
 import csv
 import datetime as dt
 import io
 import re
+import time
 
 import httpx
 
@@ -55,6 +60,8 @@ INTEGER = {"TIME_PERIOD", "UNIT_MULT", "BIMULTI_CODE", "CATEGORY_CODE", "FINANCE
 REQUIRED_HEADER = ["DONOR", "RECIPIENT", "SECTOR", "FLOW_TYPE", "PRICE_BASE", "MD_ID", "TIME_PERIOD", "OBS_VALUE",
                    "OECD_ID", "DONOR_AGENCY", "PROJECT_TITLE", "UNIT_MULT"]
 FIRST_YEAR = 1973
+MIRROR_START_YEAR = 2014   # widen by lowering this (earlier years are smaller; see the catalog caveats)
+MIRROR_PRICE_BASE = "V"   # current USD only; Q (constant prices) would double the mirror
 MAX_YEARS = 10
 CODE_RE = re.compile(r"[A-Z0-9_]{1,12}")
 
@@ -118,9 +125,46 @@ def to_row(lay: list[tuple[str, int, int]], rec: list[str]) -> dict:
     return row
 
 
+CODELISTS = {"area": CODELIST_URL.format("CL_AREA_ORG"), "purpose": CODELIST_URL.format("CL_DAC_SECTOR"),
+             "measure": CODELIST_URL.format("CL_CRS_MEASURE")}
+NOTES = [
+    "Blank attributes -> null. *_NAME columns are OECD's English labels for the dimension codes. MD_ID is an "
+    "observation id, not a project id: use OECD_ID (CRS record id) or DONOR_PROJECT_ID to group.",
+    "BIMULTI_CODE: 1 bilateral, 3 bilateral core contributions to NGOs/PPPs, 4 multilateral outflows, 6 private "
+    "development finance, 7 bilateral ex-post reporting on NGO activities, 8 triangular co-operation. Choose "
+    "codes deliberately when summing (e.g. donor-country aid = 1, 3, 7, 8).",
+]
+
+
+def _price_note(price: str) -> str:
+    return ("Project-level CRS records (MD_DIM=DD) from the OECD Data API. OBS_VALUE is USD millions (UNIT_MULT 6) in "
+            f"{'current' if price == 'V' else 'constant'} prices; FLOW_TYPE D = gross disbursements, C = commitments.")
+
+
+def data_url(parts: dict[str, list[str]], y0: int, y1: int) -> str:
+    key = ".".join("+".join(parts.get(d, [])) for d in DIMS)
+    params = {"startPeriod": str(y0), "endPeriod": str(y1), "format": "csvfilewithlabels"}
+    return str(httpx.URL(f"{BASE}/{key}", params=params))
+
+
+def _records(reader, url: str):
+    """Check the SDMX-CSV header, then yield (header, layout, record) per data row."""
+    header = next(reader, None)
+    if not header:
+        raise SourceError(f"{url}: empty CSV", kind="empty", url=url)
+    missing = [c for c in REQUIRED_HEADER if c not in header[4::2]]
+    if missing:
+        raise SourceError(f"{url}: CSV lacks columns {missing}; OECD changed DSD_CRS (header: "
+                          f"{header[:12]}...)", kind="schema", url=url)
+    lay = layout(header)
+    for rec in reader:
+        if rec:
+            yield header, lay, rec
+
+
 class OecdCrs(SourceAdapter):
     source_id = "oecd-crs"
-    version = "1.0.0"
+    version = "1.1.0"
     usage = ("One row per CRS activity record x flow type (C commitments / D gross disbursements) x price base, "
              "from the OECD Data API. Give `recipient` (ISO3 like 'KEN', or a regional code) and/or `donor` (e.g. "
              "'USA', '9PRIV1601' Gates Foundation), plus `year` or year_from/year_to. Narrow by `sector` (exact 5-digit "
@@ -173,6 +217,39 @@ class OecdCrs(SourceAdapter):
         ),
     ]
 
+    mirror_partition_keys = ["TIME_PERIOD", "RECIPIENT"]
+    mirror_semantics = {"TIME_PERIOD": "year"}
+
+    def mirror_plan(self):
+        from ..mirror import MirrorUnit
+        for y in range(MIRROR_START_YEAR, dt.date.today().year):
+            yield MirrorUnit(partition={"TIME_PERIOD": str(y)}, filters={"year": y, "price_base": MIRROR_PRICE_BASE},
+                             split_by=["RECIPIENT"])
+
+    def mirror_rows(self, unit):
+        """Every DD record of one year (all donors and recipients, one price base), streamed from a cached file."""
+        y, price = unit.filters["year"], unit.filters["price_base"]
+        url = data_url({"PRICE_BASE": [price], "MD_DIM": ["DD"]}, y, y)
+        last_year = y == dt.date.today().year - 1
+        notes = [_price_note(price), *NOTES,
+                 "The mirror holds current-USD rows (PRICE_BASE V) from %d onward; for constant prices (Q) or earlier "
+                 "years query the OECD Data API (or the local odc-server)." % MIRROR_START_YEAR]
+
+        def gen():
+            with contextlib.ExitStack() as stack:
+                path = _open_year(stack, url)
+                if path is None:
+                    # The newest year may not be published yet: zero rows. Any other year must have records.
+                    if not last_year:
+                        raise SourceError(f"{url}: no CRS records for {y}", kind="empty", url=url)
+                    return
+                with open(path, encoding="utf-8", newline="") as fh:
+                    for _header, lay, rec in _records(csv.reader(fh), url):
+                        yield to_row(lay, rec)
+            http.evict(url)
+
+        return gen(), [url], notes, {"dataflow": DATAFLOW, "structure": STRUCTURE_URL, "codelists": CODELISTS}
+
     def _fetch(self, f: dict, limit: int, cache_allowed: bool) -> FetchResult:
         recipients, donors = _codes(f, "recipient"), _codes(f, "donor")
         sectors, measures = _codes(f, "sector"), _codes(f, "measure")
@@ -202,9 +279,7 @@ class OecdCrs(SourceAdapter):
         price = f.get("price_base") or "V"
         parts = {"DONOR": donors, "RECIPIENT": recipients, "SECTOR": sectors, "MEASURE": measures,
                  "FLOW_TYPE": [flow] if flow else [], "PRICE_BASE": [price], "MD_DIM": ["DD"]}
-        key = ".".join("+".join(parts.get(d, [])) for d in DIMS)
-        params = {"startPeriod": str(y0), "endPeriod": str(y1), "format": "csvfilewithlabels"}
-        url = str(httpx.URL(f"{BASE}/{key}", params=params))
+        url = data_url(parts, y0, y1)
 
         rows: list[dict] = []
         matched = 0
@@ -222,26 +297,17 @@ class OecdCrs(SourceAdapter):
             elif matched > limit:
                 complete = False
                 break
-        notes = [
-            "Project-level CRS records (MD_DIM=DD) from the OECD Data API. OBS_VALUE is USD millions (UNIT_MULT 6) in "
-            f"{'current' if price == 'V' else 'constant'} prices; FLOW_TYPE D = gross disbursements, C = commitments.",
-            "Blank attributes -> null. *_NAME columns are OECD's English labels for the dimension codes. MD_ID is an "
-            "observation id, not a project id: use OECD_ID (CRS record id) or DONOR_PROJECT_ID to group.",
-            "BIMULTI_CODE: 1 bilateral, 3 bilateral core contributions to NGOs/PPPs, 4 multilateral outflows, 6 private "
-            "development finance, 7 bilateral ex-post reporting on NGO activities, 8 triangular co-operation. Choose "
-            "codes deliberately when summing (e.g. donor-country aid = 1, 3, 7, 8).",
-        ]
+        notes = [_price_note(price), *NOTES]
         if not complete:
             notes.append(f"Stopped after {limit} rows; more match. Narrow the filters or raise `limit`.")
         return FetchResult(rows, [url], notes, total_available=matched if complete else None,
-                           metadata={"dataflow": DATAFLOW, "structure": STRUCTURE_URL,
-                                     "codelists": {"area": CODELIST_URL.format("CL_AREA_ORG"),
-                                                   "purpose": CODELIST_URL.format("CL_DAC_SECTOR"),
-                                                   "measure": CODELIST_URL.format("CL_CRS_MEASURE")}})
+                           metadata={"dataflow": DATAFLOW, "structure": STRUCTURE_URL, "codelists": CODELISTS})
 
 
 def _stream_csv(url: str):
-    """Yield (header, record) for each data row; nothing is stored. 404 'NoRecordsFound' -> no rows."""
+    """Yield (header, record) for each data row; nothing is stored. 404 'NoRecordsFound' -> no rows.
+    Retries (with backoff, honouring Retry-After) only before the first row, so a retry never duplicates rows."""
+    started = False
     for attempt in range(3):
         try:
             with http.client(300) as c, c.stream("GET", url) as r:
@@ -252,6 +318,7 @@ def _stream_csv(url: str):
                     raise SourceError(f"HTTP 404 from {url}: {body[:200]}", kind="http", url=url, status=404)
                 if r.status_code in (429, 500, 502, 503, 504) and attempt < 2:
                     r.read()
+                    time.sleep(_backoff(r.headers.get("Retry-After"), attempt))
                     continue
                 if r.status_code != 200:
                     body = r.read().decode("utf-8", "replace")
@@ -260,21 +327,36 @@ def _stream_csv(url: str):
                 ctype = r.headers.get("content-type", "")
                 if "csv" not in ctype:
                     raise SourceError(f"{url}: expected SDMX-CSV, got {ctype!r}", kind="parse", url=url)
-                reader = csv.reader(_lines(r.iter_text()))
-                header = next(reader, None)
-                if not header:
-                    raise SourceError(f"{url}: empty CSV", kind="empty", url=url)
-                missing = [c for c in REQUIRED_HEADER if c not in header[4::2]]
-                if missing:
-                    raise SourceError(f"{url}: CSV lacks columns {missing}; OECD changed DSD_CRS (header: "
-                                      f"{header[:12]}...)", kind="schema", url=url)
-                for rec in reader:
-                    if rec:
-                        yield header, rec
+                for header, _lay, rec in _records(csv.reader(_lines(r.iter_text())), url):
+                    started = True
+                    yield header, rec
                 return
         except httpx.HTTPError as exc:
-            if attempt == 2:
+            if attempt == 2 or started:
                 raise SourceError(f"{type(exc).__name__} fetching {url}: {exc}", kind="network", url=url) from exc
+            time.sleep(_backoff(None, attempt))
+
+
+def _backoff(retry_after: str | None, attempt: int) -> float:
+    try:
+        wait = float(retry_after or 0)
+    except ValueError:
+        wait = 0
+    return min(wait or 5 * 2 ** attempt, 120)
+
+
+def _open_year(stack: contextlib.ExitStack, url: str):
+    """http.download (cached: the license allows it) with polite retries, since the OECD API answers bursts with 429
+    and occasionally 5xx. Returns the local path, or None for 404 NoRecordsFound."""
+    for attempt in range(4):
+        try:
+            return stack.enter_context(http.download(url, cache_allowed=True, max_age_s=2 * 86400))
+        except SourceError as e:
+            if e.status == 404:
+                return None
+            if e.status not in (429, 500, 502, 503, 504) or attempt == 3:
+                raise
+            time.sleep(30 * 2 ** attempt)
 
 
 def _lines(chunks):

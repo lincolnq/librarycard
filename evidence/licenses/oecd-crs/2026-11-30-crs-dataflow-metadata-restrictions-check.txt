@@ -1,0 +1,44 @@
+Check for dataset-level "additional restrictions" / third-party ownership on the CRS dataflow, as OECD Terms and
+Conditions section 3 tells users to do ("verify, either directly in the metadata or ... the 'source' tab, whether the
+Data is fully or partially owned by third parties and/or whether additional restrictions may apply").
+All requests 2026-11-30, keyless, from the publisher's own API (sdmx.oecd.org, webfs-dcd.oecd.org).
+
+1. Dataflow definition
+   GET https://sdmx.oecd.org/dcd-public/rest/dataflow/OECD.DCD.FSD/DSD_CRS@DF_CRS/latest
+   HTTP 200, 23511 bytes, sha256 f4d6de547d30b9e019d47735ca1476eab790fe9293b00b394c5c3b5c8257a7c1
+   Name: "CRS: Creditor Reporting System (flows)". Annotation types present: COMBINED_CONCEPTS, DEFAULT, DRILLDOWN,
+   EXT_RESOURCE (x28, bulk-file links), HIER_CONTEXT, LAYOUT_COLUMN, LAYOUT_ROW, LAYOUT_ROW_SECTION, NOT_DISPLAYED,
+   NonProductionDataflow, SEARCH_WEIGHT. The English description (verbatim, HTML tags removed) reads:
+     "This dataset provides readily available, granular data on who is giving what aid, to where, and for what
+     purpose, on a flow basis. These data are comparable across all providers who report their activity-level
+     statistics to the OECD. Please consult our database of development finance classifications for further
+     information on all possible codes for each attribute. Users of the "related files", which contain the raw data
+     by year (or altogether in .parquet format), may find descriptions of each column on the sheet "CRS bulk data –
+     codebook" of this Excel file. For more information on these flows, please see the OECD's main page on official
+     development assistance [...] the converged statistical reporting directives governing these data [...]"
+   A case-insensitive search for restrict, third, copyright, licen, owner, propri found nothing.
+
+2. Data structure definition
+   GET https://sdmx.oecd.org/dcd-public/rest/datastructure/OECD.DCD.FSD/DSD_CRS/latest
+   HTTP 200, 38798 bytes, sha256 46448be1ae5e3bf001d125631e7f2f80cac73f9feb66a50a4567b3a22f68005c
+   Attributes: BASE_PER OBS_STATUS UNIT_MULT DECIMALS DONOR_AGENCY OECD_ID DONOR_PROJECT_ID REGION INCOME_GROUP
+   CHANNELDELIVERY_CODE CHANNELDELIVERY_NAME CATEGORY_CODE CATEGORY_NAME FINANCETYPE_CODE FINANCETYPE_NAME
+   BIMULTI_CODE SHORT_DESCRIPTION PROJECT_TITLE LONG_DESCRIPTION SDG_FOCUS GENDER_EQUALITY ENVIRONMENT GOVERNANCE
+   RMNCH DRR NUTRITION DISABILITY BIODIVERSITY CLIMATE_MITIGATION CLIMATE_ADAPTATION DESERTIFICATION AMOUNT_TIED
+   AMOUNT_UNTIED AMOUNT_PARTIALLY_UNTIED NATURE_OF_SUBMISSION PSIFLAG_CODE PSIFLAG_NAME. No source/rights/licence
+   attribute. Same keyword search: no matches. It links reference metadata structure OECD:MSD_REF_METADATA(1.0).
+
+3. Reference metadata (what the Data Explorer's information icon / "source" tab shows)
+   GET https://sdmx.oecd.org/dcd-public/rest/v2/data/dataflow/OECD.DCD.FSD/DSD_CRS@DF_CRS/1.7/*?attributes=msd&measures=none
+     (Accept: application/vnd.sdmx.data+csv;version=2.0.0;labels=both)          -> HTTP 204 No Content
+   Same with key *.*.*.*.*.*.*.*.*.*.*                                            -> HTTP 204 No Content
+   Control: the same v2 endpoint without attributes=msd/measures=none, key USA.KEN.12262.*.*.*.D.V.DD.*.*,
+   c[TIME_PERIOD]=2022 -> HTTP 200, 48625 bytes of SDMX-CSV. So the endpoint works and the CRS dataflow has no
+   reference metadata attached (no "source" notes, no restrictions).
+
+4. Bulk-file readme linked from the dataflow
+   GET https://webfs-dcd.oecd.org/files/dotStat/DSD_CRS/crs%20readme_en.txt
+   HTTP 200, 1403 bytes, sha256 9d9bb6dd122e181f0d09c54aad7ffb8eeb871db1ac7d0a0fea931697ce729891
+   File format notes, contact address and a change log only; no use restrictions.
+
+Result: no additional restrictions or third-party ownership notes on DSD_CRS@DF_CRS.
