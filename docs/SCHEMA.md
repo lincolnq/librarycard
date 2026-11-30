@@ -20,7 +20,7 @@ otherwise it is parsed as a mapping/other type and the entry fails validation.
 | `tags` | Free lowercase keywords that help search (synonyms, acronyms, program names). |
 | `coverage.geography` | Human-readable spatial extent. |
 | `coverage.countries` | ISO-3166 alpha-2 list, e.g. `[US]`. |
-| `coverage.geographic_granularity` | Controlled vocabulary (`$defs/granularity`): the spatial units **and** record-level units (e.g. `person`, `legislator`, `roll_call`, `event`) at which rows are available. |
+| `coverage.geographic_granularity` | Controlled vocabulary (`$defs/granularity`): the spatial units **and** record-level units (e.g. `person`, `legislator`, `roll_call`, `event`) at which rows are available. For non-US data use `nation` for countries, `admin1`/`admin2` for first/second-level subnational units, and `project`/`activity` for aid projects and transactions. |
 | `coverage.time_range` | `start`, `end` (`YYYY`, `YYYY-MM` or `YYYY-MM-DD`; `end: null` = ongoing), optional `notes`. |
 | `coverage.temporal_granularity` | Controlled vocabulary (`$defs/period`). |
 | `coverage.unit_of_observation` | What one row represents. |

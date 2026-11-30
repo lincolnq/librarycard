@@ -84,8 +84,14 @@ export function score(e: Entry, terms: string[]): number {
   return s * (matched / terms.length);
 }
 
+const GRAN_ALIASES: Record<string, string> = {
+  country: "nation", countries: "nation", province: "admin1", provinces: "admin1", region: "admin1",
+  subnational: "admin1", district: "admin2", districts: "admin2",
+};
+
 function geoMatch(e: Entry, geography: string): boolean {
-  const g = geography.trim().toLowerCase();
+  const raw = geography.trim().toLowerCase();
+  const g = GRAN_ALIASES[raw] ?? raw;
   const cov = e.coverage;
   const gran = new Set<string>(cov.geographic_granularity.map((x: string) => x.replaceAll("_", " ")));
   if (gran.has(g) || gran.has(g.replace(/s$/, "")) || cov.geographic_granularity.includes(g.replaceAll(" ", "_"))) return true;

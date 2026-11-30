@@ -5,8 +5,9 @@ between runs. Everything you need is in the repo. Read this file fully, then the
 
 ## What this is
 
-A **find-and-fetch layer** over high-quality public datasets (domain: US domestic policy — elections,
-demographics/Census, economy, health, education, housing, public finance, legislation, disasters),
+A **find-and-fetch layer** over high-quality public datasets (two domains: US domestic policy — elections,
+demographics/Census, economy, health, education, housing, public finance, legislation, disasters; and global
+health & development — disease burden, maternal/child health, population, foreign aid; see docs/POLICY.md §Scope),
 exposed as an **MCP server**. Consuming agents use it to discover sources, read coverage and caveats,
 and fetch data **with provenance** from the original publisher, then do their own analysis.
 

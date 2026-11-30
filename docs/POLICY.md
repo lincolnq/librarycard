@@ -48,10 +48,14 @@ A source may be onboarded only if **all** of these hold:
    - The statutory use restriction does not by itself force `link_only` under §Licensing rules 7 and 9(a): such
      sources are `redistribution: allowed`, `commercial_use: no`, with the restriction as the first caveat. Mark
      name-like columns `mirror_private_columns` so `describe_source` does not show example names.
-4. **In domain** for this catalog (currently: US domestic policy research — elections & politics,
-   demographics/Census, economy & labor, income/poverty, housing, health, education, public
-   finance & spending, legislation/regulation, crime/justice, environment/disasters as they
-   bear on policy). Out-of-domain candidates go to `ops/queue.yaml` with reason `scope`.
+4. **In domain** for this catalog. There are two domains (the second added by operator decision, 2026-11-30):
+   - **US domestic policy research**: elections & politics, demographics/Census, economy & labor, income/poverty,
+     housing, health, education, public finance & spending, legislation/regulation, crime/justice,
+     environment/disasters as they bear on policy.
+   - **Global health & development**: population and demographic health, disease burden, mortality, nutrition,
+     immunisation, maternal and child health, health systems, development finance and foreign aid (by any donor),
+     and humanitarian needs. Prefer sources with sub-national (`admin1`/`admin2`) detail or project-level records.
+   Out-of-domain candidates go to `ops/queue.yaml` with reason `scope`.
 5. **Complements Google Data Commons** where possible. Data Commons (catalog id `data-commons`)
    already serves many headline indicators through its own MCP server. Prefer microdata,
    sub-national detail, administrative records, election returns, and scientific/observational

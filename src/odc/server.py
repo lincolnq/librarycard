@@ -27,7 +27,8 @@ log = logging.getLogger("odc.server")
 
 INSTRUCTIONS = """\
 Open Data Catalog: a find-and-fetch layer over reputable public datasets (US policy domain:
-elections, demographics/Census, economy, health, education, housing, public finance, legislation).
+elections, demographics/Census, economy, health, education, housing, public finance, legislation;
+and global health & development: disease burden, maternal/child health, population, foreign aid).
 It does NOT answer questions or compute statistics; you do the analysis.
 
 Workflow:

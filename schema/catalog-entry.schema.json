@@ -594,7 +594,11 @@
         "energy",
         "social_mobility",
         "regulation",
-        "statistics_aggregator"
+        "statistics_aggregator",
+        "global_health",
+        "international_development",
+        "foreign_aid",
+        "humanitarian"
       ]
     },
     "granularity": {
@@ -628,6 +632,10 @@
         "document",
         "award",
         "event",
+        "admin1",
+        "admin2",
+        "project",
+        "activity",
         "other"
       ]
     },
