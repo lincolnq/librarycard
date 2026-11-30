@@ -1,0 +1,39 @@
+URL: https://foreignassistance.gov/assets/main.1078002fe7d1ff131d3d.js
+Retrieved: 2026-11-30 (site's own JavaScript bundle; it renders https://foreignassistance.gov/about and /data)
+Raw-SHA256: 87864406fb5c4f7b0abac54a75aebef7a58604f0b9e993e56319d1ceb13a070a
+Raw-Bytes: 467149
+Excerpt: text nodes around 'Open Data License' and the Data Download links, React createElement calls flattened
+---
+"Open Data License"),
+("p",null,"The Department of State provides data on ForeignAssistance.gov to the public to further the agency's values of transparency, participation, and collaboration in tangible ways that benefit the American people. This data is provided as a"," ",
+(Yt.rd,{eventLabel:"Government Work",to:"https://www.usa.gov/government-works",target:"_blank"},"Government Work")," ","and is free of copyright."),
+("p",null,'The Department of State asks that " ForeignAssistance.gov" be cited as the source of the data used from this website.'),
+("p",null,"Data shown on ForeignAssistance.gov are used to report to Congress, the Organization for Economic Cooperation and Development (OECD), the International Aid Transparency Initiative (IATI), and Total Official Support for Sustainable Development (TOSSD). The State Department is providing this information as a public service and makes every effort to provide accurate and complete information. The Department of State expressly disclaims liability arising from use, reference to, or reliance on any data contained on this website. The Department of State makes no representations and grants no warranties, express or implied, and specifically disclaims any other warranties, including any warranty of quality, merchantability, or fitness for a particular use or purpose. The Department of State will make every effort to keep this site current and to correct errors brought to our attention. Errors and data requests are best reported to the U.S. Department of State Office of Foreign Assistance Oversight at"," ",
+("a",{href:"mailto:FAgovInquiries@state.gov"},"FAgovInquiries@state.gov"),"."),
+("p",null,"The data posted on this website may contain links or pointers to information created or maintained by other public and private organizations. These links and pointers are provided to enhance the public's information experience on the website and are not an endorsement of the U.S. government. The Department of State does not control or guarantee the accuracy, relevance, timeliness, or completeness of any linked information. The Department of State makes no claims or guarantees about the accuracy and completeness of external data connected to this website, and expressly disclaims liability for errors or omissions."),
+("h3",null,"Privacy Policy"),
+("p",null,"To view the State Department's privacy policy, please click"," ",
+(Yt.rd,{eventLabel:"State Department Privacy Policy Link",to:"https://www.state.gov/privacy-
+
+--- Data Download links
+eventLabel:"Data Download - Complete Dataset - CSV",to:"/static/us_foreign_aid_complete.csv"
+eventLabel:"Data Download - Complete Dataset - API",to:"/api-docs#/Data%20API/completeData"
+eventLabel:"Data Download - Budget Dataset - CSV",to:"/static/us_foreign_budget_complete.csv"
+eventLabel:"Data Download - Budget Dataset - XLSX",to:"/static/us_foreign_budget_complete.xlsx"
+eventLabel:"Data Download - Country Summary - CSV",to:"/static/us_foreign_aid_country.csv"
+eventLabel:"Data Download - Country Summary - XLSX",to:"/static/us_foreign_aid_country.xlsx"
+eventLabel:"Data Download - Country Summary - API",to:"/api-docs#/Data%20API/byCountry"
+eventLabel:"Data Download - OECD/DAC Sector Summary - CSV",to:"/static/us_foreign_aid_dac_sector.csv"
+eventLabel:"Data Download - OECD/DAC Sector Summary - XLSX",to:"/static/us_foreign_aid_dac_sector.xlsx"
+eventLabel:"Data Download - OECD/DAC Sector Summary - API",to:"/api-docs#/Data%20API/byDAC"
+eventLabel:"Data Download - USG Sector Summary - CSV",to:"/static/us_foreign_aid_usg_sector.csv"
+eventLabel:"Data Download - USG Sector Summary - XLSX",to:"/static/us_foreign_aid_usg_sector.xlsx"
+eventLabel:"Data Download - USG Sector Summary - API",to:"/api-docs#/Data%20API/byUSGSector"
+eventLabel:"Data Download - Managing Agency Summary - CSV",to:"/static/us_foreign_aid_implementing.csv"
+eventLabel:"Data Download - Managing Agency Summary - XLSX",to:"/static/us_foreign_aid_implementing.xlsx"
+eventLabel:"Data Download - Managing Agency Summary - API",to:"/api-docs#/Data%20API/byManagingAgency"
+eventLabel:"Data Download - Funding Agency Summary - CSV",to:"/static/us_foreign_aid_funding.csv"
+eventLabel:"Data Download - Funding Agency Summary - XLSX",to:"/static/us_foreign_aid_funding.xlsx"
+eventLabel:"Data Download - Funding Agency Summary - API",to:"/api-docs#/Data%20API/byFundingAgency"
+eventLabel:"Data Download - Data Dictionary - PDF",to:"/static/DataDictionary_ForeignAssistancegov.pdf"
+eventLabel:"Data Download - Active Projects database",to:"https://www.dfc.gov/what-we-do/active-projects"

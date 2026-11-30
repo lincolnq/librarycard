@@ -1,0 +1,328 @@
+URL: https://catalog.data.gov/dataset/foreignassistance-gov
+Final-URL: https://catalog.data.gov/dataset/foreignassistance-gov
+Retrieved: 2026-11-30T21:10:02+00:00
+HTTP-Status: 200
+Raw-SHA256: 6b66be68a5958e9087568aefe53cd8b28f8ed4f0fcddae98e5f597a894234b6c
+Raw-Bytes: 135265
+---
+Skip to main content 
+
+ An official website of the United States government
+
+ Here’s how you know
+
+ Here’s how you know 
+
+ Official websites use .gov 
+
+ A .gov website belongs to an official government organization in the United States.
+
+ Secure .gov websites use HTTPS 
+
+ A lock ( ) or https:// 
+ means you’ve safely connected to the .gov website. Share sensitive information only on official, secure websites.
+
+ Menu 
+
+ Data 
+
+ Metrics 
+
+ Organizations 
+
+ User Guide 
+
+ Contact 
+
+ Search 
+
+ Return to search results
+
+ ForeignAssistance.gov
+
+ Published by U.S. Department of State Office of Foreign Assistance Oversight 
+
+ | 
+ Department of State 
+
+ | Catalog Last Checked: August 06, 2026 at 10:24 PM 
+
+ | Dataset Last Updated: October 09, 2015 
+
+ ForeignAssistance.gov is the U.S. government's flagship website for U.S. foreign assistance data. It serves as the central platform for budgetary and financial data reported by U.S. government agencies that manage foreign assistance programs and provides links to related strategies and evaluations. The site is updated regularly as new data become available.
+
+ Resources
+
+ 1 resource available
+
+ Resource 1
+
+ CSV
+
+ Visit Page
+
+ Find Related Datasets
+
+ Search by Tags
+
+ Click any tag below to search for similar datasets
+
+ Aid
+
+ Democracy
+
+ Economic Development
+
+ Environment
+
+ Foreign Affairs
+
+ Foreign Assistance
+
+ Governance
+
+ Health
+
+ Security
+
+ + 1 more
+
+ Complete Metadata
+
+ @type 
+
+ dcat:Dataset
+
+ accessLevel 
+
+ public
+
+ accessRights 
+
+ public
+
+ bureauCode 
+
+ [ 
+ "014:00" 
+ ] 
+
+ contactPoint 
+
+ { 
+ "fn" : "FA Inquiries" , 
+ "@type" : "vcard:Contact" , 
+ "hasEmail" : "mailto:FAgovInquiries@state.gov" 
+ } 
+
+ description 
+
+ ForeignAssistance.gov is the U.S. government's flagship website for U.S. foreign assistance data. It serves as the central platform for budgetary and financial data reported by U.S. government agencies that manage foreign assistance programs and provides links to related strategies and evaluations. The site is updated regularly as new data become available.
+
+ distribution 
+
+ [ 
+ { 
+ "@type" : "dcat:Distribution" , 
+ "format" : "CSV, XLSX, API" , 
+ "accessURL" : " http://foreignassistance.gov/data " 
+ } 
+ ] 
+
+ identifier 
+
+ "216284" 
+
+ keyword 
+
+ [ 
+ "Aid" , 
+ "Democracy" , 
+ "Economic Development" , 
+ "Environment" , 
+ "Foreign Affairs" , 
+ "Foreign Assistance" , 
+ "Governance" , 
+ "Health" , 
+ "Security" 
+ ] 
+
+ landingPage 
+
+ { 
+ "@id" : " http://foreignassistance.gov/ " , 
+ "@type" : "WebPage" , 
+ "title" : "Foreign Assistance Landing Page" 
+ } 
+
+ modified 
+
+ 2015-10-09
+
+ programCode 
+
+ [ 
+ "014:002" 
+ ] 
+
+ publisher 
+
+ { 
+ "name" : "U.S. Department of State Office of Foreign Assistance Oversight" , 
+ "@type" : "org:Organization" 
+ } 
+
+ rights 
+
+ [ 
+ "This data is provided as a Government Work and is free of copyright. The Department of State asks that ForeignAssistance.gov be cited as the source of the data used from this website." 
+ ] 
+
+ theme 
+
+ [ 
+ "International Security" 
+ ] 
+
+ title 
+
+ ForeignAssistance.gov
+
+ Contact
+
+ Have questions or suggestions about this dataset? Reach out to the contact below.
+
+ Name
+
+ FA Inquiries
+
+ Email
+
+ fagovinquiries@state.gov
+
+ Access & Use
+
+ Access Level
+
+ public
+
+ Dataset Information
+
+ Dataset Last Updated
+
+ October 09, 2015
+
+ Metadata Information
+
+ Catalog Last Checked
+
+ August 06, 2026 at 10:24 PM
+
+ Harvest Record
+
+ View Raw Data
+
+ About 
+
+ Open Government 
+
+ Website Policies 
+
+ Sitemap 
+ -->
+ PERFORMANCE.GOV 
+
+ Data.gov on Github 
+
+ Follow @GSA
+
+ data.gov
+
+ An official website of the GSA's Technology Transformation Services 
+
+ About GSA 
+
+ Accessibility statement 
+
+ FOIA requests 
+
+ No FEAR Act data 
+
+ Office of the Inspector General 
+
+ Performance reports 
+
+ Privacy policy 
+
+ Looking for U.S. government information and services?
+
+ Visit USA.gov 
+
+ Feedback 
+
+ Contact us
+
+ How can we help you?
+
+ General Question or Issue 
+ For questions about Data.gov or to report a problem 
+
+ Data.gov Feedback 
+ Share suggestions to improve Data.gov features and content 
+
+ Contact USA.gov 
+ For questions about federal government services (not Data.gov specific) 
+
+ Default Ticket Form
+
+ Your name
+
+ Email address
+
+ Subject
+
+ Description
+
+ Please enter the details of your request. A member of our support staff will respond as soon as possible.
+
+ Attachments
+
+ Add up to 5 files
+
+ Send 
+
+ Data.gov Feedback
+
+ Your name
+
+ Email address
+
+ Subject
+
+ Description
+
+ Please enter the details of your request. A member of our support staff will respond as soon as possible.
+
+ Attachments
+
+ Add up to 5 files
+
+ Send 
+
+ Contact the USAGov team
+
+ Your name
+
+ Email address
+
+ Subject
+
+ Description
+
+ Please enter the details of your request. A member of our support staff will respond as soon as possible.
+
+ Attachments
+
+ Add up to 5 files
+
+ Send
