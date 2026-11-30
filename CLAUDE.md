@@ -17,7 +17,8 @@ rebuilt by `odc mirror --due` (Python, GitHub Actions) whenever change detection
 `docs/MIRROR.md`. The Python `odc-server` (stdio) fetches directly from publishers and is used for local work,
 `link_only` sources and contract tests.
 
-Non-goals (do not build these): answering questions / NL Q&A / precomputed answers; anything requiring
+Non-goals (do not build these): answering questions / NL Q&A / precomputed answers; server-side aggregation (we
+are not a data warehouse: serve the publisher's own summary tables instead, see docs/ADDING_A_SOURCE.md §2b); anything requiring
 credentials, sign-up, or a data-use agreement (those get catalog-only `access.method: restricted` entries with
 no adapter); mirroring `link_only` data.
 

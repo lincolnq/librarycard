@@ -44,6 +44,34 @@ Failing a screen → add an entry to `ops/queue.yaml` (`id`, `name`, `homepage`,
 - [ ] Find the **stable** machine endpoint (API base URL, bulk-file URL pattern, bucket prefix). Prefer endpoints with
       version numbers or year segments over "latest" links that silently change.
 - [ ] Fetch a small sample with curl and look at the real columns, codes, sentinel values and encodings.
+- [ ] **Look for the publisher's own summary tables** (see [§2b](#2b-summary-tables)). Note what they are and their
+      grain before designing the adapter.
+
+## 2b. Summary tables
+
+librarycard is **not a data warehouse**: it does not aggregate on the server (no group-by/sum in `fetch`, no totals we
+compute ourselves). Agents can only total what fits in a few `fetch` calls (5,000 rows each). So when the full data is
+large, a question like "USAID disbursements per year" or "contributions by state" can't be answered from raw rows.
+The fix is the **publisher's own** aggregates, served alongside the full data. They are official numbers with the
+publisher's own handling of suppression, revisions and double counting.
+
+- [ ] Ask: what are the 2–3 most common "total by X over time" questions for this source? Could an agent answer each
+      within ~5,000 rows of the full data with your partitions? If not, look for summary tables.
+- [ ] Where to look: "summary", "totals", "by agency/state/country/sector", "time series", "tables" downloads next to
+      the full file; API endpoints that return aggregates; the publisher's own dashboard data files.
+      Examples: ForeignAssistance.gov's agency/country/sector summary CSVs; FEC's committee and candidate summaries;
+      Census CBP's US/state files next to county files.
+- [ ] Serve them in the **same** source under a `table` dimension (`transactions` / `summary_<grain>`, or
+      similar), when they come from the same release and license. Use a separate catalog entry only if they have a
+      different license, cadence or publisher. Adding `table` to an existing source must not break existing filters:
+      default to the detail table, or key partitions so old queries still resolve.
+- [ ] Document them in the description, `usage` and caveats: which table answers which question, the summary's
+      grain, and how it reconciles with the detail rows (partial latest period, regional/"worldwide" rows,
+      suppression, revisions).
+- [ ] Add a contract case that uses a summary table to answer a "total by X over time" question.
+- [ ] Never compute our own totals as a substitute. If the publisher has none and a common question can't be
+      answered, say so in `usage` (e.g. "for national totals, narrow by state and year, or use <other source>"),
+      and note it in the PR for the operator.
 
 ## 3. License (docs/POLICY.md#licensing)
 
@@ -146,6 +174,8 @@ Failing a screen → add an entry to `ops/queue.yaml` (`id`, `name`, `homepage`,
 4. Change detection configured and tested (baseline then unchanged).
 5. Hosts in `ops/network-allowlist.txt`; not in `ops/queue.yaml`.
 6. `odc validate`, offline tests and `odc contract <id>` all pass.
+7. The common "total by X over time" questions are answerable: from the publisher's summary tables (§2b) if the full
+   data is too large to total in a few fetches, or `usage` says plainly that they aren't.
 
 ## Lessons learned (append as you go)
 
