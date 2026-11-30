@@ -71,6 +71,7 @@ queued:
       app identifier is not a credential. Licence would also need checking: HAPI rows inherit the licences of their
       HDX source datasets (resource_hdx_id links each row to one), and the HAPI Terms of Use page
       (https://data.humdata.org/hapi/terms) served an AWS WAF challenge to scripts, so it is currently unreadable.
+    added: "2026-11-30"
   - id: us-foreign-assistance
     name: ForeignAssistance.gov complete dataset (US foreign assistance obligations and disbursements by country, sector, agency, implementing partner, fiscal year)
     homepage: https://foreignassistance.gov/data
