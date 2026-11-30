@@ -1,0 +1,72 @@
+schema_version: 1
+id: dhs-program-microdata
+name: The DHS Program survey datasets (unit-level recode microdata, HIV and GPS files)
+publisher:
+  name: The Demographic and Health Surveys (DHS) Program, ICF (originally funded by USAID)
+  url: https://dhsprogram.com
+  type: other_reputable
+homepage: https://dhsprogram.com/data/available-datasets.cfm
+description: >-
+  Unit-level data from 370+ Demographic and Health Surveys, Malaria Indicator Surveys, AIDS Indicator Surveys and
+  Service Provision Assessments in 90+ countries since 1985: household, women's, men's, child, birth and couple
+  recode files (Stata, SPSS, SAS, flat), plus HIV test results and displaced cluster GPS coordinates. Needed for
+  any tabulation DHS does not publish as an indicator. Free, but access requires registration and an approved
+  research project, and redistribution is prohibited, so this catalog only lists it.
+domains: [global_health, demographics, international_development]
+tags: [dhs, demographic-and-health-surveys, microdata, recode, household-survey, icf, usaid, mis, ais, spa, gps, hiv]
+coverage:
+  geography: 90+ low- and middle-income countries
+  countries: [AF, AL, AM, AO, AZ, BD, BF, BI, BJ, BO, BR, BW, CD, CF, CG, CI, CM, CO, CV, DO, EC, EG, ER, ET, GA, GH, GM, GN, GQ, GT, GY, HN, HT, ID, IN, JO, KE, KG, KH, KM, KZ, LA, LK, LR, LS, MA, MD, MG, ML, MM, MR, MV, MW, MX, MZ, NA, NE, NG, NI, NP, PE, PG, PH, PK, PY, RW, SD, SL, SN, ST, SV, SZ, TD, TG, TH, TJ, TL, TM, TN, TR, TT, TZ, UA, UG, UZ, VN, WS, YE, ZA, ZM, ZW]
+  geographic_granularity: [household, person, site]
+  time_range:
+    start: "1985"
+    end: null
+    notes: One dataset set per survey; new surveys released with their final reports.
+  temporal_granularity: irregular
+  unit_of_observation: Household, individual respondent, child or birth (per recode file); survey cluster for GPS files
+access:
+  method: restricted
+  endpoints:
+    - url: https://dhsprogram.com/data/dataset_admin/login_main.cfm
+      description: Registration and login; access is requested per country for a described research project
+  formats: [stata, spss, sas, flat]
+  auth: registration_required
+  restricted_reason: Downloads require a registered account and an approved research-project request (reviewed in 24-48 hours); terms forbid sharing or redistributing the data and restrict use to the registered study. This repo stores no credentials.
+  notes: >-
+    Dataset list (metadata only, keyless) https://api.dhsprogram.com/rest/dhs/datasets?f=html . Published
+    aggregate indicators from the same surveys are fetchable through dhs-program-indicators. Harmonised versions of
+    many DHS variables are distributed by IPUMS-DHS (https://www.idhsdata.org), also with registration.
+update:
+  cadence: irregular
+  expected_lag: Datasets are usually released with or shortly after the survey's final report.
+change_detection:
+  method: none
+  poll_interval_days: 30
+license:
+  name: The DHS Program Datasets Terms of Use
+  spdx: null
+  url: https://dhsprogram.com/Data/terms-of-use.cfm
+  redistribution: link_only
+  commercial_use: "no"
+  attribution: "ICF. The DHS Program <Country> <Survey> [Dataset]. <File name>. Data extract from <file>. IPUMS-DHS or DHS Program, Rockville, Maryland: ICF [Distributor], <year>."
+  evidence: evidence/licenses/dhs-program-microdata/
+  checked_at: "2026-11-30"
+  notes: Registration-only; use limited to the registered research; no sharing, no redistribution "directly or within any tool/dashboard"; no commercial use.
+key_variables:
+  - name: v005
+    definition: Women's individual sample weight (6 decimals implied), per publisher documentation (DHS Recode Manual), not verified.
+  - name: v021 / v022 / v023
+    definition: Primary sampling unit, sample stratum and stratification used in design, per publisher documentation, not verified.
+  - name: hv270
+    definition: Household wealth index quintile, per publisher documentation, not verified.
+caveats:
+  - Not fetchable here. Register at dhsprogram.com and request access per country for a described research project; data may be used only for that project and may not be shared or redistributed.
+  - Complex survey design; weights, clusters and strata must be used for estimates and standard errors (see the Guide to DHS Statistics).
+  - GPS cluster coordinates are randomly displaced (up to 2 km urban, 5 km rural, 10 km for 1% of rural clusters) to protect respondent privacy.
+related: [dhs-program-indicators]
+status: healthy
+status_reason: Catalog-only entry; access restricted (registration and approved research project required).
+status_since: "2026-11-30"
+last_verified: "2026-11-30"
+adapter: null
+adapter_version: null

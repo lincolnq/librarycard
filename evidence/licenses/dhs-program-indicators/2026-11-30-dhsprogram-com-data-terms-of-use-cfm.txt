@@ -1,0 +1,336 @@
+URL: https://dhsprogram.com/Data/terms-of-use.cfm
+Final-URL: https://dhsprogram.com/Data/terms-of-use.cfm
+Retrieved: 2026-11-30T21:10:16+00:00
+HTTP-Status: 200
+Raw-SHA256: 658c7860d3282039032d6e040e401a750965051a1c17e61e9b733373d3051bbf
+Raw-Bytes: 35737
+---
+Search 
+
+ Login 
+
+ The DHS Program 
+
+ Search: 
+
+ Search 
+
+ Countries 
+
+ Countries List 
+
+ Interactive Map 
+
+ Data 
+
+ Using Datasets for Analysis 
+
+ Guide to DHS Statistics 
+
+ Download Datasets 
+
+ IPUMS-DHS 
+
+ DHS User Forum 
+
+ STATcompiler 
+
+ Mobile App 
+
+ DHS API 
+
+ Visualizations 
+
+ Publications 
+
+ Publications Search 
+
+ Journal Articles Search 
+
+ Publications Catalog 
+
+ Methodology 
+
+ Survey Types 
+
+ Survey Characteristics Search 
+
+ Questionnaires and Manuals 
+
+ Tabulation Plan for DHS Final Report 
+
+ Tabulation Plan for Key Indicators Report 
+
+ Survey Process 
+
+ Survey Questions Database 
+
+ GIS 
+
+ Dissemination 
+
+ Capacity Strengthening 
+
+ Research 
+
+ Featured Studies 
+
+ DHS Fellows Program 
+
+ Topics 
+
+ Childhood Mortality 
+
+ COVID-19 
+
+ Family Planning 
+
+ Gender 
+
+ Malaria 
+
+ Maternal Mortality 
+
+ Nutrition 
+
+ SDGs 
+
+ Wealth Index 
+
+ More topics 
+
+ LOGIN 
+
+ The DHS Program  >  Data  >  Datasets Terms of Use 
+
+ ABOUT THE DATA 
+
+ Getting Started 
+
+ Data Collection 
+
+ Data Processing 
+
+ Recommended Citations 
+
+ UNDERSTANDING SURVEY STATISTICS 
+
+ Data Quality and Use 
+
+ Data Tabulation Plan 
+
+ Survey Indicators 
+
+ Data Tools and Manuals 
+
+ Online Guide to DHS Statistics 
+
+ WORKING WITH DATASETS 
+
+ Using Datasets for Analysis 
+
+ Model Datasets 
+
+ Data Variables & Definitions 
+
+ Dataset Types 
+
+ File Formats 
+
+ File Types & Names 
+
+ Merging Datasets 
+
+ Calculating the Age of Children 
+
+ Contraceptive Calendar Tutorial 
+
+ Terms of Use 
+
+ DHS GitHub Code Share 
+
+ DATASET ACCESS 
+
+ Access Instructions 
+
+ Available Datasets 
+
+ ONLINE TOOLS 
+
+ STATcompiler 
+
+ Mobile App 
+
+ DHS User Forum 
+
+ DHS API 
+
+ IPUMS DHS 
+
+ Spatial Data Repository 
+
+ Malaria Indicator Surveys 
+
+ Wealth Index Construction 
+
+ Visualizations 
+
+ SAE4Health 
+
+ rDHS 
+
+ Terms of Use
+
+ The DHS Program is authorized to distribute datasets for legitimate academic research.   
+
+ Conditions of Use for The DHS Program datasets  
+
+(applies to all datasets downloaded from The DHS Program website: www.dhsprogram.com)
+
+ Agree to use the requested data only for the registered research or study.
+
+ Agree to submit a new research project request if I want to use the data for another purpose (using the “Create a New Project” link in my DHS user account).
+
+ Agree that the datasets will not be shared with other researchers without the written consent of The DHS Program.
+
+ Agree to keep the data files in a secure location where they cannot be accessed by unauthorized users.
+
+ Agree to treat all data as confidential, and to make no effort to identify any individual, household, or enumeration area in the survey.
+
+ Agree that no results will be published in which communities or individuals can be identified.
+
+ Agree that the data will not be used for any marketing or commercial venture.
+
+ Agree that the DHS micro-level data will not be re-distributed, either directly or within any tool/dashboard.
+
+ Agree to submit a copy of any reports/publications resulting from using the data files to: references@dhsprogram.com.
+
+ Condition of use for Bangladesh datasets 
+
+ Agree to send a copy of any publication, paper, article, report and/or book based on the data, to: NIPORT Library, NIPORT, Azimpur, Dhaka-1205, Bangladesh; email: niportru@citechco.net.
+
+ Condition of use for Botswana datasets 
+
+ Agree to send a copy of any publication, paper, article, report and/or book based on the data, to: Statistician General, Statistics Botswana, Private Bag F193., Francistown, email: nmkgosiyame@statsbots.org.bw
+
+ Condition of use for Cambodia datasets 
+
+ Agree to send ten (10) copies of any publication, paper, article, report and/or book based on the data, to: National Institute of Statistics/MOH, 386 Monivong Bd., Phnom Penh, Cambodia
+
+ Conditions of use for Vietnam 2005 datasets 
+
+ Agree to submit any paper, article, report and/or book based on the Vietnam 2005 data, to NIHE & GSO for approval, prior to publication: To send 10 copies of the paper, article, report and/or book to GSO and NIHE. General Statistical Office (GSO), 2 Hoang Van Thu Street, Ha Noi, Vietnam. 
+
+The National Institute of Hygiene and Epidemiology (NIHE), 1 Yersin Street, Ha Noi, Vietnam.
+
+ Agree to send 10 copies of the paper, article, report and/or book to GSO and NIHE. General Statistical Office (GSO), 2 Hoang Van Thu Street, Ha Noi, Vietnam; The National Institute of Hygiene and Epidemiology (NIHE), 1 Yersin Street, Ha Noi, Vietnam
+
+ Download Datasets
+
+ The DHS Program is authorized to distribute, at no cost, unrestricted survey data files for legitimate academic research. Registration is required for access to data.
+
+ Login Available Datasets Data Availability Status Registration Rationale 
+
+ Guide to Using Datasets
+
+ Guide to DHS Statistics DHS Recode Manual DHS Tabulation Plan FAQs 
+
+ WHO WE ARE 
+
+ News about the DHS Program 
+
+ Leadership 
+
+ News Room 
+
+ Contact Us 
+
+ Employment 
+
+ Privacy Policy 
+
+ Countries 
+
+ Countries List 
+
+ Interactive Map 
+
+ Methodology 
+
+ Survey Types 
+
+ Survey Characteristics Search 
+
+ Questionnaires 
+
+ Survey Process 
+
+ Privacy of Respondents 
+
+ GIS 
+
+ Dissemination 
+
+ Capacity Strengthening 
+
+ RESEARCH 
+
+ Contraceptive Profiles 
+
+ DHS Fellows Program 
+
+ DATA 
+
+ Using Datasets for Analysis 
+
+ Guide to DHS Statistics 
+
+ Download Datasets 
+
+ Dataset Login 
+
+ IPUMS-DHS 
+
+ DHS User Forum 
+
+ STATcompiler 
+
+ Mobile App 
+
+ DHS API 
+
+ Visualizations 
+
+ PUBLICATIONS 
+
+ Publications Search 
+
+ Journal Articles Search 
+
+ Publications Catalog 
+
+ TOPICS 
+
+ Childhood Mortality 
+
+ COVID-19 
+
+ Family Planning 
+
+ Gender 
+
+ Malaria 
+
+ Maternal Mortality 
+
+ Nutrition 
+
+ Wealth Index 
+
+ SDGs 
+
+ More Topics 
+
+ICF, 530 Gaither Road, Suite 500, Rockville, MD 20850
+
+Tel: +1 301 407-6500 * Fax: +1 301 407-6501
