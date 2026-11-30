@@ -57,6 +57,21 @@ queued:
       close to ODC_MAX_DOWNLOAD_BYTES=1.5 GB and too slow for on-demand fetches of large states).
       Not built in the 2026-11-24 demographics batch for time; PL 94-171 (census-decennial-2020-pl) covers the core counts.
     added: "2026-11-24"
+  - id: ocha-hdx-hapi
+    name: HDX HAPI (Humanitarian API) standardised indicator tables
+    homepage: https://hapi.humdata.org/docs
+    reason: credentials
+    detail: >-
+      Checked 2026-11-30. Every HAPI request needs an app_identifier (base64 of a self-chosen application name and an
+      email address, issued instantly by /api/v2/encode_app_identifier with no account); a request without one returns
+      HTTP 403 {"error":"Invalid app identifier"}. POLICY §Credentials treats any key as restricted, so HAPI is
+      described inside the catalog-only `ocha-hdx` entry instead of getting an adapter. Its tables (needs, IDPs,
+      refugees, operational presence, funding, conflict events, food security/prices, poverty, baseline population,
+      rainfall; by admin1/admin2) would be a good mirror candidate if the operator decides a self-issued, email-tagged
+      app identifier is not a credential. Licence would also need checking: HAPI rows inherit the licences of their
+      HDX source datasets (resource_hdx_id links each row to one), and the HAPI Terms of Use page
+      (https://data.humdata.org/hapi/terms) served an AWS WAF challenge to scripts, so it is currently unreadable.
+    added: "2026-11-30"
   - id: us-foreign-assistance
     name: ForeignAssistance.gov complete dataset (US foreign assistance obligations and disbursements by country, sector, agency, implementing partner, fiscal year)
     homepage: https://foreignassistance.gov/data

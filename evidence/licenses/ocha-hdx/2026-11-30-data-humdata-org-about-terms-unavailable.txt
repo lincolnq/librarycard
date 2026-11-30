@@ -1,0 +1,3 @@
+URL: https://data.humdata.org/about/terms
+Attempted: 2026-11-30T21:07:30+00:00
+Error: HTTP 202 from https://data.humdata.org/about/terms: 

@@ -1,0 +1,155 @@
+schema_version: 1
+id: ihme-gbd-results
+name: Global Burden of Disease (GBD) Results
+publisher:
+  name: Institute for Health Metrics and Evaluation (IHME), University of Washington
+  url: https://www.healthdata.org
+  type: research_institution
+homepage: https://vizhub.healthdata.org/gbd-results/
+description: >-
+  Modeled estimates from IHME's Global Burden of Disease study (latest round GBD 2023): deaths, YLLs, YLDs, DALYs,
+  incidence, prevalence, MMR, life expectancy, HALE, population and risk-attributable burden for about 292 causes, 375
+  diseases and injuries and 88 risk factors, by location, age, sex and year from 1990, each with 95% uncertainty
+  intervals. Estimates are produced by IHME's modelling pipeline (CODEm, DisMod-MR, comparative risk assessment) from
+  vital registration, surveys, registries and literature. Beyond Google Data Commons, which carries headline mortality
+  and life-expectancy series from WHO/UN/World Bank but no GBD DALYs or cause- and risk-specific burden, GBD adds
+  comparable cause x risk x age x sex burden for every country and subnational estimates for 660 locations in some
+  countries. Catalog-only: downloads need a free IHME account and a non-commercial user agreement that forbids
+  redistribution.
+domains: [global_health, health]
+tags: [gbd, global-burden-of-disease, ihme, dalys, ylls, ylds, mortality, causes-of-death, risk-factors, prevalence, incidence, life-expectancy, hale, subnational, ghdx, burden-of-disease]
+coverage:
+  geography: >-
+    Global, GBD regions and super-regions, 204 countries and territories (UN members except Liechtenstein, plus
+    Palestine, Taiwan and 10 dependent territories), and subnational units (states, provinces, regions; 660 locations
+    in GBD 2023) for about 17 countries, e.g. Brazil, China, India, Indonesia, Mexico, South Africa, the UK and the
+    US; see the GBD location hierarchy for the current list.
+  countries: [AD, AE, AF, AG, AL, AM, AO, AR, AS, AT, AU, AZ, BA, BB, BD, BE, BF, BG, BH, BI, BJ, BM, BN, BO, BR, BS, BT, BW, BY, BZ, CA, CD, CF, CG, CH, CI, CK, CL, CM, CN, CO, CR, CU, CV, CY, CZ, DE, DJ, DK, DM, DO, DZ, EC, EE, EG, ER, ES, ET, FI, FJ, FM, FR, GA, GB, GD, GE, GH, GL, GM, GN, GQ, GR, GT, GU, GW, GY, HN, HR, HT, HU, ID, IE, IL, IN, IQ, IR, IS, IT, JM, JO, JP, KE, KG, KH, KI, KM, KN, KP, KR, KW, KZ, LA, LB, LC, LK, LR, LS, LT, LU, LV, LY, MA, MC, MD, ME, MG, MH, MK, ML, MM, MN, MP, MR, MT, MU, MV, MW, MX, MY, MZ, NA, NE, NG, NI, NL, "NO", NP, NR, NU, NZ, OM, PA, PE, PG, PH, PK, PL, PR, PS, PT, PW, PY, QA, RO, RS, RU, RW, SA, SB, SC, SD, SE, SG, SI, SK, SL, SM, SN, SO, SR, SS, ST, SV, SY, SZ, TD, TG, TH, TJ, TK, TL, TM, TN, TO, TR, TT, TV, TW, TZ, UA, UG, US, UY, UZ, VC, VE, VI, VN, VU, WS, YE, ZA, ZM, ZW]
+  geographic_granularity: [nation, admin1, admin2]
+  time_range:
+    start: "1990"
+    end: "2023"
+    notes: >-
+      GBD 2023 results cover 1990-2023 (population and some demographic series from 1950). Each GBD round re-estimates
+      the entire time series; older rounds (GBD 2019, GBD 2021) remain downloadable but are not comparable with GBD
+      2023. admin2 applies only to a few countries (e.g. English local authorities); most subnational detail is admin1.
+  temporal_granularity: annual
+  unit_of_observation: >-
+    One estimate (mean with lower and upper 95% uncertainty bounds) for a measure x location x age group x sex x
+    cause (or risk/REI) x metric (number, percent, rate) x year.
+access:
+  method: restricted
+  endpoints:
+    - url: https://vizhub.healthdata.org/gbd-results/
+      description: >-
+        GBD Results Tool (JavaScript web app). Requires a free IHME account and acceptance of the Free-of-Charge
+        Non-Commercial User Agreement; CSV downloads are capped at 100,000 rows per request and a per-user total.
+    - url: https://ghdx.healthdata.org/
+      description: >-
+        Global Health Data Exchange: GBD 2021 and earlier data resources, cause/REI/location hierarchies and code
+        books. Served behind a Cloudflare JavaScript challenge to scripts (HTTP 403, 2026-11-30); same IHME terms.
+  formats: [csv]
+  rate_limits: 100,000 rows per GBD Results request; additional download quota by request form, in 100,000-row increments.
+  auth: registration_required
+  restricted_reason: >-
+    GBD Results downloads require a (free) IHME account and click-through acceptance of IHME's non-commercial user
+    agreement, which forbids redistribution and third-party download hosting; GHDx is behind publisher bot protection.
+    No keyless stable download exists, so this server neither fetches nor mirrors GBD data.
+  notes: >-
+    How to get the data. (1) Humans: sign in at https://vizhub.healthdata.org/gbd-results/, pick GBD round, measure
+    (Deaths, DALYs, YLLs, YLDs, Prevalence, Incidence, ...), metric (Number/Percent/Rate), cause or risk, location, age,
+    sex and year, then download CSV (columns measure, location, sex, age, cause or rei, metric, year, val, upper, lower).
+    Split large requests by location or year to stay under 100,000 rows. Use the GBD cause, REI and location hierarchies
+    (linked from the results page) to choose IDs. (2) Agents in Claude: IHME runs an official "IHME GBD" connector
+    (GBD 2023 MCP) that answers from published GBD estimates; the user enables it under Settings > Connectors and signs in
+    with a free IHME account (see https://www.healthdata.org/explore-gbd-2023-study-estimates-claude). It has no public
+    MCP URL for other clients. (3) Quick looks without download: GBD Compare (https://vizhub.healthdata.org/gbd-compare/).
+    Commercial users must license the data from IHME (engage@healthdata.org per IHME's terms page).
+update:
+  cadence: irregular
+  expected_lag: >-
+    A GBD round is published roughly every 2-3 years, about 2 years after its final estimation year (GBD 2021 released
+    2024; GBD 2023 results October 2025).
+  notes: Each round replaces the whole back-series; IHME also issues interim corrections within a round.
+change_detection:
+  method: none
+  poll_interval_days: 90
+  notes: Catalog-only restricted entry; the results tool is a logged-in web app and GHDx is bot-protected.
+license:
+  name: IHME Free-of-Charge Non-Commercial User Agreement (University of Washington); commercial use requires a paid licence
+  spdx: null
+  url: https://www.healthdata.org/Data-tools-practices/data-practices/ihme-free-charge-non-commercial-user-agreement
+  redistribution: link_only
+  commercial_use: "no"
+  attribution: >-
+    Source: Institute for Health Metrics and Evaluation. Used with permission. All rights reserved. Cite as: Institute
+    for Health Metrics and Evaluation (IHME). GBD Results. Seattle, WA: IHME, University of Washington, 2025. Available
+    from https://vizhub.healthdata.org/gbd-results/ (accessed <date>).
+  evidence: evidence/licenses/ihme-gbd-results/
+  checked_at: "2026-11-30"
+key_variables:
+  - name: measure
+    label: Measure
+    definition: Deaths, DALYs (disability-adjusted life years), YLLs, YLDs, Prevalence, Incidence, MMR, life expectancy, HALE, SEV, etc. (per publisher documentation, not verified by download).
+  - name: metric
+    label: Metric
+    definition: Number, Percent (share of all causes / of the parent) or Rate (per 100,000 population; age-standardised rates use the GBD world standard population).
+  - name: cause
+    label: Cause
+    definition: GBD cause in a 4-level hierarchy (e.g. Communicable, maternal, neonatal and nutritional diseases > Respiratory infections and tuberculosis > Tuberculosis); cause_id in ID downloads.
+  - name: rei
+    label: Risk / etiology / impairment
+    definition: Risk factor (e.g. High fasting plasma glucose), etiology or impairment for attributable-burden and exposure (SEV) results; rei_id in ID downloads.
+  - name: location
+    label: Location
+    definition: GBD location (Global, region, country/territory, subnational unit) with location_id from the GBD location hierarchy (not ISO codes).
+  - name: age
+    label: Age group
+    definition: GBD age group (5-year bands, <5, 15-49, 70+, All ages, Age-standardized, ...).
+  - name: val
+    label: Estimate
+    definition: Mean of the posterior draws for the selected measure/metric.
+  - name: upper
+    label: Upper bound
+    definition: 97.5th percentile of the draws (upper bound of the 95% uncertainty interval); `lower` is the 2.5th percentile.
+caveats:
+  - >-
+    Non-commercial use only, and no redistribution: IHME's Free-of-Charge Non-Commercial User Agreement lets registered
+    users download and analyse the data and publish results, but forbids copying, distributing or re-hosting the data sets
+    and building similar data sets; commercial users need a paid licence from IHME. That is why this server neither
+    mirrors nor fetches GBD; link to the GBD Results tool instead. Publications must carry "Source: Institute for Health
+    Metrics and Evaluation. Used with permission. All rights reserved."
+  - >-
+    Every value is a modelled estimate, not an observation. For many country-year-cause cells (especially in countries
+    with weak vital registration) the estimate is driven mostly by covariates and borrowing strength from neighbouring
+    countries, ages and years; it can differ sharply from national statistics, WHO GHE or UN IGME figures for the same
+    quantity. Check the data sources tool before treating a value as measured.
+  - >-
+    Always report the 95% uncertainty interval (lower, upper), not only `val`. Intervals are wide for sparse-data
+    locations, small causes and subnational units; changes over time or differences between places can fall well
+    within the interval. Do not compute your own sums of upper/lower bounds; aggregate means only.
+  - >-
+    Each GBD round (2019, 2021, 2023, ...) re-estimates the entire series back to 1990 with new data, models, cause lists
+    and location sets. Never mix rounds in one series or compare one round's 2019 value with another round's 2023 value;
+    cite the round (e.g. "GBD 2023") with every number.
+  - >-
+    Locations use GBD location_ids and names, not ISO codes, and some GBD "countries" are territories; subnational
+    estimates exist only for selected countries and use GBD's own unit definitions, which may not match current admin
+    boundaries.
+  - >-
+    Rates come as crude (Rate for a specific age group or All ages) and Age-standardized (separate age group). Compare
+    places using age-standardized rates; use counts for planning. Percent is a share of the parent cause or of all
+    causes, not a prevalence.
+  - >-
+    Risk-attributable burden (PAFs) for different risks overlaps and cannot be summed across risks; DALYs = YLLs + YLDs
+    only within the same round, cause, location, age, sex and year.
+  - >-
+    Download limits (100,000 rows per request) make full extracts slow; IHME does not approve public requests for data
+    to write global-level papers.
+related: [data-commons]
+status: healthy
+status_reason: Catalog-only entry; GBD Results downloads require an IHME account and a non-commercial agreement that forbids redistribution.
+status_since: "2026-11-30"
+last_verified: "2026-11-30"
+adapter: null
+adapter_version: null

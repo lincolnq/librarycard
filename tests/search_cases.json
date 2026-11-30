@@ -27,6 +27,8 @@
  "county land area latitude longitude": "census-gazetteer",
  "county health outcomes rankings": "county-health-rankings",
  "individual campaign contributions donors": "fec-individual-contributions",
+ "global burden of disease dalys": "ihme-gbd-results",
+ "humanitarian data exchange": "ocha-hdx",
  "child stunting by region demographic and health survey": "dhs-program-indicators",
  "dhs survey microdata recode": "dhs-program-microdata",
  "foreign aid projects by donor and recipient": "oecd-crs",

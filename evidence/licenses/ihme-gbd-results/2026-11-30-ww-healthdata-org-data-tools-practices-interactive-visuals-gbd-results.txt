@@ -1,0 +1,412 @@
+URL: https://www.healthdata.org/data-tools-practices/interactive-visuals/gbd-results
+Final-URL: https://www.healthdata.org/data-tools-practices/interactive-visuals/gbd-results
+Retrieved: 2026-11-30T21:07:28+00:00
+HTTP-Status: 200
+Raw-SHA256: 617ead11e3b474e9e406f13aa42899fd5bab836d02c4dd1914a173891b97444f
+Raw-Bytes: 129194
+---
+Skip to main content
+
+ Institute for Health Metrics and Evaluation
+
+ Contact us 
+
+ Research library 
+
+ Data catalog 
+
+ Give now 
+
+ English
+
+ English 
+ Spanish 
+
+ Main navigation
+
+ Research and analysis
+
+ Close 
+
+ Research and analysis overview
+
+ Health topics
+
+ 21st century threats to health
+
+ Air pollution
+
+ Alcohol use
+
+ Antimicrobial resistance (AMR)
+
+ Burden of Proof
+
+ Child health
+
+ All topics
+
+ English
+
+ English 
+ Spanish 
+
+ Global Burden of Disease (GBD) study
+
+ GBD home
+
+ GBD Collaborator Network
+
+ GBD Learning Center
+
+ English
+
+ English 
+ Spanish 
+
+ Health by location
+
+ Country profiles
+
+ US health
+
+ English
+
+ English 
+ Spanish 
+
+ Health policy and planning
+
+ Health financing
+
+ Health forecasting
+
+ Program and policy evaluations
+
+ Population
+
+ English
+
+ English 
+ Spanish 
+
+ Program in Cardiovascular Health Metrics
+
+ Explore all publications
+
+ English
+
+ English 
+ Spanish 
+
+ Data tools and practices
+
+ Close 
+
+ Data tools and practices overview
+
+ Explore our data tools
+
+ Explore GBD 2023 study estimates with Claude
+
+ Data sources catalog
+
+ Interactive data visuals
+
+ Verbal autopsy tool
+
+ English
+
+ English 
+ Spanish 
+
+ Data practices
+
+ Data access
+
+ Data transparency
+
+ Data use agreement
+
+ How we collect data
+
+ Terms and conditions
+
+ English
+
+ English 
+ Spanish 
+
+ Data for the private sector
+
+ English
+
+ English 
+ Spanish 
+
+ News and events
+
+ Close 
+
+ Newsroom
+
+ Blog
+
+ Media
+
+ News releases
+
+ IHME in the news
+
+ Global Health Insights Podcast
+
+ Videos
+
+ Events
+
+ English
+
+ English 
+ Spanish 
+
+ English
+
+ English 
+ Spanish 
+
+ About us
+
+ Close 
+
+ About IHME
+
+ Who we are
+
+ Vision, mission, values, and principles
+
+ Our people
+
+ Governance
+
+ English
+
+ English 
+ Spanish 
+
+ Work with us
+
+ Careers
+
+ Benefits
+
+ How we hire
+
+ Job openings
+
+ English
+
+ English 
+ Spanish 
+
+ Awarding innovative research
+
+ GBD Emerging Researcher
+
+ Roux Prize
+
+ English
+
+ English 
+ Spanish 
+
+ Partnerships
+
+ Contact us
+
+ Give now
+
+ English
+
+ English 
+ Spanish 
+
+ English
+
+ English 
+ Spanish 
+
+ Search 
+
+ Menu 
+
+ Breadcrumb
+
+ Home 
+
+ Data tools and practices 
+
+ Interactive data visuals 
+
+ GBD Results
+
+ Updated 
+ October 12, 2025
+
+ Topics
+
+ Risk factors
+
+ Injuries
+
+ Locations
+
+ Global 
+
+ Use the GBD Results Tool to view and download estimates of the world’s health as CSV files. Select your target dataset from 292 causes of death, 375 diseases and injuries, and 88 risk factors in 204 countries and territories, including subnational estimates for 660 locations and years from 1990 to 2023. You can also explore trends by age and sex, and select from available measures:
+ All-cause mortality rates
+ Population
+ Fertility
+ Life tables
+ Deaths by cause
+ Years of life lost to premature mortality (YLLs) by cause and impairment
+ Years lived with disability (YLDs)
+ Disability-adjusted life years (DALYs)
+ Incidence by cause
+ Prevalence by cause and impairment
+ Maternal mortality ratio
+ Probability of death by cause
+ Life expectancy
+ Healthy life expectancy (HALE)
+ Population attributable fractions
+ Attributable Deaths, YLLs, YLDs, and DALYs due to risk factors and etiologies
+ Summary exposure values by risk factors 
+ Related links 
+ GBD cause, REI, and location hierarchies 
+ Disability weights 
+ Socio-demographic Index (SDI) 
+ GBD 2023 Data Resources 
+ GBD Results Tool User Guide (PDF) 
+ Terms and conditions of use  
+ We require all users to create an account in order to search and download GBD data. 
+ Get support for your account 
+ Please visit our terms and conditions page  for additional information.
+
+ Open data visualization 
+
+ Citation
+
+ Institute for Health Metrics and Evaluation (IHME).  GBD Results . Seattle, WA: IHME, University of Washington, 2025. Available from  https://vizhub.healthdata.org/gbd-results/ . (Accessed [INSERT DATE]) 
+
+ Browser notes
+
+ Use the latest version of your preferred web browser.
+ Use Ctrl+0 to reset the browser zoom. Having the browser zoomed in or out may interfere with the layout or properties that are mouse-dependent.
+ If the visualization is not loading or looks distorted, try clearing your cache. Read how to clear your web browser cache on any platform for suggestions.
+
+ Back to top
+
+ Related
+
+ Media mention 
+
+ Kidney Failure Cases Rising Globally, US Ranks High 
+
+ Renal & Urology News
+
+ August 27, 2025
+
+ Video 
+
+ Q&A: Trends on injury burden in the ASEAN region 
+
+ Last updated
+
+ May 27, 2025
+
+ Media mention 
+
+ Majority of top health risks are within individual control, global study finds 
+
+ Health Policy Watch
+
+ May 27, 2024
+
+ Media mention 
+
+ Road deaths have declined globally since 1990 except in poorer countries, study finds 
+
+ AP
+
+ July 20, 2026
+
+ Subscribe to our newsletter
+
+ Email Address 
+
+ Institute for Health Metrics and Evaluation
+
+ Hans Rosling Center for Population Health 
+ 3980 15th Ave NE ,  Seattle   WA   98195  
+ UW Campus Box #351615 
+ Phone: +1 (206) 897-2800  
+Fax: +1 (206) 897-2899 
+
+ Twitter 
+
+ LinkedIn 
+
+ YouTube 
+
+ Facebook 
+
+ Bluesky 
+
+ Send comments via email 
+
+ Most popular pages
+
+ Global Burden of Disease (GBD) 
+
+ Interactive data visuals 
+
+ Country profiles 
+
+ Data access 
+
+ GBD Collaborator Network 
+
+ GBD Results 
+
+ Announcing the GBD Fellowship 
+
+ Roux Prize 2026 Recipient: Dr. Emmanuella Amoako 
+
+ Explore GBD 2023 study estimates with Claude 
+
+ Global Burden of Disease 2023: Findings from the GBD 2023 study 
+
+ Datos visuales interactivos 
+
+ GBD Compare 
+
+ 21st century threats to health 
+
+ Data sources 
+
+ About us
+
+ Awards 
+
+ Careers 
+
+ Contact us 
+
+ Mission and vision 
+
+ Our history 
+
+ Our people 
+
+ Privacy policy 
+
+ Terms and conditions
