@@ -27,7 +27,11 @@ No-LLM automation that runs on its own:
    metadata if available. Compare against the thresholds below.
 6. **Merge.** Your own PRs, and PRs opened by agents you started, may be merged once CI is green, as the operator
    authorised (2026-11-25, reaffirmed 2026-11-30: "nobody is doing code review… don't block on me for simple low cost
-   changes"). Green CI is the bar; an extra independent review is optional. Never merge a PR
+   changes"). Green CI is the bar; an extra independent review is optional.
+   **Documentation-only changes** (`docs/`, `CLAUDE.md`, `README.md`, evidence `NOTES.md` wording) go straight to `main`
+   with no PR (operator, 2026-11-30). Run `odc validate` first if you touched anything it reads. Anything that changes
+   code, catalog entries, schema or workflows still goes through a PR and green CI. "Ask first" items still need the
+   operator, whatever the file type. Never merge a PR
    that changes `docs/POLICY.md` in a loosening direction, or anything listed under "Ask first", without operator approval.
 7. **Report.** Write the digest (below) and close last week's digest issue.
 
