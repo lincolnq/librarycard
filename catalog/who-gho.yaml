@@ -1,0 +1,104 @@
+schema_version: 1
+id: who-gho
+name: WHO Global Health Observatory (GHO) data repository — OData API
+publisher:
+  name: World Health Organization
+  url: https://www.who.int/data/gho
+  type: intergovernmental
+homepage: https://www.who.int/data/gho
+description: >-
+  WHO's repository of about 3,100 health indicators for its 194 Member States, WHO regions, World Bank income groups
+  and the world: mortality and life expectancy, cause-specific burden, communicable diseases (HIV, TB, malaria, NTDs),
+  NCD risk factors (tobacco, alcohol, blood pressure, obesity), health systems and workforce, health financing,
+  UHC service coverage, environmental health, injuries, and policy and law surveys. Values are WHO estimates or
+  country-reported figures, by year and by up to three dimensions (sex, age group, residence, wealth quintile, etc.),
+  often with uncertainty intervals. Beyond Data Commons, which carries life expectancy and the UN SDG versions of a few
+  dozen WHO series, this gives the full GHO catalogue, its uncertainty bounds and dimensions, and the WHO regional and
+  income-group aggregates. A few indicators have DHS/MICS sub-national regions.
+domains: [global_health, international_development]
+tags: [who, gho, global-health-observatory, odata, life-expectancy, healthy-life-expectancy, mortality, tuberculosis, malaria, hiv, tobacco, alcohol, ncd, health-workforce, health-expenditure, uhc, immunization, nutrition, air-pollution, road-traffic-deaths, sdg, world-health-statistics]
+coverage:
+  geography: World — 194 WHO Member States plus other territories, WHO regions, World Bank income groups, global; a few indicators by DHS/MICS sub-national region
+  countries: [AD, AE, AF, AG, AI, AL, AM, AO, AR, AS, AT, AU, AW, AZ, BA, BB, BD, BE, BF, BG, BH, BI, BJ, BM, BN, BO, BQ, BR, BS, BT, BW, BY, BZ, CA, CD, CF, CG, CH, CI, CK, CL, CM, CN, CO, CR, CU, CV, CW, CY, CZ, DE, DJ, DK, DM, DO, DZ, EC, EE, EG, ER, ES, ET, FI, FJ, FK, FM, FO, FR, GA, GB, GD, GE, GF, GH, GI, GL, GM, GN, GP, GQ, GR, GT, GU, GW, GY, HK, HN, HR, HT, HU, ID, IE, IL, IM, IN, IQ, IR, IS, IT, JM, JO, JP, KE, KG, KH, KI, KM, KN, KP, KR, KW, KY, KZ, LA, LB, LC, LI, LK, LR, LS, LT, LU, LV, LY, MA, MC, MD, ME, MG, MH, MK, ML, MM, MN, MO, MP, MQ, MR, MS, MT, MU, MV, MW, MX, MY, MZ, NA, NC, NE, NG, NI, NL, "NO", NP, NR, NU, NZ, OM, PA, PE, PF, PG, PH, PK, PL, PM, PR, PS, PT, PW, PY, QA, RE, RO, RS, RU, RW, SA, SB, SC, SD, SE, SG, SH, SI, SK, SL, SM, SN, SO, SR, SS, ST, SV, SX, SY, SZ, TC, TD, TG, TH, TJ, TK, TL, TM, TN, TO, TR, TT, TV, TZ, UA, UG, US, UY, UZ, VC, VE, VG, VI, VN, VU, WF, WS, XK, YE, YT, ZA, ZM, ZW]
+  geographic_granularity: [nation, admin1, other]
+  time_range:
+    start: "1950"
+    end: null
+    notes: Coverage varies by indicator; most series run from 1990 or 2000 to 1-3 years before the present. Some indicators are single policy-survey rounds.
+  temporal_granularity: annual
+  unit_of_observation: One value of one indicator for one spatial unit, period and combination of up to three dimensions
+access:
+  method: api
+  endpoints:
+    - url: https://ghoapi.azureedge.net/api/{IndicatorCode}
+      description: All observations of one indicator (JSON, OData v4). The adapter sends $filter (SpatialDim in (...), TimeDim ge/le, SpatialDimType, Dim1 in (...)), $top and $count=true.
+    - url: https://ghoapi.azureedge.net/api/Indicator
+      description: Indicator list (IndicatorCode, IndicatorName); the adapter searches it with $filter=contains(IndicatorName,'...').
+    - url: https://ghoapi.azureedge.net/api/Dimension
+      description: Dimension list (also used for change detection).
+  formats: [json]
+  rate_limits: None published. Responses are CDN-cached (Cache-Control max-age=3600).
+  auth: none
+  notes: >-
+    API documentation: https://www.who.int/data/gho/info/gho-odata-api. Indicator definitions: the GHO Indicator and
+    Measurement Registry (https://www.who.int/data/gho/indicator-metadata-registry). WHO's newer portal data.who.int
+    publishes a subset of indicators (headline/World Health Statistics) under CC BY 4.0 as CSV downloads; it is not this
+    entry (see the license evidence NOTES.md).
+update:
+  cadence: continuous
+  expected_lag: Indicator-specific; most WHO estimates are updated yearly (World Health Statistics each May), with data 1-3 years old.
+change_detection:
+  method: json_field
+  url: https://ghoapi.azureedge.net/api/Dimension
+  json_path: value[*].Code
+  poll_interval_days: 14
+  notes: >-
+    Fingerprints the list of GHO dimension codes. It moves when WHO adds or removes a dimension (a structural change
+    to the OData service), not on routine data updates. Not mirrored, so data refreshes need no action.
+license:
+  name: WHO Terms and conditions of use for WHO data compilations, aggregations, evaluations and analyses
+  spdx: null
+  url: https://www.who.int/about/policies/publishing/data-policy/terms-and-conditions
+  redistribution: link_only
+  commercial_use: "no"
+  attribution: "WHO, <dataset or indicator title>, Global Health Observatory, <year>, accessed <date>; with acknowledgement of the country or countries that provided the underlying data."
+  evidence: evidence/licenses/who-gho/
+  checked_at: "2026-11-30"
+  notes: >-
+    The terms grant use only "for public health purposes", allow only minimal alteration without written authorisation,
+    prohibit sale and use with the promotion of a commercial enterprise, and let WHO terminate the licence and require
+    deletion of all copies within 7 days. Purpose limits and deletion demands keep this link_only even under POLICY
+    §Licensing rule 10 (2026-11-30). Not mirrored; fetched live. See NOTES.md.
+key_variables:
+  - name: IndicatorCode
+    definition: GHO indicator code, e.g. WHOSIS_000001 = life expectancy at birth (years), WHOSIS_000002 = healthy life expectancy, MDG_0000000007 = under-five mortality rate.
+  - name: SpatialDimType / SpatialDim
+    definition: Type of area (COUNTRY, REGION, WORLDBANKINCOMEGROUP, GLOBAL, DHSMICSGEOREGION, ...) and its code (ISO3 for countries; AFR, AMR, SEAR, EUR, EMR, WPR for WHO regions).
+  - name: ParentLocationCode / ParentLocation
+    definition: WHO region of a country row.
+  - name: TimeDim
+    definition: Year (integer) for TimeDimType YEAR; TimeDimensionBegin/End give the period dates.
+  - name: Dim1Type / Dim1 (also Dim2*, Dim3*)
+    definition: Disaggregation dimensions and their codes, e.g. Dim1Type SEX with Dim1 SEX_BTSX (both sexes), SEX_MLE, SEX_FMLE; AGEGROUP; RESIDENCEAREATYPE; WEALTHQUINTILE.
+  - name: NumericValue
+    unit: indicator-specific (see the Indicator Metadata Registry)
+    definition: Numeric value of the observation.
+  - name: Low / High
+    definition: Lower and upper uncertainty bounds where WHO publishes them.
+  - name: Value
+    definition: WHO's display string, e.g. "60.3 [58-62.7]"; may hold text for categorical (policy) indicators where NumericValue is null.
+caveats:
+  - "LICENSE RESTRICTION: WHO's data terms allow use only for public health purposes; prohibit selling the data or using it with the promotion of a commercial enterprise; allow only minimal changes without WHO's written authorisation; and let WHO demand deletion of all copies. librarycard does not mirror this source. Cite WHO and the reporting countries, and link to the GHO."
+  - Many values are WHO modelled estimates that aim at cross-country comparability, not official national statistics; each update can revise the whole back series. Check the Indicator Metadata Registry before comparing across releases.
+  - Rows for countries, WHO regions, World Bank income groups and the global total share one table. Filter SpatialDimType (e.g. COUNTRY) before ranking or summing.
+  - Dim1-Dim3 meanings differ by indicator (read Dim1Type etc.). Totals (e.g. SEX_BTSX) and breakdowns sit side by side; filter them to avoid double counting.
+  - Value is a formatted string that can embed the uncertainty interval ("60.3 [58-62.7]") or a category label. Use NumericValue, Low and High for numbers.
+  - Some indicators are legacy series kept for reference (e.g. MDG-era codes, or superseded by newer estimates under another code). Prefer the indicator WHO currently headlines, and check the IndicatorName.
+  - The same estimates appear on WHO's newer portal data.who.int under different (CC BY 4.0) terms for that portal's datasets. This entry follows the GHO and www.who.int terms; check data.who.int if you need reuse beyond public-health purposes.
+related: [data-commons, unicef-data-warehouse]
+status: healthy
+status_reason: Onboarded; contract tests pass.
+status_since: "2026-11-30"
+last_verified: "2026-11-30"
+adapter: who_gho
+adapter_version: 1.0.0

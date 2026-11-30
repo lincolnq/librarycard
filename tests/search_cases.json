@@ -28,5 +28,7 @@
  "county health outcomes rankings": "county-health-rankings",
  "individual campaign contributions donors": "fec-individual-contributions",
  "foreign aid projects by donor and recipient": "oecd-crs",
- "health aid to Kenya": "oecd-crs"
+ "health aid to Kenya": "oecd-crs",
+ "child mortality immunisation by wealth quintile": "unicef-data-warehouse",
+ "who global health observatory indicators": "who-gho"
 }
