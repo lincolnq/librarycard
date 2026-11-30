@@ -18,3 +18,10 @@ The data-documentation snapshot lists the analytic CSV files and documentation P
 - commercial_use: **no** — commercial use (including training commercial AI models) is explicitly prohibited without written consent.
 - attribution: "University of Wisconsin Population Health Institute. County Health Rankings & Roadmaps <year>." (publisher's preferred citation).
 - Note for maintainers: many CHR&R measures are re-published federal data (CDC, Census, BLS), but the compiled file and derived measures fall under these terms; use the federal originals (e.g. cdc-places, census-acs-summary-file) when commercial reuse matters.
+
+## Re-review 2026-11-30 (POLICY §Licensing rule 10 changed: librarycard is non-commercial)
+Still **link_only**. The new rule makes non-commercial *licences* mirrorable when they grant sharing (CC BY-NC style).
+CHR&R's terms grant only a licence "to access and use" for personal or non-profit purposes, keep "all rights
+reserved", and grant no right to copy or redistribute the files to others. Mirroring would be redistribution, which
+these terms don't grant, so the "forbids redistribution" exception in rule 10 applies. To change this, we would need
+CHR&R's written permission, which is an operator decision.
