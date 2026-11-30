@@ -21,6 +21,7 @@ educationdata.urban.org              # urban-education-data-ccd
 lehd.ces.census.gov                  # lehd-lodes
 noaa-nclimgrid-daily-pds.s3.amazonaws.com   # noaa-nclimgrid-daily
 raw.githubusercontent.com            # usaspending-spending-by-geography (change detection: API contract file)
+sdmx.oecd.org                        # oecd-crs
 svi.cdc.gov                          # cdc-svi
 unitedstates.github.io               # unitedstates-congress-legislators
 voteview.com                         # voteview-congress

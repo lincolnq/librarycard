@@ -26,5 +26,7 @@
  "redistricting block population": "census-decennial-2020-pl",
  "county land area latitude longitude": "census-gazetteer",
  "county health outcomes rankings": "county-health-rankings",
- "individual campaign contributions donors": "fec-individual-contributions"
+ "individual campaign contributions donors": "fec-individual-contributions",
+ "foreign aid projects by donor and recipient": "oecd-crs",
+ "health aid to Kenya": "oecd-crs"
 }
