@@ -207,6 +207,10 @@ def ingest(entry: dict, out_dir: Path, log=print, resume: bool = False) -> dict:
     notes: list[str] = ckpt["notes"] if ckpt else []
     metadata: dict[str, Any] = ckpt["metadata"] if ckpt else {}
     partition_keys: list[str] = list(adapter.mirror_partition_keys)
+    sparse_keys = set(adapter.mirror_sparse_keys)
+    bad = [k for k in [*adapter.mirror_defaults, *sparse_keys] if k not in partition_keys]
+    if bad:
+        raise ValueError(f"mirror_defaults/mirror_sparse_keys name {bad}, which are not mirror_partition_keys")
     packer = Packer(out_dir, resume=ckpt["packer"] if ckpt else None)
     seen_keys: set[str] = set(ckpt["seen_keys"]) if ckpt else set()
     try:
@@ -237,7 +241,7 @@ def ingest(entry: dict, out_dir: Path, log=print, resume: bool = False) -> dict:
             notes += [x for x in u_notes if x not in notes]
             _merge_meta(metadata, u_meta)
             for k, key in spool.keys.items():
-                missing = [pk for pk in partition_keys if pk not in key]
+                missing = [pk for pk in partition_keys if pk not in key and pk not in sparse_keys]
                 if missing:
                     raise ValueError(f"partition {key} lacks mirror_partition_keys {missing}; fix mirror_plan/split_by")
                 if k in seen_keys:
@@ -280,6 +284,8 @@ def ingest(entry: dict, out_dir: Path, log=print, resume: bool = False) -> dict:
         "license": {k: lic[k] for k in ("name", "url", "redistribution", "commercial_use", "attribution")},
         "partition_keys": partition_keys,
         "required_filters": list(adapter.mirror_required),
+        "partition_defaults": dict(adapter.mirror_defaults),
+        "sparse_keys": sorted(adapter.mirror_sparse_keys),
         "semantics": dict(adapter.mirror_semantics),
         "columns": {c: _private(s.summary()) if c in private else s.summary() for c, s in stats.items()},
         "notes": notes,

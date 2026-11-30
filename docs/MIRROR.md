@@ -29,6 +29,18 @@ mirror/<source_id>/<release>/pack-<n>.bin       concatenated gzip members; each 
 
 Manifest fields:
 - `partitions: [{k: {key: value}, c: chunk, p: pack index, o: byte offset, n: byte length, r: rows}]`
+- `partition_defaults` (optional, `{key: value}`): the value a query gets for a partition key it does not filter on. This
+  is how a source adds tables under a new `table` key without changing what existing queries return
+  (`us-foreign-assistance`: `{"table": "transactions"}`). Adapter attribute `mirror_defaults`.
+- `sparse_keys` (optional): partition keys some partitions omit. Such a partition holds rows with any value of the
+  key; the Worker reads it and tests the rows (e.g. small summary tables keyed by `table` alone, so a query across all
+  countries and years is one read). Adapter attribute `mirror_sparse_keys`; any other missing key fails the ingest.
+- `partition_defaults` (optional, `{key: value}`): the value a query gets for a partition key it does not filter on. This
+  is how a source adds tables under a new `table` key without changing what existing queries return
+  (`us-foreign-assistance`: `{"table": "transactions"}`). Adapter attribute `mirror_defaults`.
+- `sparse_keys` (optional): partition keys some partitions omit. Such a partition holds rows with any value of the
+  key; the Worker reads it and tests the rows (e.g. small summary tables keyed by `table` alone, so a query across all
+  countries and years is one read). Adapter attribute `mirror_sparse_keys`; any other missing key fails the ingest.
 - `partition_keys`, `required_filters`, `semantics` (`state_postal|state_fips|county_fips` so the Worker accepts
   "TX", "48", "Texas"...)
 - `columns: {name: {type, nulls, min, max, values?}}`, computed from the data

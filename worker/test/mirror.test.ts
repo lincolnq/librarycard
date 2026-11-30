@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { clearCache, type Manifest, type Store } from "../src/mirror.ts";
+import { clearCache, fetchParameters, query, type Manifest, type Store } from "../src/mirror.ts";
 import { Tools } from "../src/tools.ts";
 import { handleApi, handleMcp, handleRpc } from "../src/index.ts";
 
@@ -175,4 +175,76 @@ test("malformed JSON-RPC and API input get errors, not exceptions", async () => 
   assert.equal((await api("null")).status, 400);
   const badCols: any = await (await api(JSON.stringify({ source_id: "fake-src", filters: {}, columns: "year" }))).json();
   assert.match(badCols.error, /columns must be a list/);
+});
+
+// A source with a `table` partition key added later: the old table is the default, and small new tables are keyed by
+// table alone (sparse Country Code / Fiscal Year), as us-foreign-assistance does.
+async function tablesFixture() {
+  const parts: [Record<string, string>, any[]][] = [
+    [{ table: "transactions", "Country Code": "KEN", "Fiscal Year": "2023" },
+     [{ table: "transactions", "Country Code": "KEN", "Fiscal Year": "2023", amt: 1 }, { table: "transactions", "Country Code": "KEN", "Fiscal Year": "2023", amt: 2 }]],
+    [{ table: "transactions", "Country Code": "KEN", "Fiscal Year": "2022" }, [{ table: "transactions", "Country Code": "KEN", "Fiscal Year": "2022", amt: 3 }]],
+    [{ table: "summary_agency" },
+     [{ table: "summary_agency", Agency: "USAID", "Country Code": "KEN", "Fiscal Year": "2023", current_amount: 100 },
+      { table: "summary_agency", Agency: "USAID", "Country Code": "WLD", "Fiscal Year": "2023", current_amount: 50 },
+      { table: "summary_agency", Agency: "USAID", "Country Code": "KEN", "Fiscal Year": "2022", current_amount: 70 },
+      { table: "summary_agency", Agency: "STATE", "Country Code": "KEN", "Fiscal Year": "2023", current_amount: 9 }]],
+  ];
+  const chunks: Uint8Array[] = [];
+  const partitions: any[] = [];
+  let off = 0;
+  for (const [k, rows] of parts) {
+    const blob = await gz(rows.map((r) => JSON.stringify(r)).join("\n") + "\n");
+    partitions.push({ k, c: 0, p: 0, o: off, n: blob.length, r: rows.length });
+    chunks.push(blob);
+    off += blob.length;
+  }
+  const pack = new Uint8Array(off);
+  let o = 0;
+  for (const c of chunks) { pack.set(c, o); o += c.length; }
+  const m: Manifest = {
+    format: 1, source_id: "tables-src", release: "R1", ingested_at: "2026-11-30T00:00:00+00:00", adapter_version: "1.1.0",
+    row_count: 7, packs: ["pack-0.bin"], partitions, partition_keys: ["table", "Country Code", "Fiscal Year"], required_filters: [],
+    partition_defaults: { table: "transactions" }, sparse_keys: ["Country Code", "Fiscal Year"], semantics: { "Fiscal Year": "year" },
+    columns: { table: { type: "string", nulls: 0 }, "Country Code": { type: "string", nulls: 0 }, "Fiscal Year": { type: "string", nulls: 0 },
+               amt: { type: "integer", nulls: 0 }, Agency: { type: "string", nulls: 0 }, current_amount: { type: "integer", nulls: 0 } },
+    notes: [], metadata: {}, upstream: { urls: [], fingerprint: null, detail: null }, license: {},
+  };
+  const store: Store = {
+    async get(_key, opts) {
+      const slice = opts?.range ? pack.slice(opts.range.offset, opts.range.offset + opts.range.length) : pack;
+      return { arrayBuffer: async () => slice.buffer.slice(slice.byteOffset, slice.byteOffset + slice.byteLength), text: async () => "" };
+    },
+  };
+  return { m, store };
+}
+
+test("partition_defaults keep old queries on the default table", async () => {
+  const { m, store } = await tablesFixture();
+  const r = await query(store, m, { "Country Code": "KEN", "Fiscal Year": "2023" }, undefined, 100);
+  assert.deepEqual(r.rows.map((x) => x.amt), [1, 2], "summary rows with the same Country Code/Fiscal Year are not mixed in");
+  assert.equal(r.partitions_read, 1);
+  assert.deepEqual(r.defaults_applied, { table: "transactions" });
+  const all = await query(store, m, {}, undefined, 100);
+  assert.deepEqual(all.rows.map((x) => x.table), ["transactions", "transactions", "transactions"]);
+  const amt = await query(store, m, { amt: { gte: 2 } }, undefined, 100);
+  assert.deepEqual(amt.rows.map((x) => x.amt), [2, 3]);
+});
+
+test("sparse partitions are read and their rows filtered on the missing keys", async () => {
+  const { m, store } = await tablesFixture();
+  const r = await query(store, m, { table: "summary_agency", Agency: "USAID", "Fiscal Year": { gte: 2023 } }, ["Country Code", "current_amount"], 100);
+  assert.deepEqual(r.rows, [{ "Country Code": "KEN", current_amount: 100 }, { "Country Code": "WLD", current_amount: 50 }]);
+  assert.equal(r.partitions_read, 1);
+  assert.deepEqual(r.defaults_applied, {});
+  const ken = await query(store, m, { table: "summary_agency", "Country Code": "KEN" }, undefined, 100);
+  assert.deepEqual(ken.rows.map((x) => x.current_amount), [100, 70, 9]);
+  const both = await query(store, m, { table: ["transactions", "summary_agency"], "Country Code": "KEN", "Fiscal Year": "2022" }, undefined, 100);
+  assert.deepEqual(both.rows.map((x) => x.amt ?? x.current_amount), [3, 70]);
+  const fp = fetchParameters(m, [{ name: "table", definition: "which table" }]);
+  const tableKey = fp.partition_keys.find((k: any) => k.name === "table");
+  assert.equal(tableKey.default, "transactions");
+  assert.equal(tableKey.definition, "which table");
+  assert.deepEqual(tableKey.values, ["summary_agency", "transactions"]);
+  assert.deepEqual(fp.partition_keys.find((k: any) => k.name === "Fiscal Year").values, ["2022", "2023"], "no undefined value from sparse partitions");
 });

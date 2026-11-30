@@ -90,3 +90,16 @@ Status: **onboarded 2026-11-30** as `catalog/us-foreign-assistance.yaml` from th
   When this source is re-ingested after a `source-changed` issue, repeat the review for new partner names (list names without
   organisation words in the Enterprises categories).
 
+
+## Summary and budget files (added 2026-11-30, adapter 1.1.0)
+- Files: `us_foreign_aid_implementing.csv` (site label "Managing Agency Summary"), `us_foreign_aid_funding.csv`, `us_foreign_aid_country.csv`,
+  `us_foreign_aid_dac_sector.csv`, `us_foreign_aid_usg_sector.csv` and `us_foreign_budget_complete.csv`, all in the same contractor S3
+  bucket the operator approved for the complete file (Last-Modified 2026-09-02, the same release), with official copies under
+  `https://foreignassistance.gov/static/<file>` behind the same Cloudflare challenge. Same rule: one plain HEAD of an official file, and
+  only when the complete file itself is read from the official host; otherwise the S3 copy. A challenge page is never parsed (exact
+  header check on every read).
+- Classification unchanged: these are the same State Department Government Work (aggregates of the complete file, and the budget
+  dataset), **allowed / commercial_use yes**.
+- Personal data: none. The summaries hold agency, account, country, sector, transaction type, fiscal year and amounts. The budget file
+  (63,030 rows, checked 2026-11-30) has 327 distinct Activity Names, all budget lines such as "Budget for Development Assistance"; no
+  implementing partners.

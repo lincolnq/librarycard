@@ -268,6 +268,7 @@ export class Tools {
         catalog_status: e.status,
         license: { name: lic.name, url: lic.url, redistribution: lic.redistribution, commercial_use: lic.commercial_use },
         citation: `${lic.attribution} Original data from ${origin}; mirrored ${m.ingested_at.slice(0, 10)} and served by librarycard.net.`,
+        ...(Object.keys(res.defaults_applied).length ? { defaults_applied: res.defaults_applied } : {}),
         scan: { partitions_matched: res.partitions_matched, partitions_read: res.partitions_read, bytes_read: res.bytes_read },
       },
     };

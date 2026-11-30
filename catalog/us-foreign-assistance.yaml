@@ -10,17 +10,18 @@ description: >-
   Every US government foreign assistance transaction reported to ForeignAssistance.gov, the State Department's
   official public record of US foreign aid: obligations and disbursements by recipient country or region, fiscal year,
   managing and funding agency (USAID, State, HHS/CDC, DOD, MCC, Peace Corps and about 20 more), implementing partner,
-  US and OECD/DAC sector, aid type and activity (name, description, award number, dates). Compiled from agencies'
-  own financial reporting; also used for US reporting to Congress, the OECD/DAC and IATI. Served here from the site
-  contractor's S3 copy of the official complete CSV dated 2026-09-02 (the September 2026 release). Data Commons has
-  only recipient-level aggregates of all donors' aid (SDG and CRS-derived series); this source adds the US
-  government's own activity- and transaction-level records, US agencies and accounts, implementing partners and US
-  fiscal years back to 1946.
+  US and OECD/DAC sector and activity. Plus the publisher's own summary tables (filter `table`): annual totals by
+  managing agency, funding agency and account, country, OECD/DAC sector and USG sector, for multi-year or
+  all-country questions such as USAID disbursements per year, and the budget dataset (requests and appropriations).
+  Compiled from agencies' own financial reporting. Served from the site contractor's S3 copies of the official CSVs
+  dated 2026-09-02 (the September 2026 release). Data Commons has only recipient-level aggregates of all donors' aid;
+  this source adds the US government's own transaction records, agencies, accounts and partners back to FY1946.
 domains: [foreign_aid, international_development, government_spending, global_health]
 tags: [foreign-assistance, foreign-aid, foreignassistance-gov, us-foreign-aid, usaid, state-department, pepfar,
        obligations, disbursements, implementing-partners, development-assistance, military-assistance, greenbook,
        fiscal-year, activity-level, transactions, health-aid, us-government-spending, mcc, cdc-global-health,
-       oda, aid-by-country, peace-corps]
+       oda, aid-by-country, peace-corps, aid-by-agency, aid-by-sector, annual-totals, budget-requests,
+       appropriations]
 coverage:
   geography: >-
     Recipient countries and territories worldwide (207 with ISO codes, listed below; plus former states such as the
@@ -38,8 +39,10 @@ coverage:
       ~260,000 for FY2024) and FY2025 is still filling in. '1976tq' is the July-September 1976 transition quarter.
   temporal_granularity: annual
   unit_of_observation: >-
-    One financial transaction (an obligation or a disbursement) of one activity, for one recipient country/region,
-    fiscal year, implementing partner, sector and funding account.
+    Table 'transactions' (default): one financial transaction (an obligation or a disbursement) of one activity, for
+    one recipient country/region, fiscal year, implementing partner, sector and funding account. Summary tables: one
+    publisher-computed total per agency/account/country/sector, transaction type and fiscal year (see `table`). Table
+    'budget': one budget request or appropriation line per country, sector, account and fiscal year.
 access:
   method: bulk_download
   endpoints:
@@ -56,6 +59,23 @@ access:
         (some plain HEADs got 200 text/csv). The adapter makes one plain HEAD of it per run and reads it only if that
         returns HTTP 200 with a CSV content type; if a later request in the same fetch or mirror plan is challenged,
         that operation switches to the S3 copy once (no retries against the official host).
+    - url: https://s3.amazonaws.com/files.explorer.devtechlab.com/us_foreign_aid_implementing.csv
+      description: >-
+        Table summary_managing_agency ("Managing Agency Summary" on the site's Data page): 5,376,998 bytes,
+        Last-Modified 2026-09-02, read whole. Official copy: https://foreignassistance.gov/static/us_foreign_aid_implementing.csv
+        (same one-HEAD rule as the complete file, for each summary file).
+    - url: https://s3.amazonaws.com/files.explorer.devtechlab.com/us_foreign_aid_funding.csv
+      description: Table summary_funding_agency ("Funding Agency Summary"), 22,130,561 bytes, Last-Modified 2026-09-02.
+    - url: https://s3.amazonaws.com/files.explorer.devtechlab.com/us_foreign_aid_country.csv
+      description: Table summary_country ("Country Summary"), 2,423,934 bytes, Last-Modified 2026-09-02.
+    - url: https://s3.amazonaws.com/files.explorer.devtechlab.com/us_foreign_aid_dac_sector.csv
+      description: Table summary_dac_sector ("OECD/DAC Sector Summary"), 222,924 bytes, Last-Modified 2026-09-02.
+    - url: https://s3.amazonaws.com/files.explorer.devtechlab.com/us_foreign_aid_usg_sector.csv
+      description: Table summary_usg_sector ("USG Sector Summary"), 20,578,281 bytes, Last-Modified 2026-09-02.
+    - url: https://s3.amazonaws.com/files.explorer.devtechlab.com/us_foreign_budget_complete.csv
+      description: >-
+        Table budget (the complete budget dataset: President's Budget Requests and Appropriated and Planned amounts),
+        34,749,533 bytes, Last-Modified 2026-09-02.
   formats: [csv]
   rate_limits: None published. S3 serves ~22 MB/s to one client.
   auth: none
@@ -65,9 +85,11 @@ access:
     https://foreignassistance.gov/static/DataDictionary_ForeignAssistancegov.pdf (official, challenged) and the S3
     copy https://s3.amazonaws.com/files.explorer.devtechlab.com/DataDictionary_ForeignAssistancegov.pdf (prepared
     2026-07-01). Mirror: all 3,990,705 rows, partitioned by Country Code and Fiscal Year (one partition is one
-    recipient-year; Kenya FY2023 is about 1-3 MB compressed). Local odc-server fetch needs `Country Code` and reads
-    only that country's byte range. Other ForeignAssistance.gov downloads (budget, country, sector and agency
-    summaries) are not included.
+    recipient-year; Kenya FY2023 is about 1-3 MB compressed), plus the five summary files and the budget file
+    (adapter 1.1.0), each one partition keyed by `table` alone (a few MB compressed). Queries without a `table`
+    filter get table 'transactions', exactly as before 1.1.0. Local odc-server fetch of 'transactions' needs `Country
+    Code` and reads only that country's byte range; summary tables are downloaded whole (0.2-35 MB). ForeignAssistance.gov's
+    API and its XLSX downloads are not used.
 update:
   cadence: irregular
   expected_lag: >-
@@ -81,6 +103,8 @@ change_detection:
   poll_interval_days: 7
   notes: >-
     Fingerprints the S3 object's ETag and Last-Modified (they change only when the contractor uploads a new copy).
+    The summary and budget files are uploaded with the complete file (all dated 2026-09-02) and are not fingerprinted
+    separately; each re-ingest reads their current copies, and the mirror is re-ingested at least every 30 days.
     Each check also makes one plain HEAD of the official file (preferred_url) and records in the detail whether it
     is served (HTTP 200 + CSV) or challenged (403). That probe is not hashed, because the challenge is intermittent
     and would otherwise flip the fingerprint; a newly unblocked official file is picked up by the adapter itself on
@@ -95,6 +119,15 @@ license:
   evidence: evidence/licenses/us-foreign-assistance/
   checked_at: "2026-11-30"
 key_variables:
+  - name: table
+    label: Table
+    definition: >-
+      Which table a row comes from; mirror partition key, default 'transactions' (the complete transaction file).
+      'summary_managing_agency', 'summary_funding_agency', 'summary_country', 'summary_dac_sector' and
+      'summary_usg_sector' are the publisher's own totals by transaction type and fiscal year (amounts in
+      current_amount and constant_amount); 'budget' holds budget requests and appropriations. For "how much did agency
+      X disburse per year" use summary_managing_agency (Managing Agency Acronym, Transaction Type Name 'Disbursements')
+      and sum current_amount over all Country Code rows of each Fiscal Year.
   - name: Country Code
     label: Recipient code
     definition: >-
@@ -108,7 +141,10 @@ key_variables:
       filters such as {"gte": 2020} work.
   - name: Transaction Type Name
     label: Transaction type
-    definition: Obligations (funds committed by agreement) or Disbursements (funds spent/paid out). Never add them.
+    definition: >-
+      Obligations (funds committed by agreement) or Disbursements (funds spent/paid out). The summary tables also have
+      the budget types 'Appropriated and Planned' (FY2004-2023) and "President's Budget Requests" (FY2005-2024), which
+      are all the 'budget' table holds. Never add different types.
   - name: Current Dollar Amount
     label: Amount, current USD
     unit: USD (nominal)
@@ -117,6 +153,16 @@ key_variables:
     label: Amount, constant USD
     unit: USD at constant prices (FY2025 dollars in the 2026-09-02 file)
     definition: Inflation-adjusted amount; the base year is not stated in the data dictionary (constant/current = 1.0 for FY2025 rows).
+  - name: current_amount
+    label: Total, current USD (summary and budget tables)
+    unit: USD (nominal)
+    definition: >-
+      The publisher's total for the row's agency/account/country/sector, transaction type and fiscal year, in dollars
+      of that year. Summary and budget tables only (transactions use Current Dollar Amount).
+  - name: constant_amount
+    label: Total, constant USD (summary and budget tables)
+    unit: USD at constant prices (FY2025 dollars in the 2026-09-02 files)
+    definition: Inflation-adjusted counterpart of current_amount.
   - name: Managing Agency Acronym
     label: Managing agency
     definition: Agency that obligates and disburses the funds (USAID, STATE, HHS, DOD, MCC, PC, ...); may differ from the Funding Agency the money was appropriated to.
@@ -137,8 +183,26 @@ key_variables:
     definition: Internal id of the activity; group transactions by it. Activity Name/Description/Project Number describe it.
 caveats:
   - >-
-    Source file: these rows come from the ForeignAssistance.gov site contractor's (DevTech Systems) S3 copy of the
-    official complete CSV, dated 2026-09-02 (labelled here as the September 2026 release). The official file on
+    Tables: without a `table` filter you get table 'transactions' (one row per transaction; needs narrow filters, up
+    to ~260,000 rows a fiscal year). The summary tables (summary_managing_agency, summary_funding_agency,
+    summary_country, summary_dac_sector, summary_usg_sector) are the publisher's own aggregates from the same
+    2026-09-02 release, not librarycard computations; use them for totals across years, countries or agencies, e.g.
+    "how much did USAID disburse per year": table summary_managing_agency, Managing Agency Acronym 'USAID',
+    Transaction Type Name 'Disbursements', then sum current_amount by Fiscal Year over every Country Code row (one
+    fetch of about 2,400 rows for FY2011-2025; request `columns` and limit 5000). summary_country totals all agencies
+    per country; summary_dac_sector is worldwide by sector with no country. Totals from the summaries may differ
+    slightly from sums of the transactions table (publisher rounding and processing). The summaries start in FY2001,
+    except obligations in summary_country (FY1946+).
+  - >-
+    Budget data: table 'budget' and the Transaction Type Names 'Appropriated and Planned' and "President's Budget
+    Requests" in the summary tables are budget figures (requests to Congress and planned appropriations), a
+    different concept from obligations and disbursements; never add them to spending. In summary_managing_agency
+    the budget rows are under Managing Agency 'N/A' (Not applicable - Budget Data), so filter Transaction Type Name
+    even when you filter an agency.
+  - >-
+    Source file: these rows come from the ForeignAssistance.gov site contractor's (DevTech Systems) S3 copies of the
+    official complete CSV and of the summary and budget CSVs, all dated 2026-09-02 (labelled here as the September
+    2026 release). The official file on
     foreignassistance.gov is dated 2026-10-30, is newer, and may contain updated or added transactions; we cannot
     read it because the site blocks automated clients. ForeignAssistance.gov (U.S. Department of State) is the
     official source: cite it, and check the site for the latest figures.
@@ -160,14 +224,19 @@ caveats:
     releases.
   - >-
     Partial latest years: FY2026 is far from complete (27,824 rows against ~260,000 for FY2024) and FY2025 is still
-    filling in; agencies report with lags of several months and revise earlier years. A low recent total does not
-    mean aid fell.
+    filling in; agencies report with lags of several months and revise earlier years. The summary tables show the
+    same thing (USAID disbursements: $43.8 billion in FY2023, $32.5 billion in FY2024, $23.7 billion in FY2025 and
+    $1.1 billion in FY2026 in the 2026-09-02 file). A low recent total does not mean aid fell; say which years are
+    partial when charting trends.
   - >-
-    Regional and worldwide programmes are recorded against pseudo-countries (Country ID 1000+, e.g. WLD World with
-    ~487,000 rows, SSN Sub-Saharan Africa Region, WAN West Africa Region), not split across the countries they serve,
-    so a country's rows understate the aid that benefits it. Activities under 'Asia Region' and 'Asia, Middle East and
-    North Africa Region' are grouped under World in the site's charts (data dictionary). Filter on these codes
-    explicitly; they are separate mirror partitions.
+    Worldwide and regional rows: every table records regional and worldwide programmes against pseudo-countries
+    (Country ID 1000+, e.g. WLD World with ~487,000 transaction rows, SSN Sub-Saharan Africa Region, WAN West Africa
+    Region), not split across the countries they serve, so a country's rows understate the aid that benefits it. An
+    agency's or sector's total is the sum over ALL Country Code rows, including these. Activities under 'Asia Region'
+    and 'Asia, Middle East and North Africa Region' are grouped under World in the site's charts (data dictionary);
+    in summary_country those rows (WLD, ASN, ANS, AFR) have Region Name 'World'. In the transactions table filter on
+    these codes explicitly; they are separate mirror partitions. A few summary rows of former states (e.g.
+    Czechoslovakia) have a null Country Code; use Country Name.
   - >-
     Coverage changes over time: before FY2001 rows are mainly country/program totals rather than activities;
     activity-level reporting by all agencies is fullest from about FY2008. Income Group is null for regional rows and
@@ -176,7 +245,7 @@ caveats:
     Sector schemes: US Category/Sector Name follow the USG Standardized Program Structure; International
     Category/Sector/Purpose follow the OECD/DAC codes. Each row has one of each, so health aid counted by US
     Category 'Health' and by DAC sectors 121/122/123/130 differ. Budget-type figures (requests, appropriations)
-    are not in this file.
+    are in table 'budget' and in the summary tables' budget transaction types, not in the transactions table.
   - >-
     Managing vs funding agency: the Managing Agency obligates and disburses; the Funding Agency is where the money
     was appropriated (e.g. PEPFAR money appropriated to State and managed by USAID or CDC). Funds passed between
@@ -198,4 +267,4 @@ status_reason: Onboarded; contract tests pass.
 status_since: "2026-11-30"
 last_verified: "2026-11-30"
 adapter: us_foreign_assistance
-adapter_version: 1.0.0
+adapter_version: 1.1.0
