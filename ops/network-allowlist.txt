@@ -37,3 +37,5 @@ www2.census.gov                      # census-acs-summary-file (+ other Census b
 ghoapi.azureedge.net                 # who-gho (GHO OData API)
 sdmx.data.unicef.org                 # unicef-data-warehouse (SDMX API)
 population.un.org                    # un-world-population-prospects
+s3.amazonaws.com                     # us-foreign-assistance (contractor's S3 copy: files.explorer.devtechlab.com bucket, path-style)
+foreignassistance.gov                # us-foreign-assistance (one plain HEAD of the official file per run/check; Cloudflare-challenged)

@@ -37,8 +37,9 @@ def domain_allowed(host: str, allowed: set[str]) -> bool:
 def entry_hosts(e: dict) -> set[str]:
     urls = [ep["url"] for ep in e["access"]["endpoints"]]
     cd = e["change_detection"]
-    if cd.get("url"):
-        urls.append(cd["url"])
+    for k in ("url", "preferred_url"):
+        if cd.get(k):
+            urls.append(cd[k])
     hosts = set()
     for u in urls:
         h = urlparse(u).hostname

@@ -6,8 +6,8 @@
 - `2026-11-30-foreignassistance-gov-data.txt` — https://foreignassistance.gov/data — retrieved 2026-11-30T21:10:03+00:00 — sha256 9af68f66814d7c9e…
 - `2026-11-30-foreignassistance-gov-assets-main-js-excerpt.txt` — https://foreignassistance.gov/assets/main.1078002fe7d1ff131d3d.js (the site's own JavaScript bundle, which renders /about and /data) — retrieved 2026-11-30 — excerpt of the "Open Data License" section and the Data Download links, with the bundle's sha256 in the header
 
-Status: the source is **not onboarded**; it is queued in `ops/queue.yaml` (`us-foreign-assistance`, reason `publisher_blocked`).
-This evidence is kept for the agent or operator who revisits it. No catalog entry uses it yet.
+Status: **onboarded 2026-11-30** as `catalog/us-foreign-assistance.yaml` from the contractor's S3 copy, by operator decision (see
+"Operator decision" below). Until then it was queued in `ops/queue.yaml` with reason `publisher_blocked`.
 
 ## Operative terms
 - `*-about.txt` and `*-data.txt` hold no text: foreignassistance.gov is a JavaScript single-page app (HTTP 200, 3.9 KB shell). Some
@@ -46,5 +46,47 @@ This evidence is kept for the agent or operator who revisits it. No catalog entr
   2026-09-02, no challenge). The current site does not link it, and it is older than the /static/ files. We could not confirm that it
   is a publisher-sanctioned distribution, so it was not used. Whether to use it is an operator decision.
 
-## Classification
-<!-- redistribution: allowed | link_only ; commercial_use: yes | no | unclear ; and WHY, per docs/POLICY.md#licensing -->
+## Operator decision (2026-11-30)
+- The operator approved using the contractor's S3 copy
+  (`https://s3.amazonaws.com/files.explorer.devtechlab.com/us_foreign_aid_complete.csv`, 3,753,448,682 bytes, Last-Modified
+  2026-09-02, ETag `"fa6633c50e525e3dafc26ff71fb0b4fa-219"`), labelled honestly as the **September 2026 release**. The bucket belongs to
+  DevTech Systems, the contractor that runs ForeignAssistance.gov for the government. The entry was removed from `ops/queue.yaml`.
+- Classification is unchanged: **allowed / commercial_use yes** under POLICY §Licensing rule 9. The S3 file is a copy of the
+  same State Department Government Work (identical 56-column layout and data dictionary); the contractor adds no terms.
+- How the entry stays honest about it: the first caveat names the S3 copy and its date, says the official 2026-10-30 file is newer
+  and may contain updated or added transactions, and cites ForeignAssistance.gov as the official source. Every fetch's `notes` and
+  `metadata` (`release_label`, `upstream_file`, `upstream_last_modified`, `official_file_probe`) repeat which file was read.
+- Official file first: the adapter makes one plain HEAD of `https://foreignassistance.gov/static/us_foreign_aid_complete.csv` per
+  run and reads the official file only if it returns HTTP 200 with a CSV content type; change detection
+  (`change_detection.preferred_url`) records the same probe in its detail. A 403 Cloudflare challenge is recorded and never parsed.
+  We never try to pass the challenge. **Observed 2026-11-30:** the challenge on /static/ is intermittent for our httpx client
+  (2 of 5 HEADs returned 200 text/csv, then a third request was challenged; curl got 403 every time). So: if a later request in the
+  same fetch or mirror plan is challenged, the adapter switches that operation to the S3 copy once (no retries against the official
+  host), and the probe is not part of the change fingerprint (it would flip on every check). The operator may want to revisit the
+  "prefer official" rule while the challenge stays intermittent.
+- The data dictionary was read from the same S3 bucket
+  (`https://s3.amazonaws.com/files.explorer.devtechlab.com/DataDictionary_ForeignAssistancegov.pdf`, 218,265 bytes, Last-Modified
+  2026-07-08, sha256 3f3d6f03830736a5c190be93920e7e07b444da0cf0752993e3005f8812933ac8, "Prepared by Department of State, Office of
+  Foreign Assistance Oversight on July 1, 2026"); the official copy on foreignassistance.gov/static/ is challenged too. It is
+  documentation, not licence evidence, so it is not snapshotted here.
+
+## Personal data (POLICY §Scope 3), checked 2026-11-30
+- Full scan of the 2026-09-02 file: 3,990,705 rows, 14,591 distinct `Implementing Partner Name` values in 20 category/sub-category
+  pairs. There is **no "Individual" category**; individuals appear as partners in the Enterprises sub-categories (sole-proprietor
+  contractors) and, rarely, in NGO and Church sub-categories.
+- The publisher already masks many recipients with placeholders ("Enterprise - United States Redacted", "NGO - Non United States
+  Redacted", "Multilateral Organizations - Redacted", ...) and pools personal services contractors as "Personal Services Contractors -
+  USAID" (142,996 rows) and "... - Treasury" (23,255 rows). `Activity Project Number` is often "redacted ID". These are kept.
+- Method: names without organisation words or digits were listed (all Enterprises candidates, 732 names, read by hand), plus
+  pattern searches over all names ("Surname, Given", ", FOP", "Dr./Mr.", "Binti/Bin", common given names). **123 names (2,675 rows)
+  are private individuals**, e.g. "Surname, Given Middle" sole proprietors in Latin America, US individual contractors, Ukrainian FOP
+  (sole proprietor) entries. Businesses that merely carry a person's name ("... General Contracting", "... Bureau", "... Workshop",
+  law and architecture firms) are organisations and are kept.
+- Treatment (adapter `redact_partner()`): the name becomes "Individual (redacted)"; category, sub-category and the publisher's numeric
+  `Implementing Partner ID` are kept; an exact copy of the name in Activity Name/Description/Project Number is replaced too. The
+  reviewed names are stored only as truncated SHA-256 hashes (`INDIVIDUAL_NAME_SHA16`) so the repository does not publish them.
+  For later releases, rules catch new names of the same shapes ("Surname, Given", ", FOP", Enterprises/NGO names of 2-5 plain words
+  starting or ending with a common given name), with a short list of reviewed organisations that the rules would otherwise flag.
+  When this source is re-ingested after a `source-changed` issue, repeat the review for new partner names (list names without
+  organisation words in the Enterprises categories).
+
