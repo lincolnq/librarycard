@@ -84,8 +84,9 @@ direction.
      policy states it*), CC0, CC BY, CC BY-SA, ODbL, Open Government License, explicit "may be
      freely reused/redistributed".
    - `link_only` — the terms are unclear, ambiguous, silent, restrictive, or you couldn't find
-     them. Also use `link_only` for non-commercial licences (CC BY-NC), "for research use only",
-     or any terms with conditions you can't verify we meet.
+     them. Also use `link_only` for "for research use only", terms that forbid redistribution,
+     or any terms with conditions you can't verify we meet. Non-commercial licences are `allowed`
+     (rule 10).
    - `unknown` is not allowed in a committed entry; resolve it to one of the above.
 4. **Classify `license.commercial_use`:** `yes` only if clearly permitted (public domain, CC0,
    CC BY, etc.); `no` if prohibited (NC); otherwise `unclear`.
@@ -114,10 +115,15 @@ direction.
    isn't actually produced by the federal government (contractor-owned, university-hosted, state data relayed).
    In those cases use `link_only`. Record which rule applied in NOTES.md. Do not use a code repository's LICENSE
    file as a data license.
-10. **Non-commercial-only terms** (e.g. "licensed for personal or non-profit purposes"): onboard as `link_only`,
-   `commercial_use: no`, and make the **first** caveat state the restriction in plain words so consuming agents see
-   it. Whether a given deployment of this service qualifies as non-commercial is the operator's decision, not an
-   agent's (see Escalation 3); the human operator has been asked about `county-health-rankings` (2026-11-24).
+10. **Non-commercial-only terms** (CC BY-NC, CC BY-NC-SA, their IGO variants, "licensed for personal or non-profit
+   purposes"). **librarycard is a non-commercial service** (operator decision, 2026-11-30; superseding the earlier rule
+   that sent these to `link_only`). When non-commercial use is the only restriction beyond attribution/share-alike,
+   classify as `redistribution: allowed`, `commercial_use: no`, and mirror. The **first** caveat must state the
+   non-commercial restriction and name the licence; for share-alike licences also say that derivatives must carry the
+   same licence. Put the licence's required credit wording in `attribution`. Still `link_only`: terms that forbid
+   redistribution outright, restrict purpose beyond non-commercial use (e.g. "research only"), require a login or
+   registration, or let the publisher demand deletion. If librarycard ever starts charging for access, every
+   `commercial_use: no` source must be re-reviewed first (escalate to the operator).
 11. **Re-check** the license whenever the source is flagged `source-changed`, and at least once a
    year (`license.checked_at` older than 365 days is a reason to re-check during any visit).
    Each re-check adds a new dated snapshot; never delete old snapshots.
