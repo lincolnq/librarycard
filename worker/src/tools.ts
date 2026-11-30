@@ -5,7 +5,8 @@ import { type Entry, fetchable, notFetchableReason, search, statusReport, summar
 import { DEFAULT_LIMIT, fetchParameters, loadManifest, MAX_LIMIT, QueryError, query, type Store } from "./mirror.ts";
 
 export const INSTRUCTIONS = `librarycard: a free, open find-and-fetch layer over reputable public datasets for US policy research
-(elections, demographics/Census, economy, health, education, housing, public finance, legislation, disasters).
+(elections, demographics/Census, economy, health, education, housing, public finance, legislation, disasters)
+and global health & development (disease burden, maternal/child health, population, foreign aid).
 It does NOT answer questions or compute statistics; you do the analysis.
 
 Workflow:

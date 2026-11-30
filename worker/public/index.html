@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>librarycard</title>
-<meta name="description" content="A library card for AI agents: find, understand and fetch US public-policy data with caveats and provenance attached. Free MCP server.">
+<meta name="description" content="A library card for AI agents: find, understand and fetch US public-policy and global health data with caveats and provenance attached. Free MCP server.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400;0,600;0,800;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
@@ -30,11 +30,11 @@
   <section class="hero">
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <p class="eyebrow">Free MCP server · US public-policy data</p>
+        <p class="eyebrow">Free MCP server · US policy &amp; global health data</p>
         <h1>A library card for your AI.</h1>
         <p class="lede">librarycard helps AI agents find the right public dataset, understand its fine print, and fetch exactly the rows they need,
           with the publisher, release and license attached to every answer. Census tables, election returns, labor statistics, health
-          indicators, federal spending and more, from the agencies that publish them.</p>
+          indicators, federal spending, global health surveys, foreign aid and more, from the agencies that publish them.</p>
         <p class="lede-small">It doesn't answer questions for you. It gets your agent to the primary source and makes sure it reads the caveats.</p>
       </div>
       <aside class="connect-card" id="connect" aria-labelledby="connect-h">
@@ -77,6 +77,8 @@
           <option value="place">City / place</option>
           <option value="zcta">ZIP code area</option>
           <option value="school_district">School district</option>
+          <option value="nation">Country</option>
+          <option value="admin1">Region within a country</option>
         </select>
         <button class="btn btn-primary" type="submit">Search</button>
       </form>

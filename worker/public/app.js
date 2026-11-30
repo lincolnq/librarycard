@@ -9,8 +9,9 @@
     ["income_poverty", "Income & poverty"], ["labor", "Labor"], ["economy", "Economy"], ["housing", "Housing"],
     ["health", "Health"], ["education", "Education"], ["government_spending", "Spending"],
     ["disasters_emergency", "Disasters"], ["environment_climate", "Climate"],
+    ["global_health", "Global health"], ["foreign_aid", "Foreign aid"],
   ];
-  const GRAN = { congressional_district: "cong. district", block_group: "block group", state_legislative_district: "state leg. district",
+  const GRAN = { admin1: "region", admin2: "district", congressional_district: "cong. district", block_group: "block group", state_legislative_district: "state leg. district",
     county_subdivision: "county subdivision", school_district: "school district", census_region: "region", census_division: "division" };
   let domain = "";
   let lastResults = [];

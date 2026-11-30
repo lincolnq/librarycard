@@ -1,7 +1,8 @@
 # Open Data Catalog + MCP service
 
 A find-and-fetch layer over high-quality public datasets for **US domestic policy research** (elections and politics,
-demographics and Census, economy and labor, health, education, housing, public finance, disasters), exposed as an
+demographics and Census, economy and labor, health, education, housing, public finance, disasters) and **global
+health & development** (disease burden, maternal and child health, population, foreign aid), exposed as an
 [MCP](https://modelcontextprotocol.io) server.
 
 Agents use it to **discover** which sources can answer a question, **understand** coverage and caveats, and
