@@ -28,5 +28,7 @@
  "county health outcomes rankings": "county-health-rankings",
  "individual campaign contributions donors": "fec-individual-contributions",
  "foreign aid projects by donor and recipient": "oecd-crs",
- "health aid to Kenya": "oecd-crs"
+ "health aid to Kenya": "oecd-crs",
+ "un population projections by age and sex": "un-world-population-prospects",
+ "total fertility rate projections 2100": "un-world-population-prospects"
 }
