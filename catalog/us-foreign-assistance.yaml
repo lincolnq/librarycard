@@ -190,8 +190,8 @@ caveats:
     "how much did USAID disburse per year": table summary_managing_agency, Managing Agency Acronym 'USAID',
     Transaction Type Name 'Disbursements', then sum current_amount by Fiscal Year over every Country Code row (one
     fetch of about 2,400 rows for FY2011-2025; request `columns` and limit 5000). summary_country totals all agencies
-    per country; summary_dac_sector is worldwide by sector with no country. Totals from the summaries may differ
-    slightly from sums of the transactions table (publisher rounding and processing). The summaries start in FY2001,
+    per country; summary_dac_sector is worldwide by sector with no country. The summaries are computed from the same
+    release as the transactions (USAID disbursements to Kenya in FY2023: $680,084,453 in both on 2026-11-30). The summaries start in FY2001,
     except obligations in summary_country (FY1946+).
   - >-
     Budget data: table 'budget' and the Transaction Type Names 'Appropriated and Planned' and "President's Budget
