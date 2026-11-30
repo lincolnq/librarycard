@@ -31,7 +31,7 @@ def test_to_row_types_and_nulls():
     assert row["Fiscal Year"] == "2023" and row["Transaction Date"] == "2023-03-01"
     assert row["Current Dollar Amount"] == 715 and row["Constant Dollar Amount"] == 752.5
     assert row["International Purpose Code"] == "12220" and row["Funding Account ID"] == "19x1031"
-    assert len(row) == fa.NCOL
+    assert row["table"] == "transactions" and len(row) == fa.NCOL + 1
 
 
 def test_to_row_rejects_wrong_width():
@@ -152,4 +152,118 @@ def test_source_falls_back_to_s3(monkeypatch):
     src = fa.source()
     assert src["url"] == fa.S3_URL and src["last_modified"] == "2026-09-02"
     assert fa.release_label(src).startswith("September 2026 release: the site contractor's")
+    monkeypatch.setattr(fa, "_SOURCE", None)
+
+
+SUMMARY_CSV = (
+    '"Managing Agency ID","Managing Agency Acronym","Managing Agency Name","Country Code","Country Name",'
+    '"Transaction Type ID","Transaction Type Name","Fiscal Year","current_amount","constant_amount"\n'
+    "1,USAID,U.S. Agency for International Development,KEN,Kenya,3,Disbursements,2023,1000,1050.5\n"
+    "1,USAID,U.S. Agency for International Development,WLD,World,3,Disbursements,2023,500,525\n"
+    "1,USAID,U.S. Agency for International Development,KEN,Kenya,2,Obligations,2023,2000,2100\n"
+    "2,STATE,Department of State,NULL,Czechoslovakia (former),3,Disbursements,2023,-7,-7\n"
+)
+
+
+@pytest.fixture()
+def summary_file(monkeypatch, tmp_path):
+    import contextlib
+    path = tmp_path / "s.csv"
+    path.write_text(SUMMARY_CSV)
+    monkeypatch.setattr(fa.http, "download", lambda url, **kw: contextlib.nullcontext(path))
+    src = {"url": fa.S3_BASE + "us_foreign_aid_implementing.csv", "size": 1, "last_modified": "2026-09-02",
+           "etag": '"e"', "via": "contractor_s3_copy", "probe": "x"}
+    monkeypatch.setattr(fa, "table_source", lambda table, demote=None: src)
+    return path
+
+
+def test_summary_rows_parse_and_filter(summary_file):
+    a = fa.ADAPTER
+    res = a._fetch(a.validate_filters({"table": "summary_managing_agency", "Managing Agency Acronym": "usaid",
+                                       "Transaction Type Name": "Disbursements", "Fiscal Year": ["2023"]}), 10, True)
+    assert [r["Country Code"] for r in res.rows] == ["KEN", "WLD"] and res.total_available == 2
+    r = res.rows[0]
+    assert r["table"] == "summary_managing_agency" and r["Managing Agency ID"] == 1 and r["Fiscal Year"] == "2023"
+    assert r["current_amount"] == 1000 and r["constant_amount"] == 1050.5
+    assert res.request_urls == [fa.S3_BASE + "us_foreign_aid_implementing.csv"]
+    assert "September 2026 release" in res.notes[1]
+    nulls = a._fetch(a.validate_filters({"table": "summary_managing_agency", "Managing Agency Acronym": "STATE"}),
+                     10, True)
+    assert nulls.rows[0]["Country Code"] is None and nulls.rows[0]["current_amount"] == -7
+
+
+def test_summary_rejects_columns_the_table_lacks(summary_file):
+    a = fa.ADAPTER
+    with pytest.raises(fa.FilterError, match="has no column"):
+        a._fetch(a.validate_filters({"table": "summary_managing_agency", "US Category Name": "Health"}), 10, True)
+
+
+def test_summary_header_mismatch_fails(summary_file):
+    summary_file.write_text("<!doctype html><html>Just a moment...</html>\n")
+    a = fa.ADAPTER
+    with pytest.raises(SourceError, match="header differs"):
+        a._fetch(a.validate_filters({"table": "summary_managing_agency"}), 10, True)
+
+
+def test_table_defaults_to_transactions_and_needs_country():
+    a = fa.ADAPTER
+    assert a.validate_filters({"Country Code": ["KEN"]})["table"] == "transactions"
+    with pytest.raises(fa.FilterError, match="needs `Country Code`"):
+        a._fetch(a.validate_filters({"Fiscal Year": ["2023"]}), 10, True)
+    with pytest.raises(fa.FilterError):
+        a.validate_filters({"table": "nope"})
+
+
+def test_summary_headers_cover_every_table():
+    assert fa.TABLES[0] == "transactions" and set(fa.TABLES[1:]) == set(fa.SUMMARY_TABLES)
+    for t, spec in fa.SUMMARY_TABLES.items():
+        assert spec["header"][-2:] == ["current_amount", "constant_amount"] and "Fiscal Year" in spec["header"], t
+    assert fa.ADAPTER.mirror_defaults == {"table": "transactions"}
+    assert set(fa.ADAPTER.mirror_sparse_keys) | {"table"} == set(fa.ADAPTER.mirror_partition_keys)
+
+
+def test_mirror_plan_adds_one_unit_per_summary_table(monkeypatch):
+    src = {"url": fa.S3_URL, "size": 1, "last_modified": None, "etag": '"e"', "via": "contractor_s3_copy", "probe": ""}
+    monkeypatch.setattr(fa, "source", lambda demote=None: src)
+    monkeypatch.setattr(fa.UsForeignAssistance, "_plan", lambda self, s: iter([]))
+    monkeypatch.setattr(fa, "table_source", lambda t, demote=None: dict(src, url=fa.S3_BASE + fa.SUMMARY_TABLES[t]["file"]))
+    units = fa.ADAPTER.mirror_plan()
+    assert [u.partition for u in units] == [{"table": t} for t in fa.SUMMARY_TABLES]
+    assert all(u.split_by == [] and u.filters["url"].startswith(fa.S3_BASE) for u in units)
+
+
+def test_table_source_follows_the_complete_file(monkeypatch):
+    probes = []
+    monkeypatch.setattr(fa, "_TABLE_SOURCES", {})
+    monkeypatch.setattr(fa, "probe_csv", lambda u: probes.append(u) or (True, "HTTP 200 text/csv"))
+
+    class H:
+        headers = {"content-length": "5376998", "last-modified": "Wed, 02 Sep 2026 17:38:45 GMT", "etag": '"e"'}
+
+    monkeypatch.setattr(fa.http, "head", lambda url: H())
+    monkeypatch.setattr(fa, "source", lambda demote=None: {"via": "contractor_s3_copy"})
+    src = fa.table_source("summary_managing_agency")
+    assert src["url"] == fa.S3_BASE + "us_foreign_aid_implementing.csv" and probes == [], "no request to the official host"
+    assert "September 2026 release" in fa.release_label(src, "x")
+    monkeypatch.setattr(fa, "_TABLE_SOURCES", {})
+    monkeypatch.setattr(fa, "source", lambda demote=None: {"via": "official"})
+    H.headers = {"last-modified": "Fri, 30 Oct 2026 10:00:00 GMT"}  # compressed official response: no length
+    src = fa.table_source("summary_country")
+    assert src["url"] == fa.OFFICIAL_BASE + "us_foreign_aid_country.csv" and src["via"] == "official"
+    assert probes == [fa.OFFICIAL_BASE + "us_foreign_aid_country.csv"]
+
+
+def test_source_uses_s3_when_official_head_has_no_length(monkeypatch):
+    monkeypatch.setattr(fa, "_SOURCE", None)
+    monkeypatch.setattr(fa, "probe_csv", lambda u: (True, "HTTP 200 text/csv"))
+
+    class Official:
+        headers = {}
+
+    class S3:
+        headers = {"content-length": "3753448682", "last-modified": "Wed, 02 Sep 2026 17:40:59 GMT", "etag": '"e"'}
+
+    monkeypatch.setattr(fa.http, "head", lambda url: Official() if url == fa.OFFICIAL_URL else S3())
+    src = fa.source()
+    assert src["url"] == fa.S3_URL and src["via"] == "contractor_s3_copy" and "no usable content-length" in src["probe"]
     monkeypatch.setattr(fa, "_SOURCE", None)

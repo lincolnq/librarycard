@@ -12,6 +12,10 @@ export interface Manifest {
   partitions: Part[];
   partition_keys: string[];
   required_filters: string[];
+  /** Partition key -> value used when a query does not filter on that key (e.g. {"table": "transactions"}). */
+  partition_defaults?: Record<string, string>;
+  /** Partition keys some partitions omit: those partitions hold any value of the key, and their rows are tested. */
+  sparse_keys?: string[];
   semantics: Record<string, string>;
   columns: Record<string, { type: string; nulls: number; min?: any; max?: any; values?: any[] }>;
   notes: string[];
@@ -168,13 +172,15 @@ function test(c: Cond, v: any): boolean {
 export function partitionValues(m: Manifest): Record<string, string[]> {
   const out: Record<string, Set<string>> = {};
   for (const k of m.partition_keys) out[k] = new Set();
-  for (const p of m.partitions) for (const k of m.partition_keys) out[k].add(p.k[k]);
+  for (const p of m.partitions) for (const k of m.partition_keys) if (k in p.k) out[k].add(p.k[k]);
   return Object.fromEntries(Object.entries(out).map(([k, s]) => [k, [...s].sort()]));
 }
 
 export function fetchParameters(m: Manifest, keyVariables: any[] = []): Record<string, any> {
   const defs = Object.fromEntries(keyVariables.map((v) => [v.name, v]));
   const pv = partitionValues(m);
+  const defaults = m.partition_defaults ?? {};
+  const sparse = m.sparse_keys ?? [];
   return {
     mode: "mirror",
     release: m.release,
@@ -185,10 +191,16 @@ export function fetchParameters(m: Manifest, keyVariables: any[] = []): Record<s
       "a list of values (any of), {\"gte\":x,\"lte\":y} (range; also gt/lt), {\"contains\":\"text\"}, or " +
       "{\"prefix\":\"06037\"} (starts with; use it for geographic codes such as GEOIDs). " +
       "Partition keys select which slices are read, so always filter on them when you can. " +
-      "Use `columns` to return a subset of columns.",
+      "Use `columns` to return a subset of columns." +
+      (Object.keys(defaults).length
+        ? ` A partition key with a \`default\` takes that value when you do not filter on it (${Object.entries(defaults).map(([k, v]) => `${k}=${JSON.stringify(v)}`).join(", ")}).`
+        : ""),
     partition_keys: m.partition_keys.map((k) => ({
       name: k,
       required: m.required_filters.includes(k),
+      ...(k in defaults ? { default: defaults[k] } : {}),
+      ...(defs[k] ? { definition: defs[k].definition } : {}),
+      ...(sparse.includes(k) ? { values_note: "values listed are those of the partitions split on this key; some partitions (e.g. small tables) are not split on it, and filters on it are then applied to their rows" } : {}),
       values: pv[k].length <= 300 ? pv[k] : [...pv[k].slice(0, 300), `... ${pv[k].length - 300} more`],
     })),
     columns: Object.entries(m.columns).map(([name, c]) => ({
@@ -213,9 +225,16 @@ export interface QueryResult {
   bytes_read: number;
   scan_stopped_early: boolean;
   source_urls: string[];
+  /** Partition-key defaults applied because the query did not filter on those keys. */
+  defaults_applied: Record<string, string>;
 }
 
 export async function query(store: Store, m: Manifest, filters: Record<string, any>, columns: string[] | undefined, limit: number): Promise<QueryResult> {
+  const defaultsApplied: Record<string, string> = {};
+  for (const [k, v] of Object.entries(m.partition_defaults ?? {})) {
+    if (!(k in filters)) defaultsApplied[k] = v;
+  }
+  filters = { ...filters, ...defaultsApplied };
   const known = new Set([...m.partition_keys, ...Object.keys(m.columns)]);
   const unknown = Object.keys(filters).filter((k) => !known.has(k));
   if (unknown.length) {
@@ -234,7 +253,8 @@ export async function query(store: Store, m: Manifest, filters: Record<string, a
   const conds: Record<string, Cond> = {};
   for (const [k, v] of Object.entries(filters)) conds[k] = parseCond(k, v, m.semantics[k]);
   const partConds = Object.entries(conds).filter(([k]) => m.partition_keys.includes(k));
-  const parts = m.partitions.filter((p) => partConds.every(([k, c]) => test(c, p.k[k])));
+  // A partition without a key (sparse_keys) is not split on it: it may hold any value, so its rows decide.
+  const parts = m.partitions.filter((p) => partConds.every(([k, c]) => !(k in p.k) || test(c, p.k[k])));
   const rowConds = Object.entries(conds);
   const out: Record<string, any>[] = [];
   let bytes = 0;
@@ -275,6 +295,7 @@ export async function query(store: Store, m: Manifest, filters: Record<string, a
     bytes_read: bytes,
     scan_stopped_early: stoppedEarly,
     source_urls: [...urlIdx].sort((a, b) => a - b).map((i) => m.upstream.urls[i]).filter(Boolean),
+    defaults_applied: defaultsApplied,
   };
 }
 

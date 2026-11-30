@@ -83,6 +83,23 @@ def test_overlapping_units_rejected(stub_entry, tmp_path, monkeypatch):
         mirror.ingest(stub_entry, tmp_path, log=lambda *a: None)
 
 
+def test_sparse_keys_and_defaults(stub_entry, tmp_path, monkeypatch):
+    # a unit keyed by fewer partition keys is allowed only for keys declared sparse; defaults go to the manifest
+    plan = lambda self: iter([mirror.MirrorUnit({"year": "2020"}, {"year": 2020}, ["state"]),
+                              mirror.MirrorUnit({"year": "1999"}, {"year": 1999})])
+    monkeypatch.setattr(StubAdapter, "mirror_plan", plan)
+    with pytest.raises(ValueError, match="lacks mirror_partition_keys"):
+        mirror.ingest(stub_entry, tmp_path / "a", log=lambda *a: None)
+    monkeypatch.setattr(StubAdapter, "mirror_sparse_keys", ["state"])
+    monkeypatch.setattr(StubAdapter, "mirror_defaults", {"year": "2020"})
+    m = mirror.ingest(stub_entry, tmp_path / "b", log=lambda *a: None)
+    assert {"year": "1999"} in [p["k"] for p in m["partitions"]]
+    assert m["partition_defaults"] == {"year": "2020"} and m["sparse_keys"] == ["state"]
+    monkeypatch.setattr(StubAdapter, "mirror_defaults", {"nope": "x"})
+    with pytest.raises(ValueError, match="not mirror_partition_keys"):
+        mirror.ingest(stub_entry, tmp_path / "c", log=lambda *a: None)
+
+
 def test_mirrorable_requires_allowed_license(cat):
     for sid, e in cat.entries.items():
         if mirror.mirrorable(e):

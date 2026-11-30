@@ -182,6 +182,12 @@ class SourceAdapter:
     mirror_required: list[str] = []         # partition keys a reader must filter on (for very large sources)
     mirror_private_columns: list[str] = []  # personal-data columns: manifest omits their min/max/values
     mirror_semantics: dict[str, str] = {}   # column -> state_postal | state_fips | county_fips | year | date
+    # Partition key -> value a reader gets when it does not filter on that key (lets a source add tables under a new
+    # `table` key without changing what existing queries return). Written to the manifest as `partition_defaults`.
+    mirror_defaults: dict[str, str] = {}
+    # Partition keys that some partitions may omit: such a partition holds rows with any value of that key, and the
+    # Worker tests the rows instead (e.g. small summary tables keyed by `table` alone). Manifest: `sparse_keys`.
+    mirror_sparse_keys: list[str] = []
 
     def mirror_plan(self):
         """Yield mirror.MirrorUnit(partition, filters, split_by) covering the whole dataset."""

@@ -33,7 +33,14 @@ Each unit streams its range once (generator; flat memory) and is checkpointed by
 former states with no Country Code (NO_CODE_IDS) go to one extra unit (partitions Country Code "" / Fiscal Year).
 Regional and worldwide programmes (Country ID 1000+, codes like WLD, SSN) are ordinary partitions under their codes.
 
-Personal data (POLICY §Scope 3): see `redact_partner()`.
+Summary tables (adapter 1.1.0): the publisher's own aggregate files, dated like the complete file and read the same way
+(official file if a plain HEAD says it is served as CSV, else the S3 copy; `table_source()`). Each is a few MB, read
+whole. A `table` column/partition key selects them; it defaults to "transactions" (here and, via the manifest's
+`partition_defaults`, in the Worker), so queries written before 1.1.0 return exactly what they did. Summary partitions
+are keyed by `table` only (`mirror_sparse_keys`: they carry no Country Code / Fiscal Year key, and the Worker filters
+their rows on those columns), so "one agency, all countries, all years" is one small read.
+
+Personal data (POLICY §Scope 3): see `redact_partner()`. The summary and budget files have no partner names.
 """
 
 from __future__ import annotations
@@ -50,8 +57,10 @@ from ..changes import probe_csv
 from ..http import SourceError
 from .base import Check, ContractCase, FetchResult, FilterError, FilterSpec, SourceAdapter
 
-S3_URL = "https://s3.amazonaws.com/files.explorer.devtechlab.com/us_foreign_aid_complete.csv"
-OFFICIAL_URL = "https://foreignassistance.gov/static/us_foreign_aid_complete.csv"
+S3_BASE = "https://s3.amazonaws.com/files.explorer.devtechlab.com/"
+OFFICIAL_BASE = "https://foreignassistance.gov/static/"
+S3_URL = S3_BASE + "us_foreign_aid_complete.csv"
+OFFICIAL_URL = OFFICIAL_BASE + "us_foreign_aid_complete.csv"
 DICTIONARY_URL = "https://s3.amazonaws.com/files.explorer.devtechlab.com/DataDictionary_ForeignAssistancegov.pdf"
 OFFICIAL_DICTIONARY_URL = "https://foreignassistance.gov/static/DataDictionary_ForeignAssistancegov.pdf"
 UNIT_BYTES = 250_000_000      # mirror unit target size (a few minutes of parsing each)
@@ -85,6 +94,62 @@ MONTHS = {m: i for i, m in enumerate(["JAN", "FEB", "MAR", "APR", "MAY", "JUN", 
                                        "DEC"], 1)}
 DDMONYYYY = re.compile(r"(\d{2})([A-Z]{3})(\d{4})")
 ROW_START = re.compile(rb"\n\d{1,5},")
+
+# ------------------------------------------------------------------ tables
+
+TRANSACTIONS = "transactions"
+_TXN_AMOUNTS = ["Transaction Type ID", "Transaction Type Name", "Fiscal Year", "current_amount", "constant_amount"]
+# table -> the publisher's file, its label on the site's Data page, the exact header (checked on every read) and grain.
+# All are dated 2026-09-02 in the S3 bucket, the same release as the complete file.
+SUMMARY_TABLES: dict[str, dict] = {
+    "summary_managing_agency": {
+        "file": "us_foreign_aid_implementing.csv", "label": "Managing Agency Summary",
+        "header": ["Managing Agency ID", "Managing Agency Acronym", "Managing Agency Name", "Country Code",
+                   "Country Name", *_TXN_AMOUNTS],
+        "grain": "Managing Agency x Country x Transaction Type x Fiscal Year, FY2001+"},
+    "summary_funding_agency": {
+        "file": "us_foreign_aid_funding.csv", "label": "Funding Agency Summary",
+        "header": ["Funding Agency ID", "Funding Agency Acronym", "Funding Agency Name", "Funding Account ID",
+                   "Funding Account Name", "Country Code", "Country Name", *_TXN_AMOUNTS],
+        "grain": "Funding Agency x Funding Account x Country x Transaction Type x Fiscal Year, FY2001+"},
+    "summary_country": {
+        "file": "us_foreign_aid_country.csv", "label": "Country Summary",
+        "header": ["Country Code", "Country Name", "Region ID", "Region Name", "Income Group Acronym",
+                   "Income Group Name", *_TXN_AMOUNTS],
+        "grain": "Country x Transaction Type x Fiscal Year, all agencies; obligations FY1946+, the rest FY2001+"},
+    "summary_dac_sector": {
+        "file": "us_foreign_aid_dac_sector.csv", "label": "OECD/DAC Sector Summary",
+        "header": ["International Category ID", "International Category Name", "International Sector Code",
+                   "International Sector Name", *_TXN_AMOUNTS],
+        "grain": "OECD/DAC sector x Transaction Type x Fiscal Year, all countries and agencies, FY2001+"},
+    "summary_usg_sector": {
+        "file": "us_foreign_aid_usg_sector.csv", "label": "USG Sector Summary",
+        "header": ["US Category ID", "US Category Name", "US Sector ID", "US Sector Name", "Country Code",
+                   "Country Name", *_TXN_AMOUNTS],
+        "grain": "USG sector x Country x Transaction Type x Fiscal Year, FY2001+"},
+    "budget": {
+        "file": "us_foreign_budget_complete.csv", "label": "Complete budget dataset",
+        "header": ["Country ID", "Country Code", "Country Name", "Region ID", "Region Name", "Income Group ID",
+                   "Income Group Name", "Income Group Acronym", "Managing Sub-agency or Bureau ID",
+                   "Managing Sub-agency or Bureau Acronym", "Managing Sub-agency or Bureau Name", "Operating Unit",
+                   "International Category ID", "International Category Name", "International Sector Code",
+                   "International Sector Name", "International Purpose Code", "International Purpose Name",
+                   "US Category ID", "US Category Name", "US Sector ID", "US Sector Name", "Funding Account ID",
+                   "Funding Account Name", "Funding Agency ID", "Funding Agency Name", "Funding Agency Acronym",
+                   "OCO Flag", "Activity ID", "Activity Name", "Activity Description", *_TXN_AMOUNTS],
+        "grain": "budget line (President's Budget Requests and Appropriated and Planned only) x Country x sector x "
+                 "funding account x Fiscal Year, FY2004+"},
+}
+TABLES = [TRANSACTIONS, *SUMMARY_TABLES]
+SUMMARY_AMOUNTS = {"current_amount", "constant_amount"}
+SUMMARY_MIN_BYTES = 100_000   # smallest plausible summary file (the DAC sector file is ~220 KB)
+TABLE_NOTE = (
+    "Tables (filter `table`; it defaults to 'transactions'): 'transactions' = one row per transaction from the complete "
+    "file (Current/Constant Dollar Amount). The publisher's own pre-aggregated files (amounts in current_amount and "
+    "constant_amount, USD): " + "; ".join(f"'{t}' = {v['label']} ({v['grain']})" for t, v in SUMMARY_TABLES.items())
+    + ". For 'how much did agency X disburse per year' use table 'summary_managing_agency', filter `Managing Agency "
+    "Acronym` and `Transaction Type Name`='Disbursements', and sum current_amount by Fiscal Year over all Country Code "
+    "rows (these include the regional and 'World' rows). Never add different Transaction Type Names together.")
 
 # ------------------------------------------------------------------ personal data (POLICY §Scope 3)
 
@@ -214,11 +279,12 @@ def redact_partner(row: dict) -> dict:
 # ------------------------------------------------------------------ source selection
 
 _SOURCE: dict | None = None
+_TABLE_SOURCES: dict[str, dict] = {}
 
 
 def source(demote: str | None = None) -> dict:
-    """Which file to read, decided once per process: the official file if one plain HEAD says it is served as CSV,
-    else the contractor's S3 copy. Returns {url, size, last_modified, etag, via, probe}.
+    """Which complete file to read, decided once per process: the official file if one plain HEAD says it is served
+    as CSV, else the contractor's S3 copy. Returns {url, size, last_modified, etag, via, probe}.
 
     The official host's challenge was intermittent on 2026-11-30 (some HEADs got 200 text/csv, most 403). So if a
     later request to the official file is challenged, callers switch the whole operation to the S3 copy once
@@ -227,33 +293,61 @@ def source(demote: str | None = None) -> dict:
     if demote is not None:
         _SOURCE = None
     if _SOURCE is None:
-        ok, probe = (False, f"not used: {demote}") if demote is not None else probe_csv(OFFICIAL_URL)
-        url = OFFICIAL_URL if ok else S3_URL
-        try:
-            r = http.head(url)
-        except SourceError:
-            if not ok:
-                raise
-            ok, probe, url = False, probe + ", then challenged on the next request", S3_URL  # intermittent block
-            r = http.head(url)
-        size = int(r.headers.get("content-length") or 0)
-        if size < 1_000_000:
-            raise SourceError(f"{url}: implausible content-length {size}", kind="http", url=url)
-        lm = r.headers.get("last-modified")
-        try:
-            lm_iso = dt.datetime.strptime(lm, "%a, %d %b %Y %H:%M:%S GMT").date().isoformat() if lm else None
-        except ValueError:
-            lm_iso = None
-        _SOURCE = {"url": url, "size": size, "last_modified": lm_iso, "etag": r.headers.get("etag"),
-                   "via": "official" if ok else "contractor_s3_copy", "probe": f"{OFFICIAL_URL}: {probe}"}
+        _SOURCE = _resolve(OFFICIAL_URL, S3_URL, demote, 1_000_000)
     return _SOURCE
 
 
-def release_label(src: dict) -> str:
+def table_source(table: str, demote: str | None = None) -> dict:
+    """`source()` for one summary/budget file. It follows the complete file so that all tables come from the same
+    release where possible: if the complete file is read from the S3 copy, so is this file (and the official host is
+    not contacted again); if the official complete file is served, this file's official copy gets the same one plain
+    HEAD, falling back to its S3 copy. The release of each table is in its notes and metadata."""
+    if demote is not None:
+        _TABLE_SOURCES.pop(table, None)
+    if table not in _TABLE_SOURCES:
+        f = SUMMARY_TABLES[table]["file"]
+        if demote is None and source()["via"] != "official":
+            demote = "the complete file is read from the S3 copy, so this table is too (same release)"
+        _TABLE_SOURCES[table] = _resolve(OFFICIAL_BASE + f, S3_BASE + f, demote, SUMMARY_MIN_BYTES,
+                                         length_optional=True)
+    return _TABLE_SOURCES[table]
+
+
+def _resolve(official: str, s3: str, demote: str | None, min_size: int, length_optional: bool = False) -> dict:
+    """length_optional: a file read whole (not by byte ranges) may come without a content-length from the official
+    host (compressed responses); its header and field counts are still checked on read."""
+    ok, probe = (False, f"not used: {demote}") if demote is not None else probe_csv(official)
+    url = official if ok else s3
+    try:
+        r = http.head(url)
+    except SourceError:
+        if not ok:
+            raise
+        ok, probe, url = False, probe + ", then challenged on the next request", s3  # intermittent block
+        r = http.head(url)
+    size = int(r.headers.get("content-length") or 0)
+    if ok and size < min_size and not (length_optional and size == 0):
+        # Seen 2026-11-30: the probe got 200 text/csv, the next HEAD a response without a usable length (the official
+        # host's intermittent challenge). The complete file is read by byte ranges and needs its size: use S3.
+        ok, probe, url = False, probe + f", then no usable content-length ({size}) on the next request", s3
+        r = http.head(url)
+        size = int(r.headers.get("content-length") or 0)
+    if size < min_size and not (length_optional and ok and size == 0):
+        raise SourceError(f"{url}: implausible content-length {size}", kind="http", url=url)
+    lm = r.headers.get("last-modified")
+    try:
+        lm_iso = dt.datetime.strptime(lm, "%a, %d %b %Y %H:%M:%S GMT").date().isoformat() if lm else None
+    except ValueError:
+        lm_iso = None
+    return {"url": url, "size": size, "last_modified": lm_iso, "etag": r.headers.get("etag"),
+            "via": "official" if ok else "contractor_s3_copy", "probe": f"{official}: {probe}"}
+
+
+def release_label(src: dict, what: str = "complete CSV") -> str:
     d = src.get("last_modified")
     month = dt.date.fromisoformat(d).strftime("%B %Y") if d else "undated"
     where = ("the official file on foreignassistance.gov" if src["via"] == "official" else
-             "the site contractor's (DevTech Systems) S3 copy of the official complete CSV")
+             f"the site contractor's (DevTech Systems) S3 copy of the official {what}")
     return f"{month} release: {where}, Last-Modified {d or 'unknown'}"
 
 
@@ -280,7 +374,7 @@ def _num(v: str):
 def to_row(rec: list[str]) -> dict:
     if len(rec) != NCOL:
         raise SourceError(f"row has {len(rec)} fields, expected {NCOL}: {rec[:4]}", kind="schema")
-    row: dict = {}
+    row: dict = {"table": TRANSACTIONS}
     for c, v in zip(HEADER, rec):
         if v == "" or v == "NULL":
             row[c] = None
@@ -293,6 +387,40 @@ def to_row(rec: list[str]) -> dict:
         else:
             row[c] = v
     return redact_partner(row)
+
+
+def summary_row(table: str, rec: list[str]) -> dict:
+    """One row of a summary/budget file: 'NULL'/blank -> null, `* ID` columns (except Funding Account ID) -> int,
+    amounts -> number; Fiscal Year and codes stay strings, as in the transactions table."""
+    header = SUMMARY_TABLES[table]["header"]
+    if len(rec) != len(header):
+        raise SourceError(f"{table}: row has {len(rec)} fields, expected {len(header)}: {rec[:4]}", kind="schema")
+    row: dict = {"table": table}
+    for c, v in zip(header, rec):
+        if v == "" or v == "NULL":
+            row[c] = None
+        elif c in SUMMARY_AMOUNTS:
+            row[c] = _num(v)
+        elif c.endswith(" ID") and c != "Funding Account ID":
+            row[c] = int(v) if v.lstrip("-").isdigit() else v
+        else:
+            row[c] = v
+    return row
+
+
+def summary_records(table: str, url: str, cache_allowed: bool = True) -> Iterator[dict]:
+    """All rows of one summary/budget file (a few MB, downloaded whole). The header must match exactly, so an HTML
+    or challenge page, or a changed layout, fails loudly."""
+    with http.download(url, cache_allowed=cache_allowed, max_age_s=86400) as path:
+        with open(path, newline="", encoding="utf-8-sig", errors="replace") as fh:
+            reader = csv.reader(fh)
+            header = next(reader, None)
+            if header != SUMMARY_TABLES[table]["header"]:
+                raise SourceError(f"{url}: header differs from the expected {table} columns (publisher changed the "
+                                  f"layout, or this is not the CSV): {(header or [])[:6]}...", kind="schema", url=url)
+            for rec in reader:
+                if rec:
+                    yield summary_row(table, rec)
 
 
 class _IterRaw(io.RawIOBase):
@@ -420,27 +548,37 @@ def _norm_list(v) -> list[str]:
 
 class UsForeignAssistance(SourceAdapter):
     source_id = "us-foreign-assistance"
-    version = "1.0.0"
-    usage = ("One row per transaction (obligation, disbursement, or older budget-type rows) of a US foreign "
-             "assistance activity, with recipient country, managing/funding agency, implementing partner, sector and "
-             "amounts in current and constant USD. Always filter `Country Code` (ISO3 like 'KEN'; regions/worldwide "
-             "use codes like 'WLD', 'SSN') and `Fiscal Year`, and pick ONE `Transaction Type Name` "
-             "('Obligations' or 'Disbursements'): never add them together. Health aid: `US Category Name` "
-             "'Health' or `International Sector Code` 121/122/123/130.")
+    version = "1.1.0"
+    usage = ("`table` selects the data (default 'transactions'). 'transactions': one row per transaction "
+             "(obligation, disbursement, or older budget-type rows) of a US foreign assistance activity, with recipient "
+             "country, managing/funding agency, implementing partner, sector and amounts in current and constant USD; "
+             "it needs `Country Code` (ISO3 like 'KEN'; regions/worldwide use codes like 'WLD', 'SSN'). Summary tables "
+             "('summary_managing_agency', 'summary_funding_agency', 'summary_country', 'summary_dac_sector', "
+             "'summary_usg_sector') are the publisher's own totals by agency/country/sector and fiscal year (columns "
+             "current_amount, constant_amount); 'budget' holds budget requests and appropriations. Use the summaries for "
+             "multi-year or all-country totals. Always pick ONE `Transaction Type Name` ('Obligations' or "
+             "'Disbursements'): never add types together. Health aid: `US Category Name` 'Health' or `International "
+             "Sector Code` 121/122/123/130.")
     filters = [
+        FilterSpec("table", "string", "Which table: 'transactions' (default; the complete transaction file) or one of "
+                   "the publisher's summary files " + str(list(SUMMARY_TABLES)) + ".", enum=TABLES,
+                   default=TRANSACTIONS, example="summary_managing_agency"),
         FilterSpec("Country Code", "string_list", "Recipient code(s): ISO alpha-3 for countries (e.g. ['KEN']); "
                    "non-ISO codes for Kosovo (CS-KM) and regional/worldwide programmes (WLD World, SSN Sub-Saharan "
-                   "Africa Region, ...).", required=True, example=["KEN"]),
+                   "Africa Region, ...). Required for table 'transactions'.", example=["KEN"]),
         FilterSpec("Fiscal Year", "string_list", "US fiscal year(s) (Oct-Sep, named by the year it ends), e.g. "
                    "['2023'].", example=["2023"]),
-        FilterSpec("Transaction Type Name", "string", "Obligations or Disbursements (older years also have other "
-                   "types). Never sum different types.", example="Disbursements"),
+        FilterSpec("Transaction Type Name", "string", "Obligations or Disbursements (older years and the summary "
+                   "tables also have budget types: 'Appropriated and Planned', \"President's Budget Requests\"). Never "
+                   "sum different types.", example="Disbursements"),
         FilterSpec("US Category Name", "string", "USG sector framework category, e.g. 'Health', 'Peace and "
                    "Security'.", example="Health"),
         FilterSpec("International Sector Code", "string_list", "OECD/DAC 3-digit sector code(s), e.g. ['121', "
                    "'122'] health.", example=["122"]),
         FilterSpec("Managing Agency Acronym", "string", "Managing agency, e.g. USAID, STATE, HHS, DOD, MCC.",
                    example="USAID"),
+        FilterSpec("Funding Agency Acronym", "string", "Funding agency (where the money was appropriated), e.g. "
+                   "STATE, USAID, 'State/USAID', DOD.", example="USAID"),
     ]
     contract = [
         ContractCase(
@@ -448,25 +586,47 @@ class UsForeignAssistance(SourceAdapter):
             filters={"Country Code": ["KEN"], "Fiscal Year": ["2023"], "Transaction Type Name": "Disbursements",
                      "US Category Name": "Health"},
             min_rows=50, limit=300,
-            required_columns=["Country ID", "Country Code", "Country Name", "Managing Agency Acronym",
+            required_columns=["table", "Country ID", "Country Code", "Country Name", "Managing Agency Acronym",
                               "Implementing Partner Name", "US Sector Name", "Activity ID", "Activity Name",
                               "Fiscal Year", "Current Dollar Amount", "Constant Dollar Amount"],
-            checks=[Check("Country Code", one_of=["KEN"]), Check("Country ID", one_of=[404]),
+            checks=[Check("table", one_of=[TRANSACTIONS]),
+                    Check("Country Code", one_of=["KEN"]), Check("Country ID", one_of=[404]),
                     Check("Fiscal Year", one_of=["2023"]), Check("Transaction Type Name", one_of=["Disbursements"]),
                     Check("US Category Name", one_of=["Health"]),
                     Check("Current Dollar Amount", numeric=True, min=-5e9, max=5e9),
                     Check("Transaction Date", non_null=False, regex=r"\d{4}-\d{2}-\d{2}")],
         ),
+        ContractCase(
+            name="usaid_disbursements_by_fiscal_year_summary",
+            filters={"table": "summary_managing_agency", "Managing Agency Acronym": "USAID",
+                     "Transaction Type Name": "Disbursements", "Fiscal Year": [str(y) for y in range(2011, 2026)]},
+            min_rows=1500, max_rows=4999, limit=5000,
+            required_columns=["table", "Managing Agency Acronym", "Country Code", "Country Name",
+                              "Transaction Type Name", "Fiscal Year", "current_amount", "constant_amount"],
+            checks=[Check("table", one_of=["summary_managing_agency"]),
+                    Check("Managing Agency Acronym", one_of=["USAID"]),
+                    Check("Transaction Type Name", one_of=["Disbursements"]),
+                    Check("Fiscal Year", one_of=[str(y) for y in range(2011, 2026)]),
+                    Check("current_amount", numeric=True, min=-5e9, max=1e11)],
+            custom=lambda rows: _check_usaid_by_year(rows),
+        ),
     ]
 
     def _fetch(self, f: dict, limit: int, cache_allowed: bool) -> FetchResult:
+        table = f.get("table") or TRANSACTIONS
+        if table != TRANSACTIONS:
+            return self._fetch_table(table, f, limit, cache_allowed)
+        if not f.get("Country Code"):
+            raise FilterError("table 'transactions' needs `Country Code` (e.g. ['KEN']). For totals across all "
+                              "countries use a summary table, e.g. table='summary_managing_agency'.")
         codes = [c.strip().upper() for c in f["Country Code"]]
         unknown = [c for c in codes if c not in COUNTRY_IDS]
         if unknown:
             raise FilterError(f"unknown Country Code {unknown}; known codes: {sorted(COUNTRY_IDS)}")
         fys = set(_norm_list(f["Fiscal Year"])) if f.get("Fiscal Year") else None
         conds = {k: set(_norm_list(f[k])) for k in ("Transaction Type Name", "US Category Name",
-                                                    "International Sector Code", "Managing Agency Acronym")
+                                                    "International Sector Code", "Managing Agency Acronym",
+                                                    "Funding Agency Acronym")
                  if f.get(k)}
         src = source()
         try:
@@ -475,6 +635,35 @@ class UsForeignAssistance(SourceAdapter):
             if src["via"] != "official" or e.status != 403:
                 raise
             return self._fetch_from(source(demote=f"challenged during fetch ({e})"), codes, fys, conds, limit)
+
+    def _fetch_table(self, table: str, f: dict, limit: int, cache_allowed: bool) -> FetchResult:
+        cols = set(SUMMARY_TABLES[table]["header"])
+        conds = {k: set(_norm_list(v)) for k, v in f.items() if k != "table" and v not in (None, "", [])}
+        missing = sorted(k for k in conds if k not in cols)
+        if missing:
+            raise FilterError(f"table '{table}' has no column(s) {missing}; its columns: "
+                              f"{SUMMARY_TABLES[table]['header']}")
+        src = table_source(table)
+        try:
+            return self._table_from(table, src, conds, limit, cache_allowed)
+        except SourceError as e:
+            if src["via"] != "official" or e.status != 403:
+                raise
+            return self._table_from(table, table_source(table, demote=f"challenged during fetch ({e})"), conds,
+                                    limit, cache_allowed)
+
+    def _table_from(self, table: str, src: dict, conds: dict, limit: int, cache_allowed: bool) -> FetchResult:
+        rows: list[dict] = []
+        matched = 0
+        for row in summary_records(table, src["url"], cache_allowed):
+            if all(str(row[k] if row[k] is not None else "").strip().lower() in v for k, v in conds.items()):
+                matched += 1
+                if len(rows) < limit:
+                    rows.append(row)
+        notes = self._table_notes(table, src)
+        if matched > len(rows):
+            notes.append(f"Stopped after {limit} rows; {matched} match. Narrow the filters or raise `limit`.")
+        return FetchResult(rows, [src["url"]], notes, total_available=matched, metadata=self._table_meta(table, src))
 
     def _fetch_from(self, src: dict, codes: list[str], fys, conds: dict, limit: int) -> FetchResult:
         url, size = src["url"], src["size"]
@@ -514,6 +703,7 @@ class UsForeignAssistance(SourceAdapter):
     @staticmethod
     def _notes(src: dict) -> list[str]:
         return [
+            TABLE_NOTE,
             f"Data: {release_label(src)}. The official file on foreignassistance.gov may be newer. Cite "
             "ForeignAssistance.gov (U.S. Department of State) as the source.",
             "'NULL' and blank fields -> null. Transaction Date converted from DDMONYYYY to YYYY-MM-DD. Amounts are "
@@ -524,25 +714,57 @@ class UsForeignAssistance(SourceAdapter):
         ]
 
     @staticmethod
+    def _table_notes(table: str, src: dict) -> list[str]:
+        t = SUMMARY_TABLES[table]
+        return [
+            TABLE_NOTE,
+            f"Table '{table}' ({t['label']}, {t['file']}): {release_label(src, t['file'])}. Cite ForeignAssistance.gov "
+            "(U.S. Department of State) as the source.",
+            "Summary and budget tables: 'NULL' and blank fields -> null; current_amount is nominal USD, "
+            "constant_amount inflation-adjusted (FY2025 dollars in the 2026-09-02 files). The latest fiscal years are "
+            "partial (FY2026 barely started, FY2025 still filling in).",
+        ]
+
+    @staticmethod
     def _meta(src: dict) -> dict:
         return {"upstream_file": src["url"], "upstream_last_modified": src["last_modified"],
                 "upstream_etag": src["etag"], "release_label": release_label(src),
                 "official_file": OFFICIAL_URL, "official_file_probe": src["probe"],
                 "data_dictionary": DICTIONARY_URL, "official_data_dictionary": OFFICIAL_DICTIONARY_URL}
 
+    @staticmethod
+    def _table_meta(table: str, src: dict) -> dict:
+        f = SUMMARY_TABLES[table]["file"]
+        return {"tables": {table: {"label": SUMMARY_TABLES[table]["label"], "upstream_file": src["url"],
+                                   "upstream_last_modified": src["last_modified"], "official_file": OFFICIAL_BASE + f,
+                                   "official_file_probe": src["probe"]}},
+                "data_dictionary": DICTIONARY_URL, "official_data_dictionary": OFFICIAL_DICTIONARY_URL}
+
     # ------------------------------------------------------------------ mirror
 
-    mirror_partition_keys = ["Country Code", "Fiscal Year"]
+    mirror_partition_keys = ["table", "Country Code", "Fiscal Year"]
     mirror_semantics = {"Fiscal Year": "year"}
+    # Queries without `table` get the transactions table, exactly as before 1.1.0.
+    mirror_defaults = {"table": TRANSACTIONS}
+    # Summary/budget partitions are keyed by table only; the Worker filters their rows on these keys.
+    mirror_sparse_keys = ["Country Code", "Fiscal Year"]
 
     def mirror_plan(self):
         src = source()
         try:
-            return list(self._plan(src))
+            units = list(self._plan(src))
         except SourceError as e:
             if src["via"] != "official" or e.status != 403:
                 raise
-            return list(self._plan(source(demote=f"challenged while planning ({e})")))
+            units = list(self._plan(source(demote=f"challenged while planning ({e})")))
+        return units + list(self._table_plan())
+
+    def _table_plan(self):
+        from ..mirror import MirrorUnit
+        for table in SUMMARY_TABLES:
+            src = table_source(table)
+            yield MirrorUnit(partition={"table": table}, filters={"table": table, "url": src["url"],
+                                                                  "etag": src["etag"]})
 
     def _plan(self, src: dict):
         from ..mirror import MirrorUnit
@@ -555,9 +777,10 @@ class UsForeignAssistance(SourceAdapter):
                 cuts.add(block_start(url, size, data_start, cid))
         bounds = sorted(cuts) + [size]
         base = {"url": url, "etag": src["etag"]}
+        part = {"table": TRANSACTIONS}
         for i, (a, b) in enumerate(zip(bounds, bounds[1:])):
             if b > a:
-                yield MirrorUnit(partition={}, filters={**base, "ranges": [[a, b]], "unit": i},
+                yield MirrorUnit(partition=part, filters={**base, "ranges": [[a, b]], "unit": i},
                                  split_by=["Country Code", "Fiscal Year"])
         # Former states without a Country Code are scattered through the file; their rows would all land in partitions
         # with Country Code "" from several units, so they are skipped above and read here, in one unit.
@@ -567,10 +790,19 @@ class UsForeignAssistance(SourceAdapter):
             b = block_start(url, size, data_start, cid + 1)
             if b > a:
                 ranges.append([a, b])
-        yield MirrorUnit(partition={"Country Code": ""}, filters={**base, "ranges": ranges, "no_code": True},
+        yield MirrorUnit(partition={**part, "Country Code": ""}, filters={**base, "ranges": ranges, "no_code": True},
                          split_by=["Fiscal Year"])
 
     def mirror_rows(self, unit):
+        table = unit.filters.get("table")
+        if table:
+            src = table_source(table)
+            if unit.filters["url"] != src["url"] or unit.filters["etag"] != src["etag"]:
+                raise SourceError(f"{table}: upstream file changed since the plan ({unit.filters['etag']} -> "
+                                  f"{src['etag']}); restart the ingest", kind="schema", url=src["url"])
+            # cache_allowed=False: read the file as it is now (a cached copy could predate the planned ETag).
+            return (summary_records(table, src["url"], cache_allowed=False), [src["url"]],
+                    self._table_notes(table, src), self._table_meta(table, src))
         src = source()
         url = unit.filters["url"]
         if url != src["url"] or unit.filters["etag"] != src["etag"]:
@@ -596,6 +828,17 @@ class UsForeignAssistance(SourceAdapter):
                     yield to_row(rec)
 
         return gen(), [url], self._notes(src), self._meta(src)
+
+
+def _check_usaid_by_year(rows: list[dict]) -> None:
+    """USAID disbursed $10-60 billion a year (current USD) in FY2011-FY2024; FY2025 is still filling in."""
+    by_fy: dict[str, float] = {}
+    for r in rows:
+        by_fy[r["Fiscal Year"]] = by_fy.get(r["Fiscal Year"], 0.0) + (r["current_amount"] or 0)
+    for y in range(2011, 2025):
+        total = by_fy.get(str(y), 0.0)
+        assert 10e9 <= total <= 60e9, f"USAID disbursements FY{y} = {total:,.0f}, outside $10-60 billion"
+    assert any(r["Country Code"] == "WLD" for r in rows), "no 'World' (WLD) rows; regional/worldwide rows missing?"
 
 
 # Country IDs whose rows have no Country Code ("NULL") in the 2026-09-02 file: Czechoslovakia (former), Germany (former
