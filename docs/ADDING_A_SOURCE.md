@@ -49,11 +49,12 @@ Failing a screen → add an entry to `ops/queue.yaml` (`id`, `name`, `homepage`,
 
 ## 2b. Summary tables
 
-librarycard is **not a data warehouse**: it does not aggregate on the server (no group-by/sum in `fetch`, no totals we
-compute ourselves). Agents can only total what fits in a few `fetch` calls (5,000 rows each). So when the full data is
+librarycard is **not a data warehouse**: it does not aggregate **at query time** (no group-by/sum in `fetch`).
+Summaries are fine **offline**, built at ingest time and served as ordinary tables. Agents can only total what fits in a few `fetch` calls (5,000 rows each). So when the full data is
 large, a question like "USAID disbursements per year" or "contributions by state" can't be answered from raw rows.
-The fix is the **publisher's own** aggregates, served alongside the full data. They are official numbers with the
-publisher's own handling of suppression, revisions and double counting.
+The fix is summary tables served alongside the full data. **Prefer the publisher's own** aggregates: they are
+official numbers, with the publisher's own handling of suppression, revisions and double counting. If the publisher
+has none, build them offline (below).
 
 - [ ] Ask: what are the 2–3 most common "total by X over time" questions for this source? Could an agent answer each
       within ~5,000 rows of the full data with your partitions? If not, look for summary tables.
@@ -69,9 +70,21 @@ publisher's own handling of suppression, revisions and double counting.
       grain, and how it reconciles with the detail rows (partial latest period, regional/"worldwide" rows,
       suppression, revisions).
 - [ ] Add a contract case that uses a summary table to answer a "total by X over time" question.
-- [ ] Never compute our own totals as a substitute. If the publisher has none and a common question can't be
-      answered, say so in `usage` (e.g. "for national totals, narrow by state and year, or use <other source>"),
-      and note it in the PR for the operator.
+- [ ] **No publisher summary?** Build one offline in the mirror ingest (operator decision, 2026-11-30): a
+      `derived_<grain>` table computed from the same release's detail rows during `odc mirror`, so it is always
+      consistent with the detail. Rules:
+      - Simple, reproducible aggregation only: sums and counts of the publisher's own measures, grouped by the
+        publisher's own codes. No modelling, imputation, weighting, rates on our own denominators, or joins with
+        other sources.
+      - Label it as ours everywhere: the table name (`derived_...`), `usage`, and a caveat saying "computed by
+        librarycard from <publisher>'s detail records; not an official <publisher> statistic". Give the exact
+        grouping and filters used, and how suppressed or negative values were handled. Citations must not attribute
+        our totals to the publisher.
+      - Never derive from data we can't redistribute (`link_only` sources are never mirrored anyway).
+      - Keep it small: only the 2–3 groupings that answer the common questions.
+      - Add an offline test that checks the derived totals against a hand-summed sample of detail rows.
+- [ ] If neither works, say so in `usage` (e.g. "for national totals, narrow by state and year, or use <other
+      source>").
 
 ## 3. License (docs/POLICY.md#licensing)
 
@@ -174,8 +187,9 @@ publisher's own handling of suppression, revisions and double counting.
 4. Change detection configured and tested (baseline then unchanged).
 5. Hosts in `ops/network-allowlist.txt`; not in `ops/queue.yaml`.
 6. `odc validate`, offline tests and `odc contract <id>` all pass.
-7. The common "total by X over time" questions are answerable: from the publisher's summary tables (§2b) if the full
-   data is too large to total in a few fetches, or `usage` says plainly that they aren't.
+7. The common "total by X over time" questions are answerable when the full data is too large to total in a few
+   fetches: from the publisher's summary tables (§2b), from clearly labelled offline `derived_` tables, or `usage`
+   says plainly that they aren't.
 
 ## Lessons learned (append as you go)
 
