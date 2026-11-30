@@ -1,0 +1,3 @@
+URL: https://www.oecd.org/en/about/terms-conditions.html
+Attempted: 2026-11-30T21:11:17+00:00
+Error: HTTP 403 from https://www.oecd.org/en/about/terms-conditions.html: <!DOCTYPE html><html lang="en-US"><head><title>Just a moment...</title><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta http-equiv="X-UA-Compatible" content="IE=Edge"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="content-security-policy" content="default-src &#39;none&#39;; script-src &#39;nonce-dBU7vsECGdES6z4TFVSRoP&#39; &#39;unsafe-eval&#39; https://challenges.cloudflare.com; script-s

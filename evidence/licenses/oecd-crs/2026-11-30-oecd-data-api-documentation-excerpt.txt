@@ -1,0 +1,21 @@
+URL: https://gitlab.algobank.oecd.org/public-documentation/dotstat-migration/-/raw/main/OECD_Data_API_documentation.pdf
+Retrieved: 2026-11-30 (HTTP 200, application/pdf, 408204 bytes)
+sha256 of the PDF: 7faab988a07c61a674aacbb6a5f72796c4a7ed3008dc55a2a8d04fb5501eec34
+Publisher: OECD (OECD-operated GitLab, gitlab.algobank.oecd.org). Excerpt (pdftotext), page 1:
+
+Last updated: 17 September 2026
+
+OECD Data API documentation
+About the API
+
+The OECD provides programmatic access to OECD data for OECD countries and selected non-member
+economies through a RESTful application programming interface (API) based on the SDMX standard.
+[...]
+
+Terms and conditions
+
+OECD data and the API service are offered subject to your acceptance of OECD Terms and Conditions.
+
+(The document does not reproduce the Terms and Conditions; they live at
+https://www.oecd.org/en/about/terms-conditions.html, which answered this environment with a Cloudflare
+"Just a moment..." JavaScript challenge, see the -unavailable.txt snapshot.)
