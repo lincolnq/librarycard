@@ -25,7 +25,9 @@ No-LLM automation that runs on its own:
    `odc mirror <id>` or by dispatching `mirror.yml`.
 5. **Usage and cost.** Run `python scripts/usage_report.py`, and note this run's own model cost from the session
    metadata if available. Compare against the thresholds below.
-6. **Merge.** Your own PRs may be merged once CI is green, as the operator authorised (2026-11-25). Never merge a PR
+6. **Merge.** Your own PRs, and PRs opened by agents you started, may be merged once CI is green, as the operator
+   authorised (2026-11-25, reaffirmed 2026-11-30: "nobody is doing code review… don't block on me for simple low cost
+   changes"). Green CI is the bar; an extra independent review is optional. Never merge a PR
    that changes `docs/POLICY.md` in a loosening direction, or anything listed under "Ask first", without operator approval.
 7. **Report.** Write the digest (below) and close last week's digest issue.
 
@@ -45,6 +47,9 @@ If nothing happened, still post a two-line digest. Silence should mean something
 
 **Ask first:** open a `needs-human` issue assigned to lincolnq and **wait** before acting on any of these:
 - Any new paid service, plan upgrade, or change that raises the expected monthly cost by more than $10.
+  This includes **any single source** whose mirror (R2 storage plus the Worker and egress load it drives) is expected
+  to cost $10/month or more: estimate it in the PR before publishing. The operator's ceiling for the whole service is
+  **a few hundred dollars a month** (treat $300/month total as the hard stop; decided 2026-11-30).
 - Loosening POLICY: scope, personal data, licensing rules, or the escalation list itself.
 - Breaking changes to the public tool interface: renaming or removing tools or arguments, or changing `fetch` semantics.
 - Retiring or deleting more than 3 sources in one week, or deleting R2 data other than routine old-release cleanup.
