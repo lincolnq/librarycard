@@ -51,8 +51,10 @@ access:
   notes: >-
     The yearly bulk files ("CRS <yyyy> data.zip", CRS.parquet on webfs-dcd.oecd.org/files/dotStat/DSD_CRS/) are the
     publisher's preferred bulk route but answered scripts with a Cloudflare challenge on 2026-11-30, so the adapter
-    uses the API. Not mirrored: the license is link_only (see caveats), so production returns how_to_access and the
-    local odc-server queries the API on demand. Codelists: https://sdmx.oecd.org/dcd-public/rest/codelist/OECD.DCD.FSD/CL_AREA_ORG
+    uses the API. Mirror scope: current-USD rows (PRICE_BASE V) for 2014 through the last full year, one API request
+    per year (~80 s, ~93 MB gzip on the wire), partitioned by TIME_PERIOD x RECIPIENT. Constant-price rows (Q) and
+    years before 2014 are not mirrored (widen with MIRROR_START_YEAR / MIRROR_PRICE_BASE in the adapter); the local
+    odc-server still queries the API for them. Codelists: https://sdmx.oecd.org/dcd-public/rest/codelist/OECD.DCD.FSD/CL_AREA_ORG
     (donors/recipients), .../CL_DAC_SECTOR (purpose codes), .../CL_CRS_MEASURE. Methodology and code lists:
     the DAC "CRS reporting directives" and the CRS readme at https://webfs-dcd.oecd.org/files/dotStat/DSD_CRS/crs%20readme_en.txt.
 update:
@@ -70,12 +72,16 @@ change_detection:
     2026-11-30). It moves when OECD publishes a new CRS release or correction, not on routine API traffic. A new
     dataflow version (1.8) would also break the contract tests, which pin 1.7.
 license:
-  name: OECD Terms and Conditions (could not be retrieved; see evidence)
+  name: OECD Terms and Conditions (section 3, Data; last updated 1 July 2024)
   spdx: null
   url: https://www.oecd.org/en/about/terms-conditions.html
-  redistribution: link_only
-  commercial_use: unclear
-  attribution: "OECD, Creditor Reporting System (CRS), OECD Data Explorer (dataflow OECD.DCD.FSD DSD_CRS@DF_CRS)."
+  redistribution: allowed
+  commercial_use: "yes"
+  attribution: >-
+    OECD (2026), Creditor Reporting System (CRS) (flows), OECD Data Explorer, dataflow OECD.DCD.FSD DSD_CRS@DF_CRS,
+    https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_CRS%40DF_CRS&df[ag]=OECD.DCD.FSD
+    (accessed on <date of retrieval>). Redistributed by librarycard under the OECD Terms and Conditions; any
+    sub-licence must carry the same acknowledgment requirement.
   evidence: evidence/licenses/oecd-crs/
   checked_at: "2026-11-30"
 key_variables:
@@ -112,10 +118,18 @@ key_variables:
     definition: As served by the API (codes seen 2026-11-30) 1 bilateral, 3 bilateral core contributions to NGOs/PPPs/research institutes, 4 multilateral institutions' outflows, 6 private development finance (foundations), 7 bilateral ex-post reporting on NGO activities funded through core contributions, 8 bilateral triangular co-operation.
 caveats:
   - >-
-    License: link_only. The data and API are "offered subject to your acceptance of OECD Terms and Conditions", but
-    the terms page (oecd.org) served a Cloudflare challenge to us, so we could not verify them and do not mirror the
-    data. Secondary copies of the 2023 terms allow reuse for any purpose with credit to the OECD, except where a
-    dataset's metadata states extra restrictions or third-party ownership. Cite the OECD when using these rows.
+    Mirror scope: the served rows are current-USD (PRICE_BASE V) project records for 2014 through the latest
+    published year, partitioned by TIME_PERIOD and RECIPIENT (filter on both, e.g. {"TIME_PERIOD": 2022,
+    "RECIPIENT": "KEN", "SECTOR": {"prefix": "12"}}). Constant-price rows (PRICE_BASE Q) and years before 2014 are
+    not mirrored; get them from the OECD Data API (keyless; see access.endpoints) or the local odc-server. The newest
+    year is preliminary and partial (in the October 2026 release 2025 had ~18k current-USD rows against ~494k for
+    2024), so do not compare it with earlier years.
+  - >-
+    License: OECD Terms and Conditions section 3 lets anyone "extract from, download, copy, adapt, print, distribute,
+    share and embed Data for any purpose, even for commercial use", with credit in the OECD citation format (see
+    provenance.license.attribution). If you share or license work built on these rows, your sub-licence must require
+    the same acknowledgment. The CRS dataflow carries no extra restrictions or third-party ownership notes (checked
+    2026-11-30).
   - >-
     Never add commitments (FLOW_TYPE C) and disbursements (D) together, and pick one price base: PRICE_BASE V is
     current USD, Q is constant USD of BASE_PER (rebased each release, so constant-price values change between
@@ -154,4 +168,4 @@ status_reason: Onboarded; contract tests pass.
 status_since: "2026-11-30"
 last_verified: "2026-11-30"
 adapter: oecd_crs
-adapter_version: 1.0.0
+adapter_version: 1.1.0

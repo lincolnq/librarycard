@@ -68,3 +68,58 @@ def test_bad_filters(bad):
     a = oecd_crs.ADAPTER
     with pytest.raises(FilterError):
         a._fetch(a.validate_filters(bad), 5, False)
+
+
+def test_mirror_plan_years_and_partitions():
+    units = list(oecd_crs.ADAPTER.mirror_plan())
+    years = [u.filters["year"] for u in units]
+    assert years[0] == oecd_crs.MIRROR_START_YEAR and years == list(range(years[0], years[-1] + 1))
+    assert all(u.partition == {"TIME_PERIOD": str(u.filters["year"])} and u.split_by == ["RECIPIENT"] for u in units)
+    assert all(u.filters["price_base"] == "V" for u in units)
+    assert oecd_crs.ADAPTER.mirror_partition_keys == ["TIME_PERIOD", "RECIPIENT"]
+
+
+def test_mirror_rows_reads_cached_year_and_evicts(monkeypatch, tmp_path):
+    import contextlib
+    from odc import http
+    from odc.mirror import MirrorUnit
+    f = tmp_path / "year.csv"
+    f.write_text("\n".join([HEADER] + ROWS) + "\n", encoding="utf-8")
+    seen, evicted = [], []
+
+    @contextlib.contextmanager
+    def fake_download(url, **kw):
+        seen.append((url, kw["cache_allowed"]))
+        yield f
+
+    monkeypatch.setattr(http, "download", fake_download)
+    monkeypatch.setattr(http, "evict", lambda url, params=None: evicted.append(url))
+    rows, urls, notes, meta = oecd_crs.ADAPTER.mirror_rows(
+        MirrorUnit({"TIME_PERIOD": "2022"}, {"year": 2022, "price_base": "V"}, ["RECIPIENT"]))
+    rows = list(rows)
+    assert [r["SECTOR"] for r in rows] == ["12262", "15110"] and rows[0]["RECIPIENT"] == "KEN"
+    assert urls == [seen[0][0]] and seen[0][1] is True and evicted == urls
+    assert "/.......V.DD..?" in urls[0] and "startPeriod=2022&endPeriod=2022" in urls[0]
+    assert meta["dataflow"] == oecd_crs.DATAFLOW
+
+
+def test_mirror_rows_404_only_tolerated_for_newest_year(monkeypatch):
+    import contextlib
+    import datetime as dt
+    from odc import http
+    from odc.http import SourceError
+    from odc.mirror import MirrorUnit
+
+    @contextlib.contextmanager
+    def not_found(url, **kw):
+        raise SourceError("HTTP 404", kind="http", url=url, status=404)
+        yield
+
+    monkeypatch.setattr(http, "download", not_found)
+    monkeypatch.setattr(http, "evict", lambda url, params=None: None)
+    newest = dt.date.today().year - 1
+    rows, *_ = oecd_crs.ADAPTER.mirror_rows(MirrorUnit({"TIME_PERIOD": str(newest)}, {"year": newest, "price_base": "V"}))
+    assert list(rows) == []
+    rows, *_ = oecd_crs.ADAPTER.mirror_rows(MirrorUnit({"TIME_PERIOD": "2015"}, {"year": 2015, "price_base": "V"}))
+    with pytest.raises(SourceError):
+        list(rows)
