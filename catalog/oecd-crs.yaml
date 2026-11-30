@@ -1,0 +1,157 @@
+schema_version: 1
+id: oecd-crs
+name: "Creditor Reporting System (CRS): project-level aid activities"
+publisher:
+  name: OECD Development Co-operation Directorate (DAC statistics)
+  url: https://www.oecd.org/en/topics/sub-issues/oda-standards.html
+  type: intergovernmental
+homepage: https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_CRS%40DF_CRS&df[ag]=OECD.DCD.FSD
+description: >-
+  Activity-level records of official development assistance (ODA), other official flows and private development
+  finance, as reported to the OECD Development Assistance Committee by DAC members, other bilateral providers,
+  multilateral organisations and private philanthropic foundations. Each record gives donor and agency, recipient
+  country or region, 5-digit purpose code (sector), channel of delivery, aid modality, finance type, project title and
+  description, policy markers (gender, climate, RMNCH, nutrition, ...) and commitments and disbursements in current
+  and constant USD. Data Commons only carries recipient-level CRS aggregates (e.g. SDG 3.b.2 ODA to medical research
+  and basic health); this source adds the individual projects with donor, purpose code, channel and descriptions.
+domains: [foreign_aid, international_development, global_health]
+tags: [crs, oda, official-development-assistance, foreign-aid, development-finance, dac, oecd, donor, recipient,
+       purpose-code, sector, health-aid, aid-projects, commitments, disbursements, philanthropy, gates-foundation,
+       usaid, channel-of-delivery, policy-markers, development-assistance-for-health]
+coverage:
+  geography: >-
+    All ODA-eligible recipient countries and territories (141 with records in 2023; listed below), plus regional and
+    "unspecified" recipients (codes ending in _X, e.g. F_X Africa unspecified, DPGC_X developing countries unspecified)
+  countries: [AF, AL, AM, AO, AR, AZ, BA, BD, BF, BI, BJ, BO, BR, BT, BW, BY, BZ, CD, CF, CG, CI, CM, CN, CO, CR, CU, CV, DJ, DM, DO, DZ, EC, EG, ER, ET, FJ, FM, GA, GD, GE, GH, GM, GN, GQ, GT, GW, GY, HN, HT, ID, IN, IQ, IR, JM, JO, KE, KG, KH, KI, KM, KP, KZ, LA, LB, LC, LK, LR, LS, LY, MA, MD, ME, MG, MH, MK, ML, MM, MN, MR, MS, MU, MV, MW, MX, MY, MZ, NA, NE, NG, NI, NP, NR, NU, PA, PE, PG, PH, PK, PS, PW, PY, RS, RW, SB, SD, SH, SL, SN, SO, SR, SS, ST, SV, SY, SZ, TD, TG, TH, TJ, TK, TL, TM, TN, TO, TR, TV, TZ, UA, UG, UZ, VC, VE, VN, VU, WF, WS, XK, YE, ZA, ZM, ZW]
+  geographic_granularity: [nation, project, activity]
+  time_range:
+    start: "1973"
+    end: "2025"
+    notes: >-
+      Project-level reporting is sparse before ~1995 and fully comprehensive (commitments and disbursements for all
+      DAC members) from about 2002. The 2025 year is the newest in the October 2026 release (release tag
+      v20261006). Private foundations report from 2009 onward (varies by foundation); multilateral outflows were
+      added in April 2026.
+  temporal_granularity: annual
+  unit_of_observation: One CRS activity record x flow type (commitment or gross disbursement) x price base in a year
+access:
+  method: api
+  endpoints:
+    - url: "https://sdmx.oecd.org/dcd-public/rest/data/OECD.DCD.FSD,DSD_CRS@DF_CRS,1.7/{DONOR}.{RECIPIENT}.{SECTOR}.{MEASURE}..{FLOW_TYPE}.{PRICE_BASE}.DD..?startPeriod={year}&endPeriod={year}&format=csvfilewithlabels"
+      description: >-
+        OECD Data API (SDMX REST, keyless). MD_DIM=DD selects the project/programme microdata; empty key positions
+        are wildcards and '+' joins codes. The adapter streams the SDMX-CSV and stops at `limit`.
+    - url: https://sdmx.oecd.org/dcd-public/rest/dataflow/OECD.DCD.FSD/DSD_CRS@DF_CRS/latest
+      description: Dataflow definition; its EXT_RESOURCE annotations carry the release tag (used for change detection).
+  formats: [csv]
+  rate_limits: >-
+    None published in the OECD Data API documentation (Sept 2026). The API sits behind Cloudflare; keep requests
+    sequential.
+  auth: none
+  notes: >-
+    The yearly bulk files ("CRS <yyyy> data.zip", CRS.parquet on webfs-dcd.oecd.org/files/dotStat/DSD_CRS/) are the
+    publisher's preferred bulk route but answered scripts with a Cloudflare challenge on 2026-11-30, so the adapter
+    uses the API. Not mirrored: the license is link_only (see caveats), so production returns how_to_access and the
+    local odc-server queries the API on demand. Codelists: https://sdmx.oecd.org/dcd-public/rest/codelist/OECD.DCD.FSD/CL_AREA_ORG
+    (donors/recipients), .../CL_DAC_SECTOR (purpose codes), .../CL_CRS_MEASURE. Methodology and code lists:
+    the DAC "CRS reporting directives" and the CRS readme at https://webfs-dcd.oecd.org/files/dotStat/DSD_CRS/crs%20readme_en.txt.
+update:
+  cadence: annual
+  expected_lag: >-
+    Final data for year N released around December of N+1 (preliminary in spring); OECD also issues corrections
+    between releases (e.g. July and October 2026).
+change_detection:
+  method: regex
+  url: https://sdmx.oecd.org/dcd-public/rest/dataflow/OECD.DCD.FSD/DSD_CRS@DF_CRS/latest
+  pattern: '\(dotStat format\)-(v\d{8})'
+  poll_interval_days: 7
+  notes: >-
+    Fingerprints the release tag OECD stamps on the CRS bulk-file links in the dataflow annotations (v20261006 on
+    2026-11-30). It moves when OECD publishes a new CRS release or correction, not on routine API traffic. A new
+    dataflow version (1.8) would also break the contract tests, which pin 1.7.
+license:
+  name: OECD Terms and Conditions (could not be retrieved; see evidence)
+  spdx: null
+  url: https://www.oecd.org/en/about/terms-conditions.html
+  redistribution: link_only
+  commercial_use: unclear
+  attribution: "OECD, Creditor Reporting System (CRS), OECD Data Explorer (dataflow OECD.DCD.FSD DSD_CRS@DF_CRS)."
+  evidence: evidence/licenses/oecd-crs/
+  checked_at: "2026-11-30"
+key_variables:
+  - name: DONOR
+    label: Donor / provider
+    definition: CL_AREA_ORG code of the reporting provider (ISO3 for countries; e.g. 1UN026 WHO, 9PRIV1601 Gates Foundation). DONOR_NAME has the label.
+  - name: RECIPIENT
+    label: Recipient
+    definition: CL_AREA_ORG code of the recipient country (ISO3) or region (e.g. regional/unspecified codes). RECIPIENT_NAME has the label.
+  - name: SECTOR
+    label: CRS purpose code
+    definition: 5-digit CRS purpose code (121xx health general, 122xx basic health, 123xx NCDs, 130xx population and reproductive health). SECTOR_NAME has the label.
+  - name: FLOW_TYPE
+    label: Flow type
+    definition: D = gross disbursements, C = commitments.
+  - name: OBS_VALUE
+    label: Amount
+    unit: USD millions (UNIT_MULT 6); current prices if PRICE_BASE V, constant prices of BASE_PER if Q
+    definition: Amount of the commitment or disbursement for the record and year.
+  - name: OECD_ID
+    label: CRS record id
+    definition: OECD's identifier of the CRS activity record; group rows of one activity by it (MD_ID is only an observation id).
+  - name: PROJECT_TITLE
+    label: Project title
+    definition: Title as reported by the donor (also SHORT_DESCRIPTION, LONG_DESCRIPTION; free text, mostly English or French).
+  - name: CHANNELDELIVERY_CODE
+    label: Channel of delivery
+    definition: Detailed channel code (e.g. 40000 multilateral, 20000 NGOs and civil society); CHANNELDELIVERY_NAME names the implementing organisation category or entity.
+  - name: MEASURE
+    label: Flow category
+    definition: 11 ODA grants, 13 ODA loans, 19 equity, 14 other official flows, 30 private development finance, 60 private sector instruments.
+  - name: BIMULTI_CODE
+    label: Bilateral / multilateral
+    definition: As served by the API (codes seen 2026-11-30) 1 bilateral, 3 bilateral core contributions to NGOs/PPPs/research institutes, 4 multilateral institutions' outflows, 6 private development finance (foundations), 7 bilateral ex-post reporting on NGO activities funded through core contributions, 8 bilateral triangular co-operation.
+caveats:
+  - >-
+    License: link_only. The data and API are "offered subject to your acceptance of OECD Terms and Conditions", but
+    the terms page (oecd.org) served a Cloudflare challenge to us, so we could not verify them and do not mirror the
+    data. Secondary copies of the 2023 terms allow reuse for any purpose with credit to the OECD, except where a
+    dataset's metadata states extra restrictions or third-party ownership. Cite the OECD when using these rows.
+  - >-
+    Never add commitments (FLOW_TYPE C) and disbursements (D) together, and pick one price base: PRICE_BASE V is
+    current USD, Q is constant USD of BASE_PER (rebased each release, so constant-price values change between
+    releases). Amounts are USD millions.
+  - >-
+    Double counting: rows with BIMULTI_CODE 4 are multilateral institutions' outflows (UN agencies, development banks and
+    global funds), funded partly by bilateral donors' core contributions, which appear as separate bilateral rows
+    (usually with an unspecified recipient). Filter on BIMULTI_CODE when totalling: donor-country aid excludes 4 and 6
+    (private foundations). The bulk-file readme says multilateral outflows carry Bi_Multi 2 there; in the API they
+    are 4.
+  - >-
+    Sector attribution is by the donor's single main purpose code per record (some donors split activities across
+    several records). Health aid also flows through general budget support, humanitarian (72xxx), water/sanitation
+    (14xxx) and population (130xx) codes, so purpose codes 12xxx understate total health-related aid. RMNCH and
+    NUTRITION are policy markers (0 not targeted, 1 significant, 2 principal), not amounts.
+  - >-
+    Coverage varies by provider and year: DAC members report fully; some non-DAC providers and foundations report
+    only from a given year, only commitments, or only aggregates. Some providers report disbursements without
+    commitments (and vice versa). A missing row is not evidence of zero aid.
+  - >-
+    Regional and global programmes are recorded against regional or "unspecified" recipient codes, not split across
+    countries, so country totals miss a share of aid that benefits them.
+  - >-
+    Records are revised: donors correct past years and OECD re-issues the data (e.g. corrections in July and October
+    2026). The API always serves the current release; quote the access date.
+  - >-
+    The API returns project records only (MD_DIM=DD). For headline totals by donor/recipient/sector, OECD's aggregate
+    series (same dataflow, MD_DIM=_T) or Data Commons SDG indicators may be more convenient; sums of these records
+    can differ slightly from the published aggregates because of confidential or unallocated amounts.
+  - >-
+    Descriptions are free text in the donor's language; titles may be truncated or blank, and some donors (for
+    confidentiality) report placeholder titles.
+related: [data-commons]
+status: healthy
+status_reason: Onboarded; contract tests pass.
+status_since: "2026-11-30"
+last_verified: "2026-11-30"
+adapter: oecd_crs
+adapter_version: 1.0.0

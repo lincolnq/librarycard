@@ -1,0 +1,119 @@
+schema_version: 1
+id: unicef-data-warehouse
+name: UNICEF Data Warehouse (indicators on children and women, SDMX)
+publisher:
+  name: UNICEF Division of Data, Analytics, Planning and Monitoring
+  url: https://data.unicef.org/
+  type: intergovernmental
+homepage: https://data.unicef.org/resources/data_explorer/unicef_f/
+description: >-
+  UNICEF's global database of indicators on children, adolescents and women for about 200 countries and UNICEF/SDG
+  regions: child mortality (UN IGME), immunisation coverage (WHO/UNICEF WUENIC), nutrition (stunting, wasting,
+  breastfeeding), maternal and newborn health, HIV, water/sanitation/hygiene (WHO/UNICEF JMP), education, early
+  childhood development, child protection (birth registration, child marriage, FGM, child labour) and child poverty.
+  Values come from inter-agency modelled estimates and from household surveys (MICS, DHS) and administrative data,
+  disaggregated by sex, age, wealth quintile, residence and mother's education. Beyond Data Commons, which carries
+  only headline national SDG series (e.g. under-five mortality, DTP3, stunting), this adds the survey disaggregations
+  (wealth quintile, urban/rural, mother's education), uncertainty bounds, the source-level survey data points behind
+  each estimate, sub-national (admin1/admin2) child mortality and WASH estimates, and UNICEF-specific indicators
+  (ECD index, FGM, child discipline, child poverty).
+domains: [global_health, international_development]
+tags: [unicef, sdmx, child-mortality, under-five-mortality, igme, immunization, immunisation, vaccination, wuenic, dtp3, nutrition, stunting, wasting, breastfeeding, wash, water, sanitation, jmp, mics, dhs, child-protection, child-marriage, fgm, birth-registration, early-childhood-development, child-poverty, maternal-health, hiv, sdg, wealth-quintile]
+coverage:
+  geography: World — about 200 countries and territories, UNICEF / SDG / African Union regional aggregates, and admin1/admin2 areas for sub-national child mortality and WASH
+  countries: [AD, AE, AF, AG, AI, AL, AM, AO, AR, AS, AT, AU, AW, AZ, BA, BB, BD, BE, BF, BG, BH, BI, BJ, BL, BM, BN, BO, BQ, BR, BS, BT, BW, BY, BZ, CA, CD, CF, CG, CH, CI, CK, CL, CM, CN, CO, CR, CU, CV, CW, CY, CZ, DE, DJ, DK, DM, DO, DZ, EC, EE, EG, ER, ES, ET, FI, FJ, FK, FM, FO, FR, GA, GB, GD, GE, GF, GH, GI, GL, GM, GN, GP, GQ, GR, GT, GU, GW, GY, HK, HN, HR, HT, HU, ID, IE, IL, IM, IN, IQ, IR, IS, IT, JM, JO, JP, KE, KG, KH, KI, KM, KN, KP, KR, KW, KY, KZ, LA, LB, LC, LI, LK, LR, LS, LT, LU, LV, LY, MA, MC, MD, ME, MF, MG, MH, MK, ML, MM, MN, MO, MP, MQ, MR, MS, MT, MU, MV, MW, MX, MY, MZ, NA, NC, NE, NG, NI, NL, "NO", NP, NR, NU, NZ, OM, PA, PE, PF, PG, PH, PK, PL, PM, PR, PS, PT, PW, PY, QA, RE, RO, RS, RU, RW, SA, SB, SC, SD, SE, SG, SH, SI, SK, SL, SM, SN, SO, SR, SS, ST, SV, SX, SY, SZ, TC, TD, TG, TH, TJ, TK, TL, TM, TN, TO, TR, TT, TV, TW, TZ, UA, UG, US, UY, UZ, VA, VC, VE, VG, VI, VN, VU, WF, WS, XK, YE, YT, ZA, ZM, ZW]
+  geographic_granularity: [nation, admin1, admin2, other]
+  time_range:
+    start: "1950"
+    end: null
+    notes: >-
+      Most indicators start between 1990 and 2000; CME estimates go back to the 1950s for some countries, and a few
+      series hold projections. Survey-based indicators exist only for survey years (gaps are normal). Updated
+      continuously as each inter-agency group releases (IGME ~March, WUENIC ~July, JMP and nutrition estimates yearly).
+  temporal_granularity: annual
+  unit_of_observation: One indicator value for one area, year (or survey period) and combination of disaggregations
+access:
+  method: api
+  endpoints:
+    - url: https://sdmx.data.unicef.org/ws/public/sdmxapi/rest/data/UNICEF,{DATAFLOW},1.0/{key}?format=csv&labels=both
+      description: SDMX 2.1 data query (CSV with code and label columns); key = dot-separated dimension slots (REF_AREA or REF_AREA_PARENT, INDICATOR, ...), '+' joins several codes. Optional startPeriod/endPeriod.
+    - url: https://sdmx.data.unicef.org/ws/public/sdmxapi/rest/dataflow/UNICEF/{DATAFLOW}/1.0?references=datastructure&format=sdmx-json
+      description: Dataflow structure (dimension order used to build the data key).
+    - url: https://sdmx.data.unicef.org/ws/public/sdmxapi/rest/availableconstraint/UNICEF,{DATAFLOW},1.0/all/all/REF_AREA?format=sdmx-json
+      description: Areas that have data in a dataflow (REF_AREA_PARENT for the sub-national dataflows); used to plan mirror units.
+  formats: [csv, sdmx-json, sdmx-ml]
+  rate_limits: None published. Whole-dataflow queries can take minutes; the adapter always queries by country.
+  auth: none
+  notes: >-
+    Mirror scope: the 20 dataflows listed in the adapter (CME, CME_SUBNATIONAL, IMMUNISATION, NUTRITION, MNCH,
+    HIV_AIDS, WASH_HOUSEHOLDS, WASH_HOUSEHOLD_SUBNAT, WASH_SCHOOLS, WASH_HEALTHCARE_FACILITY, EDUCATION, ECD, PT,
+    PT_CM, PT_FGM, CHLD_PVTY, SOC_PROTECTION, GENDER, FUNCTIONAL_DIFF, WT), all areas and years, partitioned by
+    dataflow and country. Not served: relays of other agencies' databases (CAUSE_OF_DEATH = WHO GHE, EDUCATION_UIS_SDG
+    = UNESCO UIS, DM/DM_PROJECTIONS = UN WPP, MG/MG_FLOW, ECONOMIC), the cross-sector GLOBAL_DATAFLOW (duplicates the
+    others) and [DRAFT] dataflows. To widen, add ids to DATAFLOWS in the adapter after checking their sources' terms.
+    Human-facing explorer: https://data.unicef.org/resources/data_explorer/unicef_f/ (behind a Cloudflare browser check).
+update:
+  cadence: continuous
+  expected_lag: Each indicator group is refreshed when its inter-agency estimates or new survey reports are released (typically yearly; surveys 1-2 years after fieldwork).
+change_detection:
+  method: regex
+  url: https://sdmx.data.unicef.org/ws/public/sdmxapi/rest/dataflow/UNICEF
+  pattern: 'Dataflow=UNICEF:([A-Z0-9_]+\([0-9.]+\))'
+  poll_interval_days: 14
+  notes: >-
+    Fingerprints the set of UNICEF dataflows and their versions. Moves when a dataflow is added, renamed or re-versioned
+    (structure changes that may break the key or the DATAFLOWS list), not on routine data refreshes. The mirror is
+    re-ingested at least every 30 days by `odc mirror --due`, which picks up data refreshes.
+license:
+  name: Creative Commons Attribution 3.0 IGO (CC BY 3.0 IGO)
+  spdx: CC-BY-3.0-IGO
+  url: https://creativecommons.org/licenses/by/3.0/igo/
+  redistribution: allowed
+  commercial_use: "yes"
+  attribution: "UNICEF Data Warehouse, data.unicef.org (UNICEF Division of Data, Analytics, Planning and Monitoring). Licence: CC BY 3.0 IGO. Cite the indicator's DATA_SOURCE (e.g. UN IGME, WHO/UNICEF WUENIC, WHO/UNICEF JMP) where given."
+  evidence: evidence/licenses/unicef-data-warehouse/
+  checked_at: "2026-11-30"
+  notes: >-
+    UNICEF's own dataset records for these SDMX queries (UNICEF Data and Analytics, HQ, on HDX) carry CC BY 3.0 IGO;
+    data.unicef.org/terms-of-use could not be fetched (Cloudflare challenge). Mirror limited to UNICEF and UNICEF-led
+    inter-agency dataflows. See NOTES.md.
+key_variables:
+  - name: dataflow
+    label: Indicator group
+    definition: SDMX dataflow id (CME, IMMUNISATION, NUTRITION, WASH_HOUSEHOLDS, ...). Added by the adapter.
+  - name: country
+    label: Country (ISO3) or aggregate code
+    definition: REF_AREA for national dataflows (ISO3, or a regional code such as UNICEF_ESA or SDGRC_ESCAP_ASEAN); REF_AREA_PARENT for CME_SUBNATIONAL and WASH_HOUSEHOLD_SUBNAT. Added by the adapter; mirror partition key.
+  - name: REF_AREA / REF_AREA_label
+    definition: Area code and name. Sub-national areas have codes like 'KEN-41_1' (CME) or 'AFG001_2015_DHS' (JMP).
+  - name: INDICATOR / INDICATOR_label
+    definition: Indicator code and name, e.g. CME_MRY0T4 = under-five mortality rate, IM_DTP3 = DTP3 coverage, NT_ANT_HAZ_NE2 = stunting prevalence.
+  - name: TIME_PERIOD
+    definition: Year (YYYY) or year-month (YYYY-MM, some nutrition and sub-national CME rows); a string.
+  - name: OBS_VALUE
+    unit: see UNIT_MEASURE (e.g. D_PER_1000_B = deaths per 1,000 live births, PCNT = percent)
+    definition: The value. Non-numeric published values ('<100', '<0.01') are null here, with the original in OBS_VALUE_TEXT.
+  - name: LOWER_BOUND / UPPER_BOUND
+    definition: Uncertainty interval of modelled estimates (e.g. 90% intervals for UN IGME), where published.
+  - name: SEX / AGE / WEALTH_QUINTILE / RESIDENCE
+    definition: Disaggregation codes; '_T' = total. Each dataflow has its own set (see *_label columns).
+  - name: DATA_SOURCE
+    definition: The estimate or survey behind the value (e.g. UN_IGME, 'DHS 2014', 'WHO/UNICEF estimates of national immunization coverage, 2025 revision').
+  - name: OBS_STATUS
+    definition: Observation status (A = normal, E = estimated, ...); see OBS_STATUS_label.
+caveats:
+  - Several rows can exist for the same country, indicator, year and disaggregation. CME and NUTRITION include the source-level survey and census data points next to the modelled inter-agency estimate. Filter DATA_SOURCE (e.g. UN_IGME for the official child mortality estimate) before comparing or plotting.
+  - Columns differ by dataflow (each has its own disaggregation dimensions), and '_T' means total. Always filter on all the disaggregations you are not studying, or totals and breakdowns will be mixed.
+  - Values are inter-agency estimates (UN IGME, WUENIC, JMP, JME) or survey point estimates. They can differ from national official figures, and each annual round revises the whole back series. Do not mix values downloaded from different rounds.
+  - Regional and global aggregates (UNICEF_*, SDGRC_*, AU_*, WB_* codes) sit in the same column as countries. Exclude them before summing or ranking countries.
+  - Survey-based indicators exist only for survey years, and TIME_PERIOD can be a year-month string for some nutrition and sub-national rows. Do not treat gaps as zeros.
+  - The mirror covers the 20 dataflows named in access.notes. WHO cause-of-death estimates, UIS education SDG indicators, UN WPP demography and migration relays are not served here; use the original publishers.
+  - Sub-national CME estimates (CME_SUBNATIONAL) use their own indicator codes (MRY0T4, MRM0) and boundaries of the survey or estimation round. JMP sub-national WASH (WASH_HOUSEHOLD_SUBNAT) areas are survey regions tied to one survey (code suffix _YYYY_SURVEY). Neither is comparable across rounds without a boundary crosswalk.
+  - Non-numeric published values ('<100', '<500', '<0.01' in HIV estimates) are returned as OBS_VALUE null with the text in OBS_VALUE_TEXT.
+related: [data-commons, who-gho]
+status: healthy
+status_reason: Onboarded; contract tests pass.
+status_since: "2026-11-30"
+last_verified: "2026-11-30"
+adapter: unicef_data_warehouse
+adapter_version: 1.0.0

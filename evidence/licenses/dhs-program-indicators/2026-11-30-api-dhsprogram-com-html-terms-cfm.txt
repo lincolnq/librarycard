@@ -1,0 +1,28 @@
+URL: https://api.dhsprogram.com/html/terms.cfm
+Final-URL: https://api.dhsprogram.com/html/terms.cfm
+Retrieved: 2026-11-30T21:10:14+00:00
+HTTP-Status: 200
+Raw-SHA256: 5ea6c093fb7de4171eaf38246b2fbe9afe64fec1dc0fa843dc5c59eb515bf8e8
+Raw-Bytes: 1487
+---
+Terms & Conditions:
+
+ Citation
+
+ Users of the API should add the following citation to any application, website, tool or document 
+ that receives data from The DHS Program Indicator Data API:
+
+ The DHS Program Indicator Data API, The Demographic and Health Surveys (DHS) Program. ICF. 
+ Originally funded by the United States Agency for International Development (USAID). 
+ Available from api.dhsprogram.com. [Accessed 11-30-2026] 
+
+ The citation and version information for the API can be obtained programatically from the API 
+ via the "info" REST interface. Simply query the API in the following manner to obtain this information:
+
+ Citation:
+
+ https://api.dhsprogram.com/rest/dhs/info/citation 
+
+ Version:
+
+ https://api.dhsprogram.com/rest/dhs/info/version

@@ -1,0 +1,19 @@
+Secondary evidence only (NOT the publisher's page). Collected 2026-11-30 because the OECD terms page is behind a
+Cloudflare challenge from this environment (also from the WebFetch tool: HTTP 403; web.archive.org unreachable).
+
+1. Web search (2026-11-30) for: OECD terms and conditions data "CC BY 4.0" Creditor Reporting System licence
+   Result summary quoted an archived copy of the OECD terms (October 2023):
+   "Except where additional restrictions apply as stated above, You can extract from, download, copy, adapt, print,
+   distribute, share and embed Data for any purpose, even for commercial use. You must give appropriate credit to the
+   OECD..."
+   and the OECD 2024 press release: "The CC-BY-4.0 licence applies to OECD written content published as from 1 July
+   2024." (https://www.oecd.org/en/about/news/press-releases/2024/07/oecd-data-publications-and-analysis-become-freely-accessible.html)
+
+2. https://social-science-data-editors.github.io/reference/information/OECD.html (third party), quoting
+   "From https://www.oecd.org/termsandconditions/ as of 2023-10-08":
+   "The OECD makes data (the "Data") available for use and consultation by the public."
+   "It is the User's responsibility to verify, either directly in the metadata or, if available, by clicking on the
+   icon [...] whether the Data is fully or partially owned by third parties and/or whether additional restrictions
+   may apply"
+   "You can extract from, download, copy, adapt, print, distribute, share and embed Data for any purpose"
+   "You must give appropriate credit to the OECD…"

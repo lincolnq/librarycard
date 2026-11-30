@@ -1,0 +1,103 @@
+URL: https://api.dhsprogram.com/html/introdata.html
+Final-URL: https://api.dhsprogram.com/html/introdata.html
+Retrieved: 2026-11-30T21:10:15+00:00
+HTTP-Status: 200
+Raw-SHA256: 2e2b1f3e9800e4431149e37daa0f96a779e3129831d379ec576ba20c4fa2898f
+Raw-Bytes: 5789
+---
+Introduction to the DHS Program Data
+
+ The DHS Program indicator data are statistics for key population, health, HIV and nutrition indicators. 
+ Get national, subnational or disaggregated data for almost 2000 indicators collected in more than 90 
+ low and middle income countries. 
+
+ Data:
+
+ The DHS Program API data are offered at different levels for individual implementations. 
+ The data are divided into four main levels: 
+
+ National Data
+
+ Provides specific indicator data at a national level. Users have the ability to query data 
+ for a particular country or group of countries for analysis and comparison 
+ (e.g. a researcher with a particular interest in child health across Kenya, Tanzania 
+ and Ethiopia could quickly query the national data and access data for all three countries). 
+
+ Subnational Data
+
+ Provides specific survey data on a subnational level allowing users to review data 
+ for regions within a specific country (e.g. a researcher reviewing and analyzing trends 
+ on infant mortality between the various states in India could query the subnational data 
+ and obtain this information). 
+
+ Background Data
+
+ Provides specific survey data on a categorical level. Users have the ability to query data for a particular category or categories for analysis and comparison (e.g. urban/rural, education and wealth level). 
+
+ All Data
+
+ Provides all the survey data available for the requested surveys and indicators. 
+ Data include national, subnational and disaggregated data (e.g. a researcher looking to review data by 
+ characteristics such as age, wealth or education, as well as viewing subnational data and national 
+ estimates could query these data and obtain this information). 
+
+ Additional Data (to support developers):
+
+ Provides authoritative lists of Indicators, Countries and Surveys used by the DHS Program. 
+ These lists are helpful for creating user-interface controls such as dropdowns and selector 
+ tools. These data can also be used to provide users with plain-language labels or to assist 
+ in working with alternative ids (e.g. we offer alternate country Ids used by several well-known 
+ organizations). 
+
+ How can I filter the data?
+
+ With millions of data records available, you will want to filter your request on one or more of these aspects: 
+
+ Indicators
+
+ Countries
+
+ Specific Surveys (or by survey year/type)
+
+ Specific Survey Characteristics
+
+ Specific Survey Characteristic Categories (e.g. 'wealth', 'education')
+
+ Tags
+
+ Disaggregation (national, subnational, or all disaggregations)
+
+ Return Geometry (true or false)
+
+ How do I query the API?
+
+ Ready to try out the new DHS Program API? 
+ Visit API Basics for the general syntax to query the API, expected responses and how to customize your results. 
+
+ Notes:
+
+ The DHS Program indicator data provided through the API are the same indicator level data provided through 
+ the DHS STATcompiler. For other means of accessing DHS data including dataset downloads, DHS STATcompiler, 
+ and the Spatial Data Repository, see 
+ https://www.dhsprogram.com/data. 
+
+ How do I present this data for my users?
+
+ DHS API provides you with three user interface utility components to help you in delivering this data to your users. 
+ Countries
+
+ Provides you a list of countries that the datasets support. You could utilize this component to obtain a list of 
+ countries to display for your users as a choice list for filtering the data. 
+
+ Indicators
+
+ This component gives you a list of all indicators used in the DHS surveys. Each survey data is based on a list of indicators. 
+ An example of some key indicators measured in a DHS include fertility rates, under-five mortality rates or contraceptive use. 
+ You can provide your user with an interface and allow them to select one or more of these indicators to filter the dataset for. 
+
+ Surveys
+
+ The DHS Program contains hundreds of surveys from DHS, AIS, MIS and RHS. This component provides you with a list of these surveys. 
+ A user could be provided the choice of filtering their results by a particular survey as well. 
+
+ -->

@@ -9,6 +9,7 @@ files.pythonhosted.org               # pip install
 
 # --- sources
 api.bls.gov                          # bls-laus (API v1 fallback)
+api.dhsprogram.com                   # dhs-program-indicators
 api.usaspending.gov                  # usaspending-spending-by-geography
 apps.bea.gov                         # bea-regional
 cg-519a459a-0ea3-42c2-b7bc-fa1143481f74.s3-us-gov-west-1.amazonaws.com   # fec-all-candidates, fec-individual-contributions (www.fec.gov/files/bulk-downloads redirects here)
@@ -21,6 +22,7 @@ educationdata.urban.org              # urban-education-data-ccd
 lehd.ces.census.gov                  # lehd-lodes
 noaa-nclimgrid-daily-pds.s3.amazonaws.com   # noaa-nclimgrid-daily
 raw.githubusercontent.com            # usaspending-spending-by-geography (change detection: API contract file)
+sdmx.oecd.org                        # oecd-crs
 svi.cdc.gov                          # cdc-svi
 unitedstates.github.io               # unitedstates-congress-legislators
 voteview.com                         # voteview-congress
@@ -32,3 +34,6 @@ www.federalregister.gov              # federal-register-documents
 www.fema.gov                         # fema-disaster-declarations
 www.fhfa.gov                         # fhfa-hpi
 www2.census.gov                      # census-acs-summary-file (+ other Census bulk files); census-acs-summary-file, census-pep, census-saipe, census-gazetteer, census-decennial-2020-pl
+ghoapi.azureedge.net                 # who-gho (GHO OData API)
+sdmx.data.unicef.org                 # unicef-data-warehouse (SDMX API)
+population.un.org                    # un-world-population-prospects

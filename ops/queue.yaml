@@ -71,4 +71,20 @@ queued:
       app identifier is not a credential. Licence would also need checking: HAPI rows inherit the licences of their
       HDX source datasets (resource_hdx_id links each row to one), and the HAPI Terms of Use page
       (https://data.humdata.org/hapi/terms) served an AWS WAF challenge to scripts, so it is currently unreadable.
+  - id: us-foreign-assistance
+    name: ForeignAssistance.gov complete dataset (US foreign assistance obligations and disbursements by country, sector, agency, implementing partner, fiscal year)
+    homepage: https://foreignassistance.gov/data
+    reason: publisher_blocked
+    detail: >-
+      Checked 2026-11-30. The license is clear: "This data is provided as a Government Work and is free of copyright" (site JS bundle
+      and State's data.gov record; evidence in evidence/licenses/us-foreign-assistance/). It would be `allowed` under POLICY §Licensing
+      rule 9. The official complete CSV (https://foreignassistance.gov/static/us_foreign_aid_complete.csv, 3.78 GB, 56 columns,
+      Last-Modified 2026-10-30, grouped by country) and the official API (/api, /api-docs) are behind Cloudflare bot management.
+      Our honest client gets intermittent "HTTP 403, cf-mitigated: challenge, <title>Just a moment...</title>" responses, including
+      the first request on a new connection. A keyless copy with the same file names sits in the site contractor's S3 bucket
+      (https://s3.amazonaws.com/files.explorer.devtechlab.com/us_foreign_aid_complete.csv, 3.75 GB, Last-Modified 2026-09-02). The
+      current site does not link it and it is a release behind, so it was not used without an operator decision. Options: (1) the
+      operator approves the S3 copy as the bulk host (an adapter could stream it with Range requests; ~22 MB/s; partition by Country
+      Code + Fiscal Year), (2) ask FAgovInquiries@state.gov to allowlist bulk/API access, (3) retry if the Cloudflare challenge on
+      /static/ is lifted. Alternatives with overlapping content: State's IATI files and OECD CRS (US donor rows).
     added: "2026-11-30"

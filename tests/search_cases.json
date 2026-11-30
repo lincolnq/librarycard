@@ -28,5 +28,13 @@
  "county health outcomes rankings": "county-health-rankings",
  "individual campaign contributions donors": "fec-individual-contributions",
  "global burden of disease dalys": "ihme-gbd-results",
- "humanitarian data exchange": "ocha-hdx"
+ "humanitarian data exchange": "ocha-hdx",
+ "child stunting by region demographic and health survey": "dhs-program-indicators",
+ "dhs survey microdata recode": "dhs-program-microdata",
+ "foreign aid projects by donor and recipient": "oecd-crs",
+ "health aid to Kenya": "oecd-crs",
+ "child mortality immunisation by wealth quintile": "unicef-data-warehouse",
+ "who global health observatory indicators": "who-gho",
+ "un population projections by age and sex": "un-world-population-prospects",
+ "total fertility rate projections 2100": "un-world-population-prospects"
 }

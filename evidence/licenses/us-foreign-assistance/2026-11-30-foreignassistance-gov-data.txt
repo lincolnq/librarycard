@@ -1,0 +1,8 @@
+URL: https://foreignassistance.gov/data
+Final-URL: https://foreignassistance.gov/data
+Retrieved: 2026-11-30T21:10:03+00:00
+HTTP-Status: 200
+Raw-SHA256: 9af68f66814d7c9e296c2373b86dffc901910e03367899f0121cdf0ca52434b0
+Raw-Bytes: 3897
+---
+
