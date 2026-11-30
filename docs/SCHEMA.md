@@ -52,11 +52,18 @@ moved files or license changes** — not on every routine data refresh (that wou
 
 | method | config | fingerprint | good for |
 |---|---|---|---|
-| `http_headers` | `url`, optional `headers` (default `[etag, last-modified]`) | selected response headers (HEAD, falls back to GET) | a single file that is replaced on release; a changelog/readme file |
+| `http_headers` | `url`, optional `headers` (default `[etag, last-modified]`), optional `preferred_url` | selected response headers (HEAD, falls back to GET) | a single file that is replaced on release; a changelog/readme file |
 | `content_hash` | `url` | sha256 of the body | small, stable metadata files (a JSON manifest, a release-notes page **without** dynamic content) |
 | `json_field` | `url`, `json_path` (string or list), optional `params` | the selected values | APIs with dataset metadata (version, modified, deprecation fields) |
 | `regex` | `url`, `pattern` | sorted set of all matches (group 1 if present) | directory listings (`href="(20\d\d)/"`), version strings on a page, the header line of a nightly-regenerated CSV (`\A([^\r\n]+)`), the list of download links on a data page |
 | `none` | — | never polled | **restricted entries only** |
+
+`preferred_url` (http_headers only): the publisher's own file when `url` is a secondary copy because the official
+host is blocked (e.g. a bot challenge). Each check makes **one plain HEAD** of it (`changes.probe_csv`: no retries, no
+GET fallback, nothing that could pass a challenge) and records in the detail whether it is served (HTTP 200 with a CSV
+content type) or not (e.g. `HTTP 403 text/html cf-mitigated=challenge`). It is deliberately **not** hashed: an
+intermittent challenge would otherwise flip the fingerprint on every check. The adapter decides which file to read
+(see `us_foreign_assistance.source()`). A challenge page is never treated as data.
 
 `json_path` mini-language: `a.b`, `a[0]`, `a[*].b` (all), `a[key=value].b` (select). Test with
 `python monitor/detect_changes.py --only <id> --all --state /tmp/s.json --report /tmp/r.json` (run twice; the second
@@ -81,4 +88,5 @@ The schema will change. Rules:
 
 ## Changelog
 
+- v1 (2026-11-30): optional `change_detection.preferred_url` (http_headers) added for `us-foreign-assistance`.
 - v1 (2026-11-24): initial schema. `change_detection.json_path` accepts a list. Queue reason `publisher_blocked` added. Optional `contributors` added.

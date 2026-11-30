@@ -36,5 +36,7 @@
  "child mortality immunisation by wealth quintile": "unicef-data-warehouse",
  "who global health observatory indicators": "who-gho",
  "un population projections by age and sex": "un-world-population-prospects",
- "total fertility rate projections 2100": "un-world-population-prospects"
+ "total fertility rate projections 2100": "un-world-population-prospects",
+ "us foreign assistance obligations disbursements": "us-foreign-assistance",
+ "foreignassistance.gov usaid implementing partners": "us-foreign-assistance"
 }

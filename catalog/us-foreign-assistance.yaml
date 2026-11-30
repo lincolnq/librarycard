@@ -1,0 +1,201 @@
+schema_version: 1
+id: us-foreign-assistance
+name: "ForeignAssistance.gov complete dataset: US foreign assistance obligations and disbursements"
+publisher:
+  name: U.S. Department of State, Office of Foreign Assistance Oversight (ForeignAssistance.gov)
+  url: https://foreignassistance.gov
+  type: us_federal
+homepage: https://foreignassistance.gov/data
+description: >-
+  Every US government foreign assistance transaction reported to ForeignAssistance.gov, the State Department's
+  official public record of US foreign aid: obligations and disbursements by recipient country or region, fiscal year,
+  managing and funding agency (USAID, State, HHS/CDC, DOD, MCC, Peace Corps and about 20 more), implementing partner,
+  US and OECD/DAC sector, aid type and activity (name, description, award number, dates). Compiled from agencies'
+  own financial reporting; also used for US reporting to Congress, the OECD/DAC and IATI. Served here from the site
+  contractor's S3 copy of the official complete CSV dated 2026-09-02 (the September 2026 release). Data Commons has
+  only recipient-level aggregates of all donors' aid (SDG and CRS-derived series); this source adds the US
+  government's own activity- and transaction-level records, US agencies and accounts, implementing partners and US
+  fiscal years back to 1946.
+domains: [foreign_aid, international_development, government_spending, global_health]
+tags: [foreign-assistance, foreign-aid, foreignassistance-gov, us-foreign-aid, usaid, state-department, pepfar,
+       obligations, disbursements, implementing-partners, development-assistance, military-assistance, greenbook,
+       fiscal-year, activity-level, transactions, health-aid, us-government-spending, mcc, cdc-global-health,
+       oda, aid-by-country, peace-corps]
+coverage:
+  geography: >-
+    Recipient countries and territories worldwide (207 with ISO codes, listed below; plus former states such as the
+    Soviet Union, Yugoslavia and Czechoslovakia), Kosovo (code CS-KM), and 35 regional or worldwide pseudo-countries
+    with Country ID 1000+ (e.g. WLD World, SSN Sub-Saharan Africa Region, LCN Latin America and Caribbean Region).
+  countries: [AE, AF, AG, AI, AL, AM, AO, AR, AT, AU, AW, AZ, BA, BB, BD, BE, BF, BG, BH, BI, BJ, BM, BN, BO, BR, BS, BT, BW, BY, BZ, CA, CD, CF, CG, CH, CI, CK, CL, CM, CN, CO, CR, CU, CV, CW, CY, CZ, DE, DJ, DK, DM, DO, DZ, EC, EE, EG, ER, ES, ET, FI, FJ, FM, FR, GA, GB, GD, GE, GF, GH, GL, GM, GN, GQ, GR, GT, GW, GY, HK, HN, HR, HT, HU, ID, IE, IL, IN, IO, IQ, IR, IS, IT, JM, JO, JP, KE, KG, KH, KI, KM, KN, KP, KR, KW, KY, KZ, LA, LB, LC, LK, LR, LS, LT, LU, LV, LY, MA, MD, ME, MG, MH, MK, ML, MM, MN, MO, MQ, MR, MS, MT, MU, MV, MW, MX, MY, MZ, NA, NC, NE, NG, NI, NL, "NO", NP, NR, NZ, OM, PA, PE, PF, PG, PH, PK, PL, PS, PT, PW, PY, QA, RO, RS, RU, RW, SA, SB, SC, SD, SE, SG, SI, SK, SL, SN, SO, SR, SS, ST, SV, SY, SZ, TC, TD, TG, TH, TJ, TL, TM, TN, TO, TR, TT, TV, TW, TZ, UA, UG, UY, UZ, VC, VE, VG, VN, VU, WS, XK, YE, ZA, ZM, ZW]
+  geographic_granularity: [nation, activity]
+  time_range:
+    start: "1946"
+    end: "2026"
+    notes: >-
+      US fiscal years (Oct-Sep, named by the year they end) 1946-2026 in the 2026-09-02 file. Before FY2001 there
+      are only a few hundred to a few thousand rows a year (Greenbook-style country/program totals); activity-level
+      reporting grows from FY2001 and is fullest from about FY2008. FY2026 is partial (27,824 rows against
+      ~260,000 for FY2024) and FY2025 is still filling in. '1976tq' is the July-September 1976 transition quarter.
+  temporal_granularity: annual
+  unit_of_observation: >-
+    One financial transaction (an obligation or a disbursement) of one activity, for one recipient country/region,
+    fiscal year, implementing partner, sector and funding account.
+access:
+  method: bulk_download
+  endpoints:
+    - url: https://s3.amazonaws.com/files.explorer.devtechlab.com/us_foreign_aid_complete.csv
+      description: >-
+        The file actually read: DevTech Systems' (the ForeignAssistance.gov contractor's) S3 copy of the official
+        complete CSV, 3,753,448,682 bytes, Last-Modified 2026-09-02, ETag "fa6633c50e525e3dafc26ff71fb0b4fa-219".
+        Keyless; the adapter reads it with HTTP Range requests (binary search on the Country ID sort order, then
+        one sequential stream per country or mirror unit).
+    - url: https://foreignassistance.gov/static/us_foreign_aid_complete.csv
+      description: >-
+        The official file (3,775,113,209 bytes, Last-Modified 2026-10-30). It sits behind a Cloudflare bot challenge
+        (HTTP 403, cf-mitigated: challenge), which we never try to pass; on 2026-11-30 the challenge was intermittent
+        (some plain HEADs got 200 text/csv). The adapter makes one plain HEAD of it per run and reads it only if that
+        returns HTTP 200 with a CSV content type; if a later request in the same fetch or mirror plan is challenged,
+        that operation switches to the S3 copy once (no retries against the official host).
+  formats: [csv]
+  rate_limits: None published. S3 serves ~22 MB/s to one client.
+  auth: none
+  notes: >-
+    Operator decision 2026-11-30 (evidence/licenses/us-foreign-assistance/NOTES.md): use the contractor's S3 copy,
+    labelled as the September 2026 release, because the official host blocks automated clients. Data dictionary:
+    https://foreignassistance.gov/static/DataDictionary_ForeignAssistancegov.pdf (official, challenged) and the S3
+    copy https://s3.amazonaws.com/files.explorer.devtechlab.com/DataDictionary_ForeignAssistancegov.pdf (prepared
+    2026-07-01). Mirror: all 3,990,705 rows, partitioned by Country Code and Fiscal Year (one partition is one
+    recipient-year; Kenya FY2023 is about 1-3 MB compressed). Local odc-server fetch needs `Country Code` and reads
+    only that country's byte range. Other ForeignAssistance.gov downloads (budget, country, sector and agency
+    summaries) are not included.
+update:
+  cadence: irregular
+  expected_lag: >-
+    ForeignAssistance.gov refreshes agency data roughly quarterly; the S3 copy has lagged the official file (2026-09-02
+    vs 2026-10-30 as of 2026-11-30). Recent fiscal years keep changing as agencies report.
+change_detection:
+  method: http_headers
+  url: https://s3.amazonaws.com/files.explorer.devtechlab.com/us_foreign_aid_complete.csv
+  preferred_url: https://foreignassistance.gov/static/us_foreign_aid_complete.csv
+  headers: [etag, last-modified]
+  poll_interval_days: 7
+  notes: >-
+    Fingerprints the S3 object's ETag and Last-Modified (they change only when the contractor uploads a new copy).
+    Each check also makes one plain HEAD of the official file (preferred_url) and records in the detail whether it
+    is served (HTTP 200 + CSV) or challenged (403). That probe is not hashed, because the challenge is intermittent
+    and would otherwise flip the fingerprint; a newly unblocked official file is picked up by the adapter itself on
+    the next ingest (the mirror is re-ingested at least every 30 days). A 403 challenge page is never treated as data.
+license:
+  name: Public domain (U.S. Government Work, "free of copyright")
+  spdx: null
+  url: https://foreignassistance.gov/about
+  redistribution: allowed
+  commercial_use: "yes"
+  attribution: "U.S. Department of State, ForeignAssistance.gov (https://foreignassistance.gov). The Department of State asks that ForeignAssistance.gov be cited as the source of the data."
+  evidence: evidence/licenses/us-foreign-assistance/
+  checked_at: "2026-11-30"
+key_variables:
+  - name: Country Code
+    label: Recipient code
+    definition: >-
+      ISO 3166 alpha-3 code of the recipient country; CS-KM for Kosovo and non-ISO codes for regional and worldwide
+      recipients (WLD World, SSN Sub-Saharan Africa Region, ...). Null for six former states (e.g. Soviet Union,
+      Czechoslovakia): use Country Name. Mirror partition key.
+  - name: Fiscal Year
+    label: US fiscal year
+    definition: >-
+      String, e.g. "2023" (Oct 2022-Sep 2023); "1976tq" is the 1976 transition quarter. Mirror partition key; numeric
+      filters such as {"gte": 2020} work.
+  - name: Transaction Type Name
+    label: Transaction type
+    definition: Obligations (funds committed by agreement) or Disbursements (funds spent/paid out). Never add them.
+  - name: Current Dollar Amount
+    label: Amount, current USD
+    unit: USD (nominal)
+    definition: Transaction amount in US dollars of the year of the transaction. Negative values are de-obligations or refunds.
+  - name: Constant Dollar Amount
+    label: Amount, constant USD
+    unit: USD at constant prices (FY2025 dollars in the 2026-09-02 file)
+    definition: Inflation-adjusted amount; the base year is not stated in the data dictionary (constant/current = 1.0 for FY2025 rows).
+  - name: Managing Agency Acronym
+    label: Managing agency
+    definition: Agency that obligates and disburses the funds (USAID, STATE, HHS, DOD, MCC, PC, ...); may differ from the Funding Agency the money was appropriated to.
+  - name: Implementing Partner Name
+    label: Implementing partner
+    definition: >-
+      Organisation receiving the funds (channel of delivery). The publisher replaces many names with placeholders
+      ("Enterprise - United States Redacted", "Personal Services Contractors - USAID"); librarycard replaces names of
+      private individuals with "Individual (redacted)".
+  - name: US Sector Name
+    label: US sector
+    definition: Second level of the USG Standardized Program Structure (e.g. HIV/AIDS, Malaria, Maternal and Child Health); US Category Name is the first level (Health, Peace and Security, ...).
+  - name: International Purpose Code
+    label: OECD/DAC purpose code
+    definition: 5-digit DAC CRS purpose code (International Sector Code is its first 3 digits, e.g. 121/122/123 health, 130 population and reproductive health).
+  - name: Activity ID
+    label: Activity
+    definition: Internal id of the activity; group transactions by it. Activity Name/Description/Project Number describe it.
+caveats:
+  - >-
+    Source file: these rows come from the ForeignAssistance.gov site contractor's (DevTech Systems) S3 copy of the
+    official complete CSV, dated 2026-09-02 (labelled here as the September 2026 release). The official file on
+    foreignassistance.gov is dated 2026-10-30, is newer, and may contain updated or added transactions; we cannot
+    read it because the site blocks automated clients. ForeignAssistance.gov (U.S. Department of State) is the
+    official source: cite it, and check the site for the latest figures.
+  - >-
+    Obligations vs disbursements (Transaction Type Name): an obligation is a binding commitment of funds (e.g.
+    signing an award); a disbursement is money actually paid out, often in later fiscal years. They are different
+    stages of the same money: never add them, and pick one per question. Rows with negative amounts are
+    de-obligations or refunds.
+  - >-
+    Fiscal Year vs Transaction Date: Fiscal Year is the US government fiscal year (1 Oct-30 Sep, named by the year it
+    ends; before FY1977 it ran July-June, and '1976tq' is the July-September 1976 transition quarter). Transaction
+    Date is when the record was transacted in the agency's accounting system, consolidated by quarter for some
+    agencies, and blank for many older rows. Group by Fiscal Year
+    for annual totals.
+  - >-
+    Current vs constant dollars: Current Dollar Amount is nominal USD; Constant Dollar Amount is inflation-adjusted.
+    The data dictionary does not state the base year; in the 2026-09-02 file constant equals current for FY2025, so
+    the base is FY2025 dollars. The base moves with releases, so do not mix constant amounts from different
+    releases.
+  - >-
+    Partial latest years: FY2026 is far from complete (27,824 rows against ~260,000 for FY2024) and FY2025 is still
+    filling in; agencies report with lags of several months and revise earlier years. A low recent total does not
+    mean aid fell.
+  - >-
+    Regional and worldwide programmes are recorded against pseudo-countries (Country ID 1000+, e.g. WLD World with
+    ~487,000 rows, SSN Sub-Saharan Africa Region, WAN West Africa Region), not split across the countries they serve,
+    so a country's rows understate the aid that benefits it. Activities under 'Asia Region' and 'Asia, Middle East and
+    North Africa Region' are grouped under World in the site's charts (data dictionary). Filter on these codes
+    explicitly; they are separate mirror partitions.
+  - >-
+    Coverage changes over time: before FY2001 rows are mainly country/program totals rather than activities;
+    activity-level reporting by all agencies is fullest from about FY2008. Income Group is null for regional rows and
+    many older ones (845,818 rows), and Country Code is null for six former states (266 rows; use Country Name).
+  - >-
+    Sector schemes: US Category/Sector Name follow the USG Standardized Program Structure; International
+    Category/Sector/Purpose follow the OECD/DAC codes. Each row has one of each, so health aid counted by US
+    Category 'Health' and by DAC sectors 121/122/123/130 differ. Budget-type figures (requests, appropriations)
+    are not in this file.
+  - >-
+    Managing vs funding agency: the Managing Agency obligates and disburses; the Funding Agency is where the money
+    was appropriated (e.g. PEPFAR money appropriated to State and managed by USAID or CDC). Funds passed between
+    agencies can appear under both, so totalling by agency needs care.
+  - >-
+    Personal data: the publisher already hides many recipients ("Enterprise - United States Redacted", "NGO - Non
+    United States Redacted") and pools personal services contractors ("Personal Services Contractors - USAID",
+    166,000+ rows). In the 2026-09-02 file 123 partner names (2,675 rows) were names of private individuals, mostly
+    sole-proprietor contractors; librarycard replaces them (and any copy of the name in the activity fields) with
+    "Individual (redacted)" and keeps the partner category, sub-category and id. Activity Project Number is also
+    often "redacted ID" at source.
+  - >-
+    Activity descriptions and names are free text from agency systems (up to 2,000 and 300 characters) and vary in
+    quality; activity_budget_amount, when present, is the whole activity's expected budget, not a transaction amount,
+    so never sum it across rows.
+related: [oecd-crs, usaspending-spending-by-geography, data-commons]
+status: healthy
+status_reason: Onboarded; contract tests pass.
+status_since: "2026-11-30"
+last_verified: "2026-11-30"
+adapter: us_foreign_assistance
+adapter_version: 1.0.0

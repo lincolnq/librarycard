@@ -284,6 +284,10 @@
         "url": {
           "type": "string"
         },
+        "preferred_url": {
+          "type": "string",
+          "description": "http_headers only. The publisher's own file when `url` is a secondary copy (official host blocked): each check makes one plain HEAD of it and records in the detail whether it is served (HTTP 200 + CSV content type). Not part of the fingerprint; the adapter decides which file to read."
+        },
         "params": {
           "type": "object",
           "additionalProperties": {
