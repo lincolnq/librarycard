@@ -49,6 +49,7 @@ Audited 2026-11-25 against the live Data Commons MCP server (`search_indicators`
 | urban-education-data-ccd | none | NCES administrative enrollment (by grade, race and sex) and district finance (revenue and expenditure) | ACS survey analogue only: `Count_Person_EnrolledInSchool` at school district (resident enrollment, a different concept) | School district (`geoId/sch<leaid>`) | ACS 2024 (ours 2024) |
 | usaspending-spending-by-geography | none | Federal obligations and outlays by state, county and district | none (closest: `Count_Establishment_FederalGovernmentOwnedEstablishment_*`) | n/a | n/a |
 | usda-ers-rural-urban-codes | none | RUCC 2023 / UIC 2024 classifications | none (search returned land-cover fractions) | n/a | n/a |
+| oecd-crs | partial | **Project-level** CRS records (donor, agency, purpose code, channel, modality, finance type, titles/descriptions, policy markers) for every donor-recipient pair; commitments as well as disbursements; current and constant USD | Recipient-level SDG aggregates derived from the CRS: `sdg/DC_TOF_HLTHL` / `sdg/DC_TOF_HLTHNT` (3.b.2 ODA to medical research and basic health), `sdg/DC_TOF_WASHL`, `sdg/DC_TOF_AGRL`, `sdg/DC_ODA_POVLG` (checked 2026-11-30, Kenya) | Country (`country/KEN`) | Annual aggregates only (ours: 2025 records, Oct 2026 release) |
 
 Totals: **duplicate 2** (cbp, laus), **partial 11**, **none 13**.
 

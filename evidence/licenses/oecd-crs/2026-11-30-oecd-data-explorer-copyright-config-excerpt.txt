@@ -1,0 +1,14 @@
+URL: https://data-explorer.oecd.org/
+Retrieved: 2026-11-30 (HTTP 200, text/html, 174503 bytes)
+sha256 of the HTML: 6c06a81ca1264df5960a62bef431f4c62216a9c59006b0a61e0c5fe27b8fa426
+The Data Explorer is a JavaScript app (no readable text); its embedded i18n config is the only licensing
+statement it carries. Excerpt (verbatim JSON keys from the page source):
+
+"de.viewer.copyright.label":"©"
+"de.viewer.copyright.content.label":"OECD {link}"
+"de.viewer.copyright.content.link":"https://www.oecd.org/en/about/terms-conditions.html"
+"de.viewer.copyright.content.link.label":"Terms & conditions"
+
+The SDMX structure for the dataflow (https://sdmx.oecd.org/dcd-public/rest/dataflow/OECD.DCD.FSD/DSD_CRS@DF_CRS/1.7)
+and the full dataflow list (https://sdmx.oecd.org/public/rest/dataflow/all) were searched on 2026-11-30 for
+"licence", "license", "Creative Commons", "CC BY" and "terms": no dataset-level licence statement for CRS.
