@@ -1,0 +1,71 @@
+URL: https://api.dhsprogram.com/html/api-advancedqueries.cfm
+Final-URL: https://api.dhsprogram.com/html/api-advancedqueries.cfm
+Retrieved: 2026-11-30T21:10:15+00:00
+HTTP-Status: 200
+Raw-SHA256: d91f7ff7d532dc13e7408248bfceb4ec2baab98e3edd0733cc6a519ce96ee6ac
+Raw-Bytes: 4649
+---
+Advanced Queries
+
+ Listed below are some extended filters and techniques to query the API for a more customized result set.
+
+ Pagination
+
+ To support querying large sets of data, the API offers pagination, allowing you to specify maximum number of records returned
+ with a page number to indicate the exact set of records required.
+
+ page: Allows specifying a page number to obtain for the recordset. Default value is 1
+
+ perpage: Indicates maximum number of rows returned. Maximum is 1000 for non-authenticated users, and 5000 for authenticated users. Default is 100. The one exception is Indicators, for which the maximum is 3000 for non-authenticated users.
+
+ Example
+
+ The following URL will return the first 300 records of national data available for Senegal for the survey year 2010 in json format. 
+
+ Query-based:
+
+ https://api.dhsprogram.com/rest/dhs/data?countryIds=SN&surveyYear=2010&perpage=300&f=json 
+
+ Return Fields
+
+ The returnFields parameter allows users to specify the columns they want returned with their query. Customizing the fields returned
+ allows a user to potentially download a smaller data set providing even quicker access to API results. A customized list of columns
+ could also result in faster access to data within your application. 
+
+ Sort Order
+
+ The order in which the return fields are specified is the order in which the data columns will be returned. If obtaining the various
+ data columns in a specific order is important to your application, you can also utilize the return fields parameter to specify the order
+ in which you would like the data returned.
+ Example
+
+ The returnFields can only be specified with a query-based call to the API. 
+
+ Query-based:
+
+ https://api.dhsprogram.com/rest/dhs/data?countryIds=KE&indicatorIds=FE_FRTR_W_TFR&returnFields=Indicator,SurveyId,Value 
+
+ Additional Benefits for Registered API partners
+
+ As a registered partner of the DHS Program API you are eligible for the following benefits:
+
+ Early access to beta versions of upcoming new releases.
+
+ Access for providing direct feedback with regards to new feature requests in future versions.
+
+ Ability to request a larger number of results from the API with a personalized API key.
+
+ Example
+
+ The API key is of the form: apiKey=ABCDEF-123456. 
+
+ REST:
+
+ https://api.dhsprogram.com/rest/dhs/data/KE,NG,MZ,2003,8142001,ABCDEF-123456 
+
+ Query-based:
+
+ https://api.dhsprogram.com/rest/dhs/data?countryIds=KE,NG,MZ&surveyYear=2003&indicatorIds=8142001&apiKey=ABCDEF-123456&perpage=5000 
+
+ Please feel free to request an API key by emailing us at api@dhsprogram.com or
+ visit Get Connected for more information.

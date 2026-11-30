@@ -9,6 +9,7 @@ files.pythonhosted.org               # pip install
 
 # --- sources
 api.bls.gov                          # bls-laus (API v1 fallback)
+api.dhsprogram.com                   # dhs-program-indicators
 api.usaspending.gov                  # usaspending-spending-by-geography
 apps.bea.gov                         # bea-regional
 cg-519a459a-0ea3-42c2-b7bc-fa1143481f74.s3-us-gov-west-1.amazonaws.com   # fec-all-candidates, fec-individual-contributions (www.fec.gov/files/bulk-downloads redirects here)

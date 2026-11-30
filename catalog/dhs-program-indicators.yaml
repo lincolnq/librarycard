@@ -1,0 +1,117 @@
+schema_version: 1
+id: dhs-program-indicators
+name: The DHS Program Indicator Data API (Demographic and Health Surveys; STATcompiler data)
+publisher:
+  name: The Demographic and Health Surveys (DHS) Program, ICF (originally funded by USAID)
+  url: https://dhsprogram.com
+  type: other_reputable
+homepage: https://api.dhsprogram.com/
+description: >-
+  About 4,600 survey-based indicators (under-5 and infant mortality, stunting and wasting, vaccination,
+  contraceptive use, fertility, malaria testing and bednet use, HIV knowledge and testing, anaemia, water and
+  sanitation, women's empowerment) from 370+ nationally representative household surveys (DHS, MIS, AIS) in 90+ low-
+  and middle-income countries since 1985. Estimates are computed by ICF from the survey microdata and published as
+  the same values found in DHS final reports and STATcompiler. Beyond Data Commons, which carries mostly national
+  modelled UN SDG series, this adds the survey's own estimates with 95% confidence intervals, admin1 (survey region)
+  breakdowns, and background breakdowns (urban/rural, wealth quintile, education, age, sex).
+domains: [global_health, demographics, international_development]
+tags: [dhs, demographic-and-health-surveys, statcompiler, icf, usaid, mis, ais, child-mortality, under-5-mortality, stunting, nutrition, vaccination, immunization, contraception, family-planning, fertility, malaria, hiv, anemia, wash, subnational, admin1, wealth-quintile]
+coverage:
+  geography: 90+ low- and middle-income countries in Africa, Asia, Latin America, the Caribbean, Eastern Europe and Oceania; national, survey regions and background groups
+  countries: [AF, AL, AM, AO, AZ, BD, BF, BI, BJ, BO, BR, BW, CD, CF, CG, CI, CM, CO, CV, DO, EC, EG, ER, ET, GA, GH, GM, GN, GQ, GT, GY, HN, HT, ID, IN, JO, KE, KG, KH, KM, KZ, LA, LK, LR, LS, MA, MD, MG, ML, MM, MR, MV, MW, MX, MZ, NA, NE, NG, NI, NP, PE, PG, PH, PK, PY, RW, SD, SL, SN, ST, SV, SZ, TD, TG, TH, TJ, TL, TM, TN, TR, TT, TZ, UA, UG, UZ, VN, WS, YE, ZA, ZM, ZW]
+  geographic_granularity: [nation, admin1, admin2]
+  time_range:
+    start: "1985"
+    end: null
+    notes: >-
+      One observation per survey, so each country has a value only every ~5 years (e.g. Kenya 1989, 1993, 1998,
+      2003, 2008-09, 2014, 2022). New surveys are added as their final reports are released (latest survey year 2025
+      on 2026-11-30). Subnational rows are survey regions, mostly admin1; some surveys also report a second level
+      (e.g. Kenya 2022 counties under former provinces), roughly admin2.
+  temporal_granularity: irregular
+  unit_of_observation: One indicator value for one survey and one characteristic (national total, a survey region, or a background group), sometimes for several reference periods
+access:
+  method: api
+  endpoints:
+    - url: https://api.dhsprogram.com/rest/dhs/data
+      description: Indicator values (countryIds, indicatorIds, surveyIds, surveyYearStart/End, breakdown, characteristicCategory, tagIds; paged, 1,000 rows per page without a key)
+    - url: https://api.dhsprogram.com/rest/dhs/countries
+      description: Country list; the adapter uses it to resolve ISO3 codes and names to DHS country codes and to add ISO3_CountryCode
+    - url: https://api.dhsprogram.com/rest/dhs/dataupdates
+      description: Data-update log (change detection)
+  formats: [json, csv, xml, geojson]
+  rate_limits: None published. Anonymous users get at most 1,000 rows per page (5,000 with a partner API key, which this catalog does not use). Large queries are slow (about 10 s per 1,000-row page).
+  auth: none
+  notes: >-
+    Indicator list and definitions https://api.dhsprogram.com/rest/dhs/indicators?f=html ; tags (indicator groups)
+    https://api.dhsprogram.com/rest/dhs/tags?f=html ; surveys https://api.dhsprogram.com/rest/dhs/surveys?f=html ;
+    region boundaries https://spatialdata.dhsprogram.com . The publisher also runs its own MCP server at
+    https://api.dhsprogram.com/mcp . Not mirrored (license link_only); the production server returns how_to_access,
+    and the local odc-server fetches from the API on demand. Unit-level recode files are a separate, registration-only
+    product: see dhs-program-microdata.
+update:
+  cadence: irregular
+  expected_lag: Survey estimates appear when the survey's final report is released, typically 12-18 months after fieldwork ends; key-indicator reports may come earlier.
+change_detection:
+  method: json_field
+  url: https://api.dhsprogram.com/rest/dhs/dataupdates
+  params:
+    f: json
+    perpage: "1"
+    returnFields: SurveyId
+  json_path: [RecordCount]
+  poll_interval_days: 14
+  notes: The data-update log gains a record each time a survey is added or revised, so its RecordCount moves on releases only. (The /info/citation endpoint is unusable here because it embeds today's date.)
+license:
+  name: DHS Program API terms (citation required; no licence stated)
+  spdx: null
+  url: https://api.dhsprogram.com/#/terms.cfm
+  redistribution: link_only
+  commercial_use: unclear
+  attribution: >-
+    The DHS Program Indicator Data API, The Demographic and Health Surveys (DHS) Program. ICF. Originally funded by
+    the United States Agency for International Development (USAID). Available from api.dhsprogram.com.
+  evidence: evidence/licenses/dhs-program-indicators/
+  checked_at: "2026-11-30"
+  notes: >-
+    The API terms only ask for a citation; nothing grants or addresses redistribution. Produced by ICF, a contractor,
+    so the US federal public-domain rule does not apply (POLICY §Licensing 9(d)). Silent terms, so link_only:
+    fetchable live, never mirrored or cached. The microdata terms (registration, research-only, no redistribution)
+    apply to dhs-program-microdata, not to this API.
+key_variables:
+  - name: IndicatorId
+    definition: DHS indicator code, e.g. CM_ECMR_C_U5M (under-5 mortality), CN_NUTS_C_HA2 (stunting, height-for-age below -2 SD), CH_VACC_C_BAS (basic vaccination, 12-23 months), FP_CUSA_W_MOD (modern contraceptive use, all women), ML_PMAL_C_RDT (malaria prevalence by RDT).
+  - name: Indicator
+    definition: Indicator label as the DHS Program words it.
+  - name: Value
+    unit: varies by indicator (percent, deaths per 1,000 live births, births per woman, ...)
+    definition: The survey estimate. Precision gives the number of decimals DHS presents.
+  - name: CILow / CIHigh
+    definition: 95% confidence interval bounds, where DHS computed them (null otherwise).
+  - name: SurveyId / SurveyYear / SurveyType
+    definition: Survey id (e.g. KE2022DHS), its year (SurveyYearLabel shows ranges such as 2008-09) and type (DHS, MIS, AIS, ...).
+  - name: DHS_CountryCode / ISO3_CountryCode
+    definition: DHS two-letter country code (not ISO2 for 15 countries) and, added by the adapter from the DHS country list, the ISO3 code.
+  - name: CharacteristicCategory / CharacteristicLabel
+    definition: The breakdown, e.g. Total/Total, Region/"..Mombasa", Wealth quintile/Lowest, Residence/Urban. Labels starting with ".." are nested sub-regions.
+  - name: RegionId / LevelRank
+    definition: Stable id of a survey region (e.g. KEDHS2022416011) for joins to DHS Spatial Data Repository boundaries; LevelRank marks nested region levels.
+  - name: ByVariableLabel / IsPreferred
+    definition: Reference period or other qualifier (e.g. "Five years preceding the survey" vs "Ten years ..."); IsPreferred=1 marks the headline row.
+  - name: DenominatorWeighted / DenominatorUnweighted
+    definition: Number of cases the estimate is based on, where published. Small unweighted denominators mean imprecise estimates.
+caveats:
+  - "License: The DHS Program's API terms only require a citation and say nothing about redistribution, so this catalog does not mirror it (link_only). Fetches go live to api.dhsprogram.com from the local server; the hosted server returns access instructions. Cite 'The DHS Program Indicator Data API, ICF' with the access date."
+  - These are sample-survey estimates with sampling error. Use CILow/CIHigh where present; subnational and background-group estimates often have wide intervals, and DHS flags estimates on 25-49 unweighted cases in its reports (values on fewer than 25 cases are suppressed).
+  - "Multiple rows per survey, indicator and characteristic are common: mortality rates come for 5- and 10-year periods before the survey (ByVariableLabel), and some indicators for several denominators. Filter IsPreferred=1 for the headline value, or you will double-count."
+  - Survey regions change between surveys (e.g. Kenya provinces until 2014, 47 counties in 2022) and do not always match current admin1 boundaries. Compare regions over time only via RegionId and DHS Spatial Data Repository boundaries, not by name. Labels prefixed with '..' are nested sub-regions; don't sum them with their parent regions.
+  - Rates refer to periods before the survey (mortality usually the 5 or 10 years before fieldwork; fertility 3 years), not to the survey year itself. Values are one point every ~5 years per country; they are not annual series and differ from modelled UN/IGME/JME estimates in Data Commons.
+  - "DHS two-letter country codes are not ISO2 for 15 countries (India IA, Niger NI, Nicaragua NC, Madagascar MD, Moldova MB, Namibia NM, ...). The adapter treats two-letter input as DHS codes; pass ISO3 (e.g. 'IND') to avoid surprises. Empty-string values from the API (no CI, no denominator, national rows' RegionId) are returned as null."
+  - Indicator definitions were revised over the DHS phases (e.g. DHS-8 changed several WASH and vaccination definitions; anaemia and HIV are biomarker-based and only in some surveys). Check the indicator definition before building trends across decades.
+related: [dhs-program-microdata, data-commons]
+status: healthy
+status_reason: Onboarded; contract tests pass.
+status_since: "2026-11-30"
+last_verified: "2026-11-30"
+adapter: dhs_program_indicators
+adapter_version: 1.0.0

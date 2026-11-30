@@ -49,6 +49,7 @@ Audited 2026-11-25 against the live Data Commons MCP server (`search_indicators`
 | urban-education-data-ccd | none | NCES administrative enrollment (by grade, race and sex) and district finance (revenue and expenditure) | ACS survey analogue only: `Count_Person_EnrolledInSchool` at school district (resident enrollment, a different concept) | School district (`geoId/sch<leaid>`) | ACS 2024 (ours 2024) |
 | usaspending-spending-by-geography | none | Federal obligations and outlays by state, county and district | none (closest: `Count_Establishment_FederalGovernmentOwnedEstablishment_*`) | n/a | n/a |
 | usda-ers-rural-urban-codes | none | RUCC 2023 / UIC 2024 classifications | none (search returned land-cover fractions) | n/a | n/a |
+| dhs-program-indicators | partial | The survey's own estimates with 95% CIs and denominators; **admin1 survey-region** and background (wealth, residence, education) breakdowns; ~4,600 indicators incl. many DC lacks (malaria RDT, bednets, women's empowerment). Not mirrored (link_only). | National analogues only, from UN SDG (modelled IGME/JME): `sdg/SH_STA_STNT.AGE--Y0T4` (stunting), `sdg/SH_DYN_IMRT.AGE--Y0` (infant mortality). Join on `ISO3_CountryCode` → `country/<ISO3>` | Country (no admin1 value for e.g. Mombasa County, `wikidataId/Q1112885`, checked 2026-11-30) | Modelled annual vs ours survey-year points to 2025 |
 
 Totals: **duplicate 2** (cbp, laus), **partial 11**, **none 13**.
 

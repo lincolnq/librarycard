@@ -185,3 +185,5 @@ Licensing
 - FEC's data.json spells the field `licence`; CMS puts licenses only on distributions; CDC PLACES has it only in Socrata
   view metadata; CDC SVI only on CDC's ArcGIS Online item. `pod_license_excerpt.py` handles the first two.
 - A LICENSE file in an agency's *code* repository is not a data license (FEC).
+- **Contractor-run federal programs** (DHS Program/ICF for USAID): rule 9(d), not public domain by default. A terms page
+  that only asks for a citation is silent on redistribution → `link_only` (`dhs-program-indicators`).

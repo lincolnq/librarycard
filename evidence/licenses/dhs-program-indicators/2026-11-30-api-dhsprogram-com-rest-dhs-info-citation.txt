@@ -1,0 +1,8 @@
+URL: https://api.dhsprogram.com/rest/dhs/info/citation
+Final-URL: https://api.dhsprogram.com/rest/dhs/info/citation
+Retrieved: 2026-11-30T21:10:15+00:00
+HTTP-Status: 200
+Raw-SHA256: f103dad9d0c48051df50a214bd2c1749f06745fcebc09a8f9e5539e851fed8f0
+Raw-Bytes: 339
+---
+{"TotalPages":1,"Data":[{"InfoType":"Citation","Value":"The DHS Program Indicator Data API, The Demographic and Health Surveys (DHS) Program. ICF. Originally funded by the United States Agency for International Development (USAID). Available from api.dhsprogram.com. [Accessed 11-30-2026]"}],"RecordsReturned":1,"Page":"1","RecordCount":1}

@@ -1,0 +1,328 @@
+URL: https://dhsprogram.com/publications/Recommended-Citations.cfm
+Final-URL: https://dhsprogram.com/publications/Recommended-Citations.cfm
+Retrieved: 2026-11-30T21:10:16+00:00
+HTTP-Status: 200
+Raw-SHA256: c5b25acef08cc4f0430229e035c0ec24842bb755e68755cea81fb2e25fc8364c
+Raw-Bytes: 36215
+---
+Search 
+
+ Login 
+
+ The DHS Program 
+
+ Search: 
+
+ Search 
+
+ Countries 
+
+ Countries List 
+
+ Interactive Map 
+
+ Data 
+
+ Using Datasets for Analysis 
+
+ Guide to DHS Statistics 
+
+ Download Datasets 
+
+ IPUMS-DHS 
+
+ DHS User Forum 
+
+ STATcompiler 
+
+ Mobile App 
+
+ DHS API 
+
+ Visualizations 
+
+ Publications 
+
+ Publications Search 
+
+ Journal Articles Search 
+
+ Publications Catalog 
+
+ Methodology 
+
+ Survey Types 
+
+ Survey Characteristics Search 
+
+ Questionnaires and Manuals 
+
+ Tabulation Plan for DHS Final Report 
+
+ Tabulation Plan for Key Indicators Report 
+
+ Survey Process 
+
+ Survey Questions Database 
+
+ GIS 
+
+ Dissemination 
+
+ Capacity Strengthening 
+
+ Research 
+
+ Featured Studies 
+
+ DHS Fellows Program 
+
+ Topics 
+
+ Childhood Mortality 
+
+ COVID-19 
+
+ Family Planning 
+
+ Gender 
+
+ Malaria 
+
+ Maternal Mortality 
+
+ Nutrition 
+
+ SDGs 
+
+ Wealth Index 
+
+ More topics 
+
+ LOGIN 
+
+ The DHS Program  >  Publications  >  Recommended Citations 
+
+ PUBLICATIONS 
+
+ Publications Search 
+
+ By Type 
+
+ By Country 
+
+ By Topic 
+
+ Recommended Citations 
+
+ JOURNAL ARTICLES 
+
+ By Journal 
+
+ By Country 
+
+ By Topic 
+
+ ORDER PUBLICATIONS 
+
+ How to Order/Download 
+
+ Shopping Cart 
+
+ Recommended Citations
+
+ Citing DHS Publications 
+
+ The recommended citations for individual survey and analytical publications are provided on each publication’s web page, as well as inside the title page of each report.
+
+ Citation information can also be downloaded in two ways:
+
+ On the individual publications summary page for most analytical reports and final reports.
+
+ As a full library. Below you can download a full library of all the analytical or final survey report citations currently available in Endnote or RIS format, including abstracts and attribution notes.
+
+ ANALYTICAL REPORTS (400+ records) – Full citation library in Endnote format 
+
+ ANALYTICAL REPORTS (400+ records) – Full citation library in RIS format 
+
+ FINAL SURVEY REPORTS (300+ records) – Full citation library in Endnote format  (beta version)
+
+ FINAL SURVEY REPORTS (300+ records) – Full citation library in RIS format  (beta version)
+
+ Guidance on Using Downloadable Citations from The DHS Program 
+
+ The DHS Program has always published recommended citations inside the front cover of reports. However, EndNote and other reference software do not recognize some of elements of The DHS Program's standard recommended citation. Therefore the reference data provided on the DHS website will not, in some cases, match the recommended citations presented in the print copies of DHS reports. Users are welcome to use either format. However, users of the downloadable citations data should be aware that some elements should be reviewed carefully after importing into reference software. These include:
+
+ Special characters.  Not all special characters (e.g. accents, apostrophes) import correctly into citation management software. Users should edit carefully or refer to documentation from the citation software provider for support.
+
+ Parentheses and Brackets.  Typically DHS recommended citations include the country name in brackets following a reference to the name of an implementing agency (e.g. Ministry of Health [Rwanda]) and an acronym name in parentheses following the name of an agency (e.g. Zimbabwe National Statistics Agency (ZIMSTAT)). However, Endnote moves those bracketed items to the notes section. To work around this we have changed our data entry to include the country name following a slash (e.g. Ministry of Health/Rwanda) and the acronym name following a hyphen (Zimbabwe National Statistics Agency - ZIMSTAT). Either is acceptable.
+
+ .RIS format  citations that have institutional authors (such as ICF International) may not import correctly into reference management software without the manual addition of a comma. Endnote users are recommended to use the Endnote format library to help avoid this issue. We recommend that users of other reference software review and edit institutional author names as needed.
+
+ "And".   Institutional names that have an "and" in them (e.g. Ministry of Health and Development) are automatically imported as two separate authors. Users should manually combine these fields. Please refer to the pdf or printed copy of the report for correct names of report contributors.
+
+ Accuracy of citations is ultimately the responsibility of the user.
+
+ Other DHS resources should be cited as follows: 
+
+ Website:  
+
+ ICF. “Page title.” The DHS Program website. Originally funded by USAID. http://www.dhsprogram.com. [Accessed Month, Day, Year].
+
+ STATcompiler:  
+
+ ICF, 2012. The DHS Program STATcompiler. Originally funded by USAID. http://www.statcompiler.com. [Accessed Month, Day, Year]. 
+
+ Mobile App:   
+
+ ICF, 2012. The DHS Program Mobile App. Originally funded by USAID (Version 3.7.1). Computer software. Retrieved from http://itunes.apple.com. [Accessed Month, Day, Year].
+
+ Spatial Data Repository: 
+
+ ICF. The DHS Program Spatial Data Repository. Originally funded by USAID. spatialdata.dhsprogram.com. [Accessed Month, Day, Year].
+
+ Datasets: 
+
+ For a single dataset, the citation should be based on the citation used in the final report, but with a number of additions:
+
+ Insert "[Dataset]" after the title of the survey.
+
+ Follow this with the name of the dataset, e.g. IDIR31.SAV. If there are multiple datasets for a survey, list them if possible. If too many, this can be omitted.
+
+ Follow the list of institutions involved in the report with "[Producers]".
+
+ Add "ICF [Distributor], year" to the end with the year the dataset was made available for distribution (typically the same as the year of publication of the report).
+
+ For example, for the 2016 Timor-Leste DHS recode data set, use a citation such as:
+
+ General Directorate of Statistics [Timor-Leste], Ministry of Finance [Timor-Leste], and ICF. 2018.
+
+Timor-Leste Demographic and Health Survey 2016 [Dataset]. TLIR71.DTA. Rockville, Maryland: General Directorate of Statistics, Ministry of Finance, and ICF [Producers]. ICF [Distributor], 2018.
+
+ Multiple Datasets (more than 3) from multiple countries: 
+
+ ICF. 2004-2017. Demographic and Health Surveys (various) [Datasets]. Funded by USAID. Rockville, Maryland: ICF [Distributor].
+
+ If the recode manual is used, that should be referenced separately, as should other documents that are used.
+
+ Questions or Comments? 
+
+ Please post in the Publications thread of the DHS User Forum. You can also read more about Citing DHS Publications in our blog .
+
+ Browse
+
+ Browse for Publications by:
+
+ Country 
+
+ Publication Type 
+
+ Topic 
+
+ Browse for Journal Articles based on DHS data by:
+
+ Country 
+
+ Topic 
+
+ Journal 
+
+ WHO WE ARE 
+
+ News about the DHS Program 
+
+ Leadership 
+
+ News Room 
+
+ Contact Us 
+
+ Employment 
+
+ Privacy Policy 
+
+ Countries 
+
+ Countries List 
+
+ Interactive Map 
+
+ Methodology 
+
+ Survey Types 
+
+ Survey Characteristics Search 
+
+ Questionnaires 
+
+ Survey Process 
+
+ Privacy of Respondents 
+
+ GIS 
+
+ Dissemination 
+
+ Capacity Strengthening 
+
+ RESEARCH 
+
+ Contraceptive Profiles 
+
+ DHS Fellows Program 
+
+ DATA 
+
+ Using Datasets for Analysis 
+
+ Guide to DHS Statistics 
+
+ Download Datasets 
+
+ Dataset Login 
+
+ IPUMS-DHS 
+
+ DHS User Forum 
+
+ STATcompiler 
+
+ Mobile App 
+
+ DHS API 
+
+ Visualizations 
+
+ PUBLICATIONS 
+
+ Publications Search 
+
+ Journal Articles Search 
+
+ Publications Catalog 
+
+ TOPICS 
+
+ Childhood Mortality 
+
+ COVID-19 
+
+ Family Planning 
+
+ Gender 
+
+ Malaria 
+
+ Maternal Mortality 
+
+ Nutrition 
+
+ Wealth Index 
+
+ SDGs 
+
+ More Topics 
+
+ICF, 530 Gaither Road, Suite 500, Rockville, MD 20850
+
+Tel: +1 301 407-6500 * Fax: +1 301 407-6501

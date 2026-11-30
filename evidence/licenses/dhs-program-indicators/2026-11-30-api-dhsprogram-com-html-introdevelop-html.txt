@@ -1,0 +1,39 @@
+URL: https://api.dhsprogram.com/html/introdevelop.html
+Final-URL: https://api.dhsprogram.com/html/introdevelop.html
+Retrieved: 2026-11-30T21:10:14+00:00
+HTTP-Status: 200
+Raw-SHA256: de2006b547cd583e23acb8d7a27e3a3981a2896c03f91f2791f5799479622707
+Raw-Bytes: 2673
+---
+Get Connected
+
+ Are you ready to start developing your application and have questions?
+
+ The DHS Program API provides open access to DHS indicator data for all users. You are free to begin using the API to develop applications to support your activities.
+
+ Or, you can register to be an official DHS API partner. When you register with The DHS Program as an API user:
+
+ You will receive an API key, allowing you a larger number of entries per page returned;
+
+ The DHS Program may be available to assist you in the development of your application and adapt the API to better fit the needs of your project;
+
+ Your applications may be featured and promoted as good examples of DHS data use, on the API and DHS Program websites and social media channels;
+
+ Your feedback will influence further API developments, making it a richer tool for all.
+
+ Questions?
+
+ Would you like some more information regarding the API?
+
+ Have questions on how to utilize the API with your applications?
+
+ Interested in providing us with feedback on new updates and enhancements?
+
+ Require an API key?
+
+ For further information on how to use the API see these handy tutorial videos, check back often for new content! 
+
+ Contact us today to become a registered user!
+
+ Please feel free to contact us at api@dhsprogram.com 
+ and follow us on twitter @DHSprogramAPI
