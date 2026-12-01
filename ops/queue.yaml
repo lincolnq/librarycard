@@ -72,3 +72,20 @@ queued:
       HDX source datasets (resource_hdx_id links each row to one), and the HAPI Terms of Use page
       (https://data.humdata.org/hapi/terms) served an AWS WAF challenge to scripts, so it is currently unreadable.
     added: "2026-11-30"
+  - id: who-data-portal
+    name: WHO data.who.int ("Datadot") indicator CSVs
+    homepage: https://data.who.int/indicators
+    reason: license
+    detail: >-
+      Checked 2026-12-01 as a mirrorable companion to the link_only who-gho entry. Every one of the portal's 88 indicator
+      pages labels its data "Attribution 4.0 International (CC BY 4.0)", but the grant is "with the additional terms
+      below" and binds users to the data.who.int Terms and Conditions, which let WHO "terminate ... the licence and rights
+      granted hereunder, at any time by written notice" and require users to "destroy any and all copies of the Datasets"
+      within 7 days of a request (the same clause as the www.who.int terms behind who-gho). POLICY Licensing rules 7 and
+      10 make a deletion demand link_only, and rule 3 forbids resolving the conflict with CC BY 4.0 sections 6(c)/7(b)
+      (no revocation by separate terms) in the permissive direction. A link_only entry would add little beyond who-gho,
+      which serves the same estimates under their GHO codes. Needs an operator decision on whether the dataset-level CC
+      BY 4.0 label prevails; if yes, 55 indicators have keyless CSVs (whdh/DATADOT/INDICATOR/<uuid>_ALL_LATEST.csv on
+      srhdpeuwpubsa.blob.core.windows.net, 92.7 MB in total), 33 TB indicators have none, and the only indicator list is
+      the site's undocumented /api/datadot/ OData endpoint. Evidence and details in evidence/licenses/who-data-portal/NOTES.md.
+    added: "2026-12-01"

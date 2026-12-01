@@ -1,0 +1,383 @@
+URL: https://data.who.int/indicators/i/EB68992/2674B39
+Final-URL: https://data.who.int/indicators/i/EB68992/2674B39
+Retrieved: 2026-12-01T22:23:18+00:00
+HTTP-Status: 200
+Raw-SHA256: 3fbbb4cfb0db813ba9b4b1c0a1bf5d93d92f79e3c492796ebafda07b4ded08c7
+Raw-Bytes: 64567
+---
+Skip to content 
+
+ World Health Organization WHO 
+ Data 
+
+ More from WHO
+
+ WHO Global 
+
+ Settings
+
+ Language 
+
+ Language 
+
+ English 
+
+ العربية 
+
+ 中文 
+
+ Français 
+
+ Русский 
+
+ Español 
+
+ Indicators 
+
+ Countries 
+
+ Dashboards 
+
+ About 
+
+ Close 
+ Menu 
+
+ All indicators 
+
+ Incidence of tuberculosis
+
+ Tuberculosis: Estimated incidence rate per 100 000 population
+
+ Focus 
+ TB burden 
+
+ TB burden 
+
+ Expressed as 
+
+ Overview 
+ Metadata 
+
+ Tuberculosis incidence per 100 000 population
+
+ Estimated number of new episodes of TB cases arising in a given year per 100 000 population. 
+
+ Title and Description 
+
+ Name 
+ Tuberculosis: Estimated incidence rate per 100 000 population 
+
+ Short name 
+ Tuberculosis incidence per 100 000 population 
+
+ Indicator unique identifier 
+ 2674B39 
+
+ Short description 
+ Estimated number of new episodes of TB cases arising in a given year per 100 000 population. 
+
+ Definition 
+ Estimated number of new and recurrent tuberculosis (TB) cases arising in a given year expressed as a rate per 100 000 population. All forms of TB are included, including cases in people living with HIV and those with drug-resistant TB. Uncertainty bounds are provided in addition to best estimates. 
+
+ Direction of progress 
+ Figures decreasing over time demonstrate progress in national health systems.
+ This indicator informs the TB programme on the estimated burden of incident TB and its uncertainty intervals. When compared to detection or notifications, it informs on the potential gaps in detecting or reporting TB.
+
+ Framework classifications 
+
+ Impact
+
+ Indicator status 
+ Actively collected and reported 
+
+ Publishing and updates 
+
+ Next expected data update 
+ 01.12.2026 
+
+ Expected frequency of data release 
+ Annual 
+
+ Publishing institution 
+
+ WHO_HQ_UCN_GTB_TME
+
+ Data copyright and licensing 
+
+ Copyright 
+ Attribution 4.0 International (CC BY 4.0) 
+
+ License 
+ The World Health Organization (“WHO”) encourages public access and use of the data that it collects and publishes on its web site data.who.int. The data are organized in datasets and made available in machine-readable format (“Datasets”). 
+ The Datasets have been compiled from data provided by WHO’s Member States under the WHO policy on the use and sharing of data collected by WHO in Member States outside the context of public health emergencies.   
+ Use of the data derived from the Datasets, which may appear in formats such as tables and charts, is also subject to these Terms and Conditions. Datasets may include data describing the Dataset called “Metadata”. If any datasets are credited 
+ to a source other than WHO, then those materials are not covered by these Terms and Conditions, and permission should be sought from the source provided. You are responsible for determining if this is the case, and if so, you are responsible for obtaining 
+ any necessary permission from the sources indicated. The risk of claims resulting from infringement of any third-party-owned component in the materials rests solely with you. 
+ You may use our application programming interfaces (“APIs”) to facilitate access to the Datasets, whether through a separate web site or through another type of software application. By using the Datasets or any presentations of data derived 
+ from them, or by using our APIs in connection with the Datasets, you agree to be bound by these Terms and Conditions, as may be amended from time to time by WHO at its sole discretion. 
+ Unless specifically indicated otherwise, these Datasets are provided to you under a Creative Commons Attribution 4.0 International License (CC BY 4.0), with the additional terms below.  The basic terms applicable to the CC BY 4.0 license may be accessed here. 
+ By downloading or using the Datasets, you agree to comply with the terms of the CC BY 4.0 license, as well as the following mandatory and binding addition: 
+ Any dispute relating to the interpretation or application of this license shall, unless amicably settled, be subject to conciliation. In the event of failure of the latter, the dispute shall be settled by arbitration. The arbitration shall be conducted 
+ in accordance with the modalities to be agreed upon by the parties or, in the absence of agreement, with the UNCITRAL Arbitration Rules. The parties shall accept the arbitral award as final. 
+
+ Permission type 
+ Publicly 
+
+ Prohibited uses 
+
+You shall not attempt to de-anonymize the Datasets or use the Datasets in a manner that falsifies or misrepresents their content. You shall not, in connection with your use of the Datasets published on data.who.int, state or imply that WHO endorses, or is affiliated with, you, or that WHO endorses your use of data.who.int, or any content, output, or analysis resulting from or related to the data.who.int, or any entity, organization, company, product or services. 
+
+ Citation 
+
+ World Health Organization 2026 data.who.int, {INDICATOR NAME} [Indicator]. {Indicator URI} (Accessed on 24 November 2026). 
+
+ Disclaimers 
+
+ WHO reserves the right at any time and from time to time to modify or discontinue, temporarily or permanently, the Datasets, or any means of accessing or utilizing the Datasets with or without prior notice to you.
+
+ Maps
+ The designations employed and the presentation of the material in this publication do not imply the expression of any opinion whatsoever on the part of WHO concerning the legal status of any country, territory, city or area or of its authorities, 
+ or concerning the delimitation of its frontiers or boundaries. Dotted and dashed lines on maps represent approximate border lines for which there may not yet be full agreement.  
+
+ All references to Kosovo should be understood to be in the context of the United Nations Security Council resolution 1244 (1999).  
+
+ A dispute exists between the Governments of Argentina and the United Kingdom of Great Britain and Northern Ireland concerning sovereignty over the Falkland Islands (Malvinas).
+
+ The mention of specific companies or of certain manufacturers’ products does not imply that they are endorsed or recommended by WHO in preference to others of a similar nature that are not mentioned. Errors and omissions excepted, the names of proprietary 
+ products are distinguished by initial capital letters.
+
+ All reasonable precautions have been taken by WHO to verify the accuracy of the Datasets. However, the Datasets are being provided without warranty of any kind, either expressed or implied. You will be solely responsible for your use of the Datasets. 
+ In no event shall WHO be liable for any damages arising from such use. 
+
+ For full disclaimers, terms of use and your indemnification of WHO, please visit Terms and conditions .
+
+ About the data 
+
+ Data type 
+ Float 
+
+ Unit of measure 
+ Estimated number of people with new episode of TB per 100 000 population 
+
+ Value display label 
+ Rate per 100 000 population 
+
+ Short value display label 
+ Rate per 100K 
+
+ Formatting type 
+ Significant digits 
+
+ Number of digits 
+ 2 
+
+ Subject of measure 
+ Incidence 
+
+ Subject of measure sentiment 
+
+ Negative 
+
+ Measure context 
+ A15-A19 
+
+ Preferred semantic value type 
+ Float 
+
+ Confidence intervals 
+
+Yes 
+
+ Confidence interval type 
+ The indicator uses a methodology of BETA distribution at 95% 
+
+ Provenance 
+
+ Official Estimate
+
+ Calculation type 
+
+ Adjusted
+
+ First available data 
+ 1 January 2000 
+
+ Most recent available data 
+ 31 December 2024 
+
+ Data completeness 
+
+Complete data 
+
+ Periodicity 
+
+ Annual 
+
+ Spatial coverage 
+ World 
+
+ Granularity 
+ National 
+
+ Methodology 
+
+ Method of measurement 
+ Direct measurement requires high-quality surveillance systems in which underreporting is negligible, and strong health systems so that under-diagnosis is also negligible; otherwise, indirect estimates are produced, using either a) notification data combined with estimates of levels of underreporting and under-diagnosis, b) inventory studies combined with capture-recapture modelling, c) population-based surveys of the prevalence of TB disease or d) dynamic models fitted to monthly/quarterly notification data. Dynamic models are only used for selected countries in which major drops in TB case notifications compared with pre-2020 trends suggest major reductions in access to TB diagnosis and treatment during the COVID-19 pandemic. 
+
+ Numerator 
+ Estimated number of new and recurrent tuberculosis cases arising in a given year *100,000 
+
+ Denominator 
+ Total population 
+
+ Denominator source 
+ UN Population Division World Population Prospects https://population.un.org/wpp/ 
+
+ Method of estimation 
+ Estimates of TB incidence is produced through a consultative and analytical process led by WHO and are published annually. These estimates are derived from annual case notifications, assessments of the quality and coverage of TB notification data, national surveys of the prevalence of TB disease, national inventory studies and information from death (vital) registration systems. For the period 2000-2019, estimates of incidence for each country are derived using one or more of the following approaches, depending on available data: (i) incidence = case notifications/estimated proportion of cases detected; (ii) capture-recapture modelling, (iii) incidence = prevalence/duration of condition. For 2020 to 2022 estimates, these methods were retained for most countries. However, for countries with large absolute reductions in the reported number of people newly diagnosed with TB in 2020-2022, relative to pre-2020 trends (which suggested major disruptions to access to TB diagnosis and treatment during the COVID-19 pandemic), dynamic models were used in replacement of the methods used for 2000-2019. Uncertainty bounds are provided in addition to best estimates. Details are provided in the technical appendix on methods used by WHO to estimate the global burden of tuberculosis disease published alongside the most recent WHO global tuberculosis report at https://www.who.int/publications/m/item/methods-used-by-who-to-estimate-the-global-burden-of-tb-disease-2023 
+
+ Method of estimation aggregates 
+ Case counts and population counts are aggregated. 
+
+ Rationale 
+ Incidence (cases arising in a given time period, usually one year) gives an indication of the burden of TB in a population, and of the size of the task faced by a national TB control programme. Incidence can change as the result of changes in transmission (the rate at which people become infected with Mycobacterium tuberculosis), or changes in the rate at which people infected with Mycobacterium tuberculosis develop TB disease (e.g. as a result of changes in nutritional status or of HIV infection). Because TB can develop in people who became infected many years previously, the effect of TB control on incidence is less rapid than the effect on prevalence or mortality. 
+
+ Denominator 
+ WHO does not recommend that countries set specific targets for TB incidence as it is not directly measurable and there is thus considerable uncertainty about its true value. 
+
+ Institutional mandate 
+ Several World Health Organization resolutions endorsed by Member States at different World Health Assemblies have given the World Health Organization responsibility for monitoring the burden of TB globally and reporting on the response: Global strategy and targets for tuberculosis prevention, care and control after 2015, World Health Organization, 67th World Health Assembly, Resolutions and decisions, Resolution WHA 67.11, Geneva, Switzerland, 2014. https://apps.who.int/gb/ebwha/pdf_files/WHA67-REC1/A67_2014_REC1-en.pdf#page=25Prevention and control of multidrug-resistant tuberculosis and extensively drug-resistant tuberculosis, World Health Organization, 62nd World Health Assembly, Resolutions and decisions, Resolution WHA 62.15, Geneva, Switzerland, 2009. https://apps.who.int/gb/ebwha/pdf_files/WHA62-REC1/WHA62_REC1-en-P2.pdf#page=25Tuberculosis control: progress and long-term planningWorld Health Organization. 60th World Health Assembly. Resolutions and decisions.Resolution WHA 60.19. Geneva, Switzerland: WHO; 2007. https://apps.who.int/gb/ebwha/pdf_files/WHASSA_WHA60-Rec1/E/WHASS1_WHA60REC1-en.pdf#page=67Sustainable financing for tuberculosis prevention and controlWorld Health Organization. 58th World Health Assembly. Resolutions and decisions.Resolution WHA 58.14. Geneva, Switzerland: WHO; 2005. https://apps.who.int/gb/ebwha/pdf_files/WHA58-REC1/english/A58_2005_REC1-en.pdf#page=96Stop Tuberculosis InitiativeWorld Health Organization. 53rd World Health Assembly. Resolutions and decisions.Resolution WHA 53.1. Geneva, Switzerland: WHO; 2000. https://apps.who.int/gb/ebwha/pdf_files/WHA53-REC1/WHA53-2000-REC1-eng.pdf#page=18Tuberculosis control programmeWorld Health Organization. 44th World Health Assembly. Resolutions and decisions.Resolution WHA44.8. Geneva, Switzerland: WHO, 1991. 
+
+ Data sources 
+
+ Data collection process 
+ National Tuberculosis (TB) Programmes report their annual TB data to WHO every year between April and June using a standardized web-based data reporting system maintained at WHO. The system includes real-time checks for data consistency. Estimates of TB burden are prepared in July-August and shared with countries for review in August-September; revisions are made based on feedback received. In selected countries with new survey data, estimates are updated separately during the year. The final set of estimates is reviewed in WHO before publication in October, for compliance with specific international standards and harmonization of breakdowns for age and sex groups 
+
+ Preferred data sources 
+ National tuberculosis surveillance systems 
+
+ Other data sources 
+ National tuberculosis prevalence surveys, tuberculosis inventory studies 
+
+ Expected frequency of data collection 
+ Annual 
+
+ Data providers 
+ National tuberculosis surveillance systems or their equivalent 
+
+ Data compilers 
+ World Health Organization 
+
+ Copyright and Licensing 
+
+ Copyright 
+ Attribution 4.0 International (CC BY 4.0) 
+
+ License 
+ The World Health Organization (“WHO”) encourages public access and use of the data that it collects and publishes on its web site data.who.int. The data are organized in datasets and made available in machine-readable format (“Datasets”). 
+ The Datasets have been compiled from data provided by WHO’s Member States under the WHO policy on the use and sharing of data collected by WHO in Member States outside the context of public health emergencies.   
+ Use of the data derived from the Datasets, which may appear in formats such as tables and charts, is also subject to these Terms and Conditions. Datasets may include data describing the Dataset called “Metadata”. If any datasets are credited 
+ to a source other than WHO, then those materials are not covered by these Terms and Conditions, and permission should be sought from the source provided. You are responsible for determining if this is the case, and if so, you are responsible for obtaining 
+ any necessary permission from the sources indicated. The risk of claims resulting from infringement of any third-party-owned component in the materials rests solely with you. 
+ You may use our application programming interfaces (“APIs”) to facilitate access to the Datasets, whether through a separate web site or through another type of software application. By using the Datasets or any presentations of data derived 
+ from them, or by using our APIs in connection with the Datasets, you agree to be bound by these Terms and Conditions, as may be amended from time to time by WHO at its sole discretion. 
+ Unless specifically indicated otherwise, these Datasets are provided to you under a Creative Commons Attribution 4.0 International License (CC BY 4.0), with the additional terms below.  The basic terms applicable to the CC BY 4.0 license may be accessed here. 
+ By downloading or using the Datasets, you agree to comply with the terms of the CC BY 4.0 license, as well as the following mandatory and binding addition: 
+ Any dispute relating to the interpretation or application of this license shall, unless amicably settled, be subject to conciliation. In the event of failure of the latter, the dispute shall be settled by arbitration. The arbitration shall be conducted 
+ in accordance with the modalities to be agreed upon by the parties or, in the absence of agreement, with the UNCITRAL Arbitration Rules. The parties shall accept the arbitral award as final. 
+
+ Permission type 
+ Publicly 
+
+ Prohibited uses 
+
+You shall not attempt to de-anonymize the Datasets or use the Datasets in a manner that falsifies or misrepresents their content. You shall not, in connection with your use of the Datasets published on data.who.int, state or imply that WHO endorses, or is affiliated with, you, or that WHO endorses your use of data.who.int, or any content, output, or analysis resulting from or related to the data.who.int, or any entity, organization, company, product or services. 
+
+ Citation 
+
+ World Health Organization 2026 data.who.int, {INDICATOR NAME} [Indicator]. {Indicator URI} (Accessed on 24 November 2026). 
+
+ Disclaimer 
+
+ WHO reserves the right at any time and from time to time to modify or discontinue, temporarily or permanently, the Datasets, or any means of accessing or utilizing the Datasets with or without prior notice to you.
+
+ Maps
+ The designations employed and the presentation of the material in this publication do not imply the expression of any opinion whatsoever on the part of WHO concerning the legal status of any country, territory, city or area or of its authorities, 
+ or concerning the delimitation of its frontiers or boundaries. Dotted and dashed lines on maps represent approximate border lines for which there may not yet be full agreement.  
+
+ All references to Kosovo should be understood to be in the context of the United Nations Security Council resolution 1244 (1999).  
+
+ A dispute exists between the Governments of Argentina and the United Kingdom of Great Britain and Northern Ireland concerning sovereignty over the Falkland Islands (Malvinas).
+
+ The mention of specific companies or of certain manufacturers’ products does not imply that they are endorsed or recommended by WHO in preference to others of a similar nature that are not mentioned. Errors and omissions excepted, the names of proprietary 
+ products are distinguished by initial capital letters.
+
+ All reasonable precautions have been taken by WHO to verify the accuracy of the Datasets. However, the Datasets are being provided without warranty of any kind, either expressed or implied. You will be solely responsible for your use of the Datasets. 
+ In no event shall WHO be liable for any damages arising from such use. 
+
+ For full disclaimers, terms of use and your indemnification of WHO, please visit Terms and conditions .
+
+ Datadot
+
+ Home 
+
+ Indicators 
+
+ Countries 
+
+ About 
+
+ More data from WHO
+
+ who.int/data 
+
+ Global Health Estimates 
+
+ Health Inequality Monitor 
+
+ COVID-19 dashboard 
+
+ Learn more
+
+ WHO data principles 
+
+ WHO data policy 
+
+ Terms and conditions 
+
+ Language translations 
+
+ Datadot 
+
+ Home 
+
+ Indicators 
+
+ Countries 
+
+ About 
+
+ More data from WHO 
+
+ who.int/data 
+
+ Global Health Estimates 
+
+ Health Inequality Monitor 
+
+ COVID-19 dashboard 
+
+ Learn more 
+
+ WHO data principles 
+
+ WHO data policy 
+
+ Terms and conditions 
+
+ Language translations 
+
+ Privacy legal notice 
+
+ ©2026 WHO
