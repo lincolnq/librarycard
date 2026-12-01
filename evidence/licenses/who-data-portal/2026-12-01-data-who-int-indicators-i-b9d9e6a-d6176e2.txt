@@ -1,0 +1,452 @@
+URL: https://data.who.int/indicators/i/B9D9E6A/D6176E2
+Final-URL: https://data.who.int/indicators/i/B9D9E6A/D6176E2
+Retrieved: 2026-12-01T22:23:18+00:00
+HTTP-Status: 200
+Raw-SHA256: 799f8848660889fba34b0f022b623bb292969854972d0a7eef6b7d7317563451
+Raw-Bytes: 73177
+---
+Skip to content 
+
+ World Health Organization WHO 
+ Data 
+
+ More from WHO
+
+ WHO Global 
+
+ Settings
+
+ Language 
+
+ Language 
+
+ English 
+
+ العربية 
+
+ 中文 
+
+ Français 
+
+ Русский 
+
+ Español 
+
+ Indicators 
+
+ Countries 
+
+ Dashboards 
+
+ About 
+
+ Close 
+ Menu 
+
+ All indicators 
+
+ Road traffic deaths
+
+ Road traffic mortality rate (per 100 000 population)
+
+ Official estimate updated 5 February 2024 
+
+ Focus 
+ Mortality rate 
+
+ Mortality rate 
+
+ Expressed as 
+
+ Overview 
+ Metadata 
+
+ Road traffic mortality rate (per 100 000 population)
+
+ Number of road traffic fatal injury deaths per 100 000 population. 
+(SDG 3.6.1) 
+
+ Disclaimer 
+ Download 
+
+ Related publications 
+
+ Report Published 17 June 2018 
+
+ Global status report on road safety 2018 
+
+ View 
+ Download 9 MB 
+
+ Global report Published 21 May 2024 
+
+ World health statistics 2024: monitoring health for the SDGs, sustainable development goals 
+
+ View 
+ Download 4.5 MB 
+
+ Associated policies and guidance from WHO 
+
+ Response plan Published 19 October 2021 
+
+ Global Plan for the Decade of Action for Road Safety 2021-2030 
+
+ View 
+ Download 5.9 MB 
+
+ Guideline Published 1 October 2017 
+
+ Save lives: a road safety technical package 
+
+ View 
+ Download 3 MB 
+
+ Statistical releases 
+
+ Statistical release 19 May 2022 
+ World Health Statistics 2022 
+
+ Official WHO statistics for selected health-related SDG indicators and selected Thirteenth General Programme of Work indicators, based on data available in early 2022. 
+
+ Download 
+
+ Statistical release 8 December 2020 
+ Number of deaths by cause, age, sex and country, 2019 (Global Health Estimates) 
+
+ Summary table of mortality estimates by cause, age, sex and country (2019) for WHO Member States. 
+
+ Download 
+
+ Statistical release 21 May 2024 
+ World health statistics 2024: monitoring health for the SDGs, sustainable development goals 
+
+ The World health statistics report is the annual compilation of health and health-related indicators, which has been published by the World Health Organization since 2005.
+
+ The 2024 edition reviews more than 50 health-related indicators from the Sustainable Development Goals and WHO’s Thirteenth General Programme of Work. It also highlights the findings from the Global health estimates 2021, notably the impact of the COVID-19 pandemic on life expectancy and healthy life expectancy.
+
+ Download 
+
+ Title and Description 
+
+ Name 
+ Road traffic mortality rate (per 100 000 population) 
+
+ Short name 
+ Road traffic mortality rate (per 100 000 population) 
+
+ Indicator unique identifier 
+ D6176E2 
+
+ Indicator codes 
+
+ RS_198
+
+ Also known as 
+
+ SDG indicator 3.6.1
+
+ SDG Goal 
+ 3.6.1 – Deaths due to road traffic injuries 
+
+ Short description 
+ Number of road traffic fatal injury deaths per 100 000 population. 
+(SDG 3.6.1) 
+
+ Definition 
+ Estimated road traffic fatal injury deaths per 100 000 population. 
+
+ Direction of progress 
+ Figures decreasing over time demonstrates progress. 
+
+ Indicator status 
+ Actively collected and reported 
+
+ Publishing and updates 
+
+ Most recent data update 
+ 5 February 2024 
+
+ Publishing institution 
+
+ WHO
+
+ Data copyright and licensing 
+
+ Copyright 
+ Attribution 4.0 International (CC BY 4.0) 
+
+ License 
+ The World Health Organization (“WHO”) encourages public access and use of the data that it collects and publishes on its web site data.who.int. The data are organized in datasets and made available in machine-readable format (“Datasets”). 
+ The Datasets have been compiled from data provided by WHO’s Member States under the WHO policy on the use and sharing of data collected by WHO in Member States outside the context of public health emergencies.   
+ Use of the data derived from the Datasets, which may appear in formats such as tables and charts, is also subject to these Terms and Conditions. Datasets may include data describing the Dataset called “Metadata”. If any datasets are credited 
+ to a source other than WHO, then those materials are not covered by these Terms and Conditions, and permission should be sought from the source provided. You are responsible for determining if this is the case, and if so, you are responsible for obtaining 
+ any necessary permission from the sources indicated. The risk of claims resulting from infringement of any third-party-owned component in the materials rests solely with you. 
+ You may use our application programming interfaces (“APIs”) to facilitate access to the Datasets, whether through a separate web site or through another type of software application. By using the Datasets or any presentations of data derived 
+ from them, or by using our APIs in connection with the Datasets, you agree to be bound by these Terms and Conditions, as may be amended from time to time by WHO at its sole discretion. 
+ Unless specifically indicated otherwise, these Datasets are provided to you under a Creative Commons Attribution 4.0 International License (CC BY 4.0), with the additional terms below.  The basic terms applicable to the CC BY 4.0 license may be accessed here. 
+ By downloading or using the Datasets, you agree to comply with the terms of the CC BY 4.0 license, as well as the following mandatory and binding addition: 
+ Any dispute relating to the interpretation or application of this license shall, unless amicably settled, be subject to conciliation. In the event of failure of the latter, the dispute shall be settled by arbitration. The arbitration shall be conducted 
+ in accordance with the modalities to be agreed upon by the parties or, in the absence of agreement, with the UNCITRAL Arbitration Rules. The parties shall accept the arbitral award as final. 
+
+ Permission type 
+ Publicly 
+
+ Prohibited uses 
+
+ You shall not attempt to de-anonymise the Datasets or use the Datasets in a manner that falsifies or misrepresents their content.
+
+ You shall not, in connection with your use of the Datasets published on data.who.int, state or imply that WHO endorses, or is affiliated with, you, or that WHO endorses your use of data.who.int, or any content, output, or analysis resulting from or related 
+ to the data.who.int, or any entity, organization, company, product or services.
+
+ Citation 
+
+ World Health Organization 2026 data.who.int, Road traffic mortality rate (per 100 000 population) [Indicator]. https://data.who.int/indicators/i/B9D9E6A/D6176E2 (Accessed on 24 November 2026) 
+
+ Disclaimers 
+
+ WHO reserves the right at any time and from time to time to modify or discontinue, temporarily or permanently, the Datasets, or any means of accessing or utilizing the Datasets with or without prior notice to you.
+
+ Maps
+ The designations employed and the presentation of the material in this publication do not imply the expression of any opinion whatsoever on the part of WHO concerning the legal status of any country, territory, city or area or of its authorities, 
+ or concerning the delimitation of its frontiers or boundaries. Dotted and dashed lines on maps represent approximate border lines for which there may not yet be full agreement.  
+
+ All references to Kosovo should be understood to be in the context of the United Nations Security Council resolution 1244 (1999).  
+
+ A dispute exists between the Governments of Argentina and the United Kingdom of Great Britain and Northern Ireland concerning sovereignty over the Falkland Islands (Malvinas).
+
+ The mention of specific companies or of certain manufacturers’ products does not imply that they are endorsed or recommended by WHO in preference to others of a similar nature that are not mentioned. Errors and omissions excepted, the names of proprietary 
+ products are distinguished by initial capital letters.
+
+ All reasonable precautions have been taken by WHO to verify the accuracy of the Datasets. However, the Datasets are being provided without warranty of any kind, either expressed or implied. You will be solely responsible for your use of the Datasets. 
+ In no event shall WHO be liable for any damages arising from such use. 
+
+ For full disclaimers, terms of use and your indemnification of WHO, please visit Terms and conditions .
+
+ About the data 
+
+ Data type 
+ Float 
+
+ Unit of measure 
+ Number of road traffic deaths per 100 000 population 
+
+ Value display label 
+ deaths per 100 000 
+
+ Short value display label 
+ deaths per 100k 
+
+ Subject of measure 
+ MORTALITY 
+
+ Subject of measure sentiment 
+
+ Negative 
+
+ Measure context 
+ PD50 
+
+ Preferred semantic value type 
+ Rate per 100000 
+
+ Confidence intervals 
+
+Yes 
+
+ Provenance 
+
+ Official Estimate
+
+ First available data 
+ 31 December 1999 
+
+ Most recent available data 
+ 31 December 2018 
+
+ Data completeness 
+
+Complete data 
+
+ Temporal coverage 
+
+1999 - 2018 
+
+ Periodicity 
+
+ Annual 
+
+ Spatial coverage 
+ World 
+
+ Granularity 
+ National 
+
+ Number of countries, areas and territories 
+ 183 
+
+ Geographic entities and groups 
+
+Afghanistan, Albania, Algeria, Angola, Antigua and Barbuda, Argentina, Armenia, Australia, Austria, Azerbaijan, Bahamas, Bahrain, Bangladesh, Barbados, Belarus, Belgium, Belize, Benin, Bhutan, Bolivia (Plurinational State of), Bosnia and Herzegovina, Botswana, Brazil, Brunei Darussalam, Bulgaria, Burkina Faso, Burundi, Cabo Verde, Cambodia, Cameroon, Canada, Central African Republic, Chad, Chile, China, Colombia, Comoros, Congo, Costa Rica, Côte d'Ivoire, Croatia, Cuba, Cyprus, Czechia, Democratic People's Republic of Korea, Democratic Republic of the Congo, Denmark, Djibouti, Dominican Republic, Ecuador, Egypt, El Salvador, Equatorial Guinea, Eritrea, Estonia, Eswatini, Ethiopia, Fiji, Finland, France, Gabon, Gambia, Georgia, Germany, Ghana, Greece, Grenada, Guatemala, Guinea, Guinea-Bissau, Guyana, Haiti, Honduras, Hungary, Iceland, India, Indonesia, Iran (Islamic Republic of), Iraq, Ireland, Israel, Italy, Jamaica, Japan, Jordan, Kazakhstan, Kenya, Kiribati, Kuwait, Kyrgyzstan, Lao People's Democratic Republic, Latvia, Lebanon, Lesotho, Liberia, Libya, Lithuania, Luxembourg, Madagascar, Malawi, Malaysia, Maldives, Mali, Malta, Mauritania, Mauritius, Mexico, Micronesia (Federated States of), Mongolia, Montenegro, Morocco, Mozambique, Myanmar, Namibia, Nepal, Netherlands (the), New Zealand, Nicaragua, Niger, Nigeria, North Macedonia, Norway, Oman, Pakistan, Panama, Papua New Guinea, Paraguay, Peru, Philippines, Poland, Portugal, Qatar, Republic of Korea, Republic of Moldova, Romania, Russian Federation, Rwanda, Saint Lucia, Saint Vincent and the Grenadines, Samoa, Sao Tome and Principe, Saudi Arabia, Senegal, Serbia, Seychelles, Sierra Leone, Singapore, Slovakia, Slovenia, Solomon Islands, Somalia, South Africa, South Sudan, Spain, Sri Lanka, Sudan, Suriname, Sweden, Switzerland, Syrian Arab Republic, Tajikistan, Thailand, Timor-Leste, Togo, Tonga, Trinidad and Tobago, Tunisia, Türkiye, Turkmenistan, Uganda, Ukraine, United Arab Emirates, United Kingdom of Great Britain and Northern Ireland, United Republic of Tanzania, United States of America, Uruguay, Uzbekistan, Vanuatu, Venezuela (Bolivarian Republic of), Viet Nam, Yemen, Zambia, Zimbabwe 
+
+ Time intervals 
+ 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019 
+
+ Methodology 
+
+ Numerator 
+ Estimated number of deaths due to road traffic crashes. 
+Absolute figure indicating the number of people who die as a result of a road traffic crash. 
+
+ Denominator 
+ Population (number of people by country) 
+
+ Denominator source 
+ Data from the United Nations / Department of Economic and Social Affairs/ Population division 
+
+ Method of estimation aggregates 
+ Country estimates of number of deaths by cause are summed to obtain regional and global aggregates. 
+
+ Process of validation 
+ The number of deaths due to road injury were country consulted with country designated focal points (usually at the Ministry of Health or National Statistics Office) as part of the full set of causes of death prior to the release. 
+
+ Rationale 
+ Road traffic injuries remain an important public health problem, particularly for low-income and middle-income countries. 
+
+ Denominator 
+ There are no vital registration data for all countries to make comparison against the data received on the survey. Also we cannot collect road traffic data every year using this methodology outlined in the Global status report. 
+
+ Institutional mandate 
+ According to Article 64 of its constitution, WHO is mandated to request each Member State to provide statistics on mortality. Furthermore, the WHO Nomenclature Regulations of 1967 affirms the importance of compiling and publishing statistics of mortality and morbidity in comparable form. Member States started to report mortality data to WHO since the early fifties and this reporting activity is continuing until today. 
+
+ Data sources 
+
+ Data collection process 
+ The methodology involved collecting data from a number of different sectors and stakeholders in each country is as follows. National Data Coordinators (NDCs), who were nominated by their governments, were trained in the project methodology. As representatives of their ministries, they were required to identify up to eight other road safety experts within their country from different sectors (e.g. health, police, transport, nongovernmental organizations and/or academia) and to facilitate a consensus meeting of these respondents. While each expert responded to the questionnaire based on their expertise, the consensus meeting facilitated by NDCs allowed for discussion of all responses, and the group used this discussion to agree on one final set of information that best represented their country’s situation at the time (up to 2014, using the most recent data available). This was then submitted to the World Health Organization (WHO). More details are in the Global Status Report on Road Safety 2018 and the WHO methods and data sources for global causes of death, 2000–2019. 
+
+ Preferred data sources 
+ For the road traffic deaths we have two sources of data. Data from Global Status Report on Road Safety survey and Vital registration or certificate deaths data that WHO receive every year from member states (ministries of health). 
+
+ Expected frequency of data collection 
+ WHO annually requests tabulated death registration data (including all causes of death) from Member States. Countries may submit annual cause-of-death statistics to WHO on an ongoing basis. 
+
+ Data providers 
+ The road traffic deaths data were provided nationally by mainly three ministries, namely, ministry of health, ministry of interior and ministry of transport. 
+
+ Data compilers 
+ WHO is the organization responsible for compilation and reporting on this indicator at the global level. 
+
+ Copyright and Licensing 
+
+ Copyright 
+ Attribution 4.0 International (CC BY 4.0) 
+
+ License 
+ The World Health Organization (“WHO”) encourages public access and use of the data that it collects and publishes on its web site data.who.int. The data are organized in datasets and made available in machine-readable format (“Datasets”). 
+ The Datasets have been compiled from data provided by WHO’s Member States under the WHO policy on the use and sharing of data collected by WHO in Member States outside the context of public health emergencies.   
+ Use of the data derived from the Datasets, which may appear in formats such as tables and charts, is also subject to these Terms and Conditions. Datasets may include data describing the Dataset called “Metadata”. If any datasets are credited 
+ to a source other than WHO, then those materials are not covered by these Terms and Conditions, and permission should be sought from the source provided. You are responsible for determining if this is the case, and if so, you are responsible for obtaining 
+ any necessary permission from the sources indicated. The risk of claims resulting from infringement of any third-party-owned component in the materials rests solely with you. 
+ You may use our application programming interfaces (“APIs”) to facilitate access to the Datasets, whether through a separate web site or through another type of software application. By using the Datasets or any presentations of data derived 
+ from them, or by using our APIs in connection with the Datasets, you agree to be bound by these Terms and Conditions, as may be amended from time to time by WHO at its sole discretion. 
+ Unless specifically indicated otherwise, these Datasets are provided to you under a Creative Commons Attribution 4.0 International License (CC BY 4.0), with the additional terms below.  The basic terms applicable to the CC BY 4.0 license may be accessed here. 
+ By downloading or using the Datasets, you agree to comply with the terms of the CC BY 4.0 license, as well as the following mandatory and binding addition: 
+ Any dispute relating to the interpretation or application of this license shall, unless amicably settled, be subject to conciliation. In the event of failure of the latter, the dispute shall be settled by arbitration. The arbitration shall be conducted 
+ in accordance with the modalities to be agreed upon by the parties or, in the absence of agreement, with the UNCITRAL Arbitration Rules. The parties shall accept the arbitral award as final. 
+
+ Permission type 
+ Publicly 
+
+ Prohibited uses 
+
+ You shall not attempt to de-anonymise the Datasets or use the Datasets in a manner that falsifies or misrepresents their content.
+
+ You shall not, in connection with your use of the Datasets published on data.who.int, state or imply that WHO endorses, or is affiliated with, you, or that WHO endorses your use of data.who.int, or any content, output, or analysis resulting from or related 
+ to the data.who.int, or any entity, organization, company, product or services.
+
+ Citation 
+
+ World Health Organization 2026 data.who.int, Road traffic mortality rate (per 100 000 population) [Indicator]. https://data.who.int/indicators/i/B9D9E6A/D6176E2 (Accessed on 24 November 2026) 
+
+ Disclaimer 
+
+ WHO reserves the right at any time and from time to time to modify or discontinue, temporarily or permanently, the Datasets, or any means of accessing or utilizing the Datasets with or without prior notice to you.
+
+ Maps
+ The designations employed and the presentation of the material in this publication do not imply the expression of any opinion whatsoever on the part of WHO concerning the legal status of any country, territory, city or area or of its authorities, 
+ or concerning the delimitation of its frontiers or boundaries. Dotted and dashed lines on maps represent approximate border lines for which there may not yet be full agreement.  
+
+ All references to Kosovo should be understood to be in the context of the United Nations Security Council resolution 1244 (1999).  
+
+ A dispute exists between the Governments of Argentina and the United Kingdom of Great Britain and Northern Ireland concerning sovereignty over the Falkland Islands (Malvinas).
+
+ The mention of specific companies or of certain manufacturers’ products does not imply that they are endorsed or recommended by WHO in preference to others of a similar nature that are not mentioned. Errors and omissions excepted, the names of proprietary 
+ products are distinguished by initial capital letters.
+
+ All reasonable precautions have been taken by WHO to verify the accuracy of the Datasets. However, the Datasets are being provided without warranty of any kind, either expressed or implied. You will be solely responsible for your use of the Datasets. 
+ In no event shall WHO be liable for any damages arising from such use. 
+
+ For full disclaimers, terms of use and your indemnification of WHO, please visit Terms and conditions .
+
+ Datadot
+
+ Home 
+
+ Indicators 
+
+ Countries 
+
+ About 
+
+ More data from WHO
+
+ who.int/data 
+
+ Global Health Estimates 
+
+ Health Inequality Monitor 
+
+ COVID-19 dashboard 
+
+ Learn more
+
+ WHO data principles 
+
+ WHO data policy 
+
+ Terms and conditions 
+
+ Language translations 
+
+ Datadot 
+
+ Home 
+
+ Indicators 
+
+ Countries 
+
+ About 
+
+ More data from WHO 
+
+ who.int/data 
+
+ Global Health Estimates 
+
+ Health Inequality Monitor 
+
+ COVID-19 dashboard 
+
+ Learn more 
+
+ WHO data principles 
+
+ WHO data policy 
+
+ Terms and conditions 
+
+ Language translations 
+
+ Privacy legal notice 
+
+ ©2026 WHO
