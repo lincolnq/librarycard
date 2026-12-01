@@ -42,8 +42,8 @@ access:
   notes: >-
     API documentation: https://www.who.int/data/gho/info/gho-odata-api. Indicator definitions: the GHO Indicator and
     Measurement Registry (https://www.who.int/data/gho/indicator-metadata-registry). WHO's newer portal data.who.int
-    publishes a subset of indicators (headline/World Health Statistics) under CC BY 4.0 as CSV downloads; it is not this
-    entry (see the license evidence NOTES.md).
+    publishes a subset of indicators as CSV downloads under CC BY 4.0 plus additional WHO terms (including deletion on
+    request); it is not this entry (see the license evidence NOTES.md).
 update:
   cadence: continuous
   expected_lag: Indicator-specific; most WHO estimates are updated yearly (World Health Statistics each May), with data 1-3 years old.
@@ -94,7 +94,7 @@ caveats:
   - Dim1-Dim3 meanings differ by indicator (read Dim1Type etc.). Totals (e.g. SEX_BTSX) and breakdowns sit side by side; filter them to avoid double counting.
   - Value is a formatted string that can embed the uncertainty interval ("60.3 [58-62.7]") or a category label. Use NumericValue, Low and High for numbers.
   - Some indicators are legacy series kept for reference (e.g. MDG-era codes, or superseded by newer estimates under another code). Prefer the indicator WHO currently headlines, and check the IndicatorName.
-  - The same estimates appear on WHO's newer portal data.who.int under different (CC BY 4.0) terms for that portal's datasets. This entry follows the GHO and www.who.int terms; check data.who.int if you need reuse beyond public-health purposes.
+  - The same estimates appear on WHO's newer portal data.who.int, labelled CC BY 4.0 but subject to additional WHO terms that also allow WHO to demand deletion of copies. Check both portals' terms with WHO before reuse beyond public-health purposes.
 related: [data-commons, unicef-data-warehouse]
 status: healthy
 status_reason: Onboarded; contract tests pass.
