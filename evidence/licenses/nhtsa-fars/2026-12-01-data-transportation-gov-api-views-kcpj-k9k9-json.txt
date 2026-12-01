@@ -1,0 +1,498 @@
+URL: https://data.transportation.gov/api/views/kcpj-k9k9.json
+Final-URL: https://data.transportation.gov/api/views/kcpj-k9k9.json
+Retrieved: 2026-12-01T22:29:56+00:00
+HTTP-Status: 200
+Raw-SHA256: 2be0ec3a97e99836c6de7716c751c2c10fd6527463a51b7066129dd36df62085
+Raw-Bytes: 15603
+---
+{
+  "id" : "kcpj-k9k9",
+  "name" : "Fatality Analysis Reporting System ( FARS ) - FTP Raw Data",
+  "assetType" : "href",
+  "averageRating" : 0,
+  "category" : "Automobiles",
+  "createdAt" : 1545090782,
+  "description" : "The program collects data for analysis of traffic safety crashes to identify problems, and evaluate countermeasures leading to reducing injuries and property damage resulting from motor vehicle crashes. The FARS dataset contains descriptions, in standard format, of each fatal crash reported.  To qualify for inclusion, a crash must involve a motor vehicle traveling a traffic-way customarily open to the public and resulting in the death of a person (occupant of a vehicle or a non-motorist) within 30 days of the crash.  Each crash has more than 100 coded data elements that characterize the crash, the vehicles, and the people involved.  The specific data elements may be changed slightly each year to conform to the changing user needs, vehicle characteristics and highway safety emphasis areas.  The type of information that FARS, a major application, processes is therefore motor vehicle crash data.",
+  "diciBackend" : false,
+  "displayType" : "href",
+  "domainCName" : "data.transportation.gov",
+  "downloadCount" : 0,
+  "hideFromCatalog" : false,
+  "hideFromDataJson" : false,
+  "indexUpdatedAt" : 1545092000,
+  "locked" : false,
+  "newBackend" : false,
+  "numberOfComments" : 0,
+  "oid" : 30390478,
+  "provenance" : "official",
+  "publicationAppendEnabled" : false,
+  "publicationDate" : 1545090782,
+  "publicationGroup" : 15784055,
+  "publicationStage" : "published",
+  "rowsUpdatedAt" : 1545090782,
+  "tableId" : 15784055,
+  "totalTimesRated" : 0,
+  "viewCount" : 5496,
+  "viewLastModified" : 1788396368,
+  "viewType" : "href",
+  "approvals" : [ {
+    "reviewedAt" : 1545172673,
+    "reviewedAutomatically" : false,
+    "state" : "approved",
+    "submissionId" : 801453,
+    "submissionObject" : "public_audience_request",
+    "submissionOutcome" : "change_audience",
+    "submittedAt" : 1545172673,
+    "targetAudience" : "public",
+    "workflowId" : 568,
+    "reviewer" : {
+      "displayName" : "Deleted User",
+      "flags" : [ "deleted" ]
+    },
+    "submissionDetails" : {
+      "permissionType" : "READ"
+    },
+    "submissionOutcomeApplication" : {
+      "failureCount" : 0,
+      "status" : "success"
+    },
+    "submitter" : {
+      "displayName" : "Deleted User",
+      "flags" : [ "deleted" ]
+    }
+  }, {
+    "message" : "The `strict_permissions` flag must be on to enable internal approvals.",
+    "state" : "unsubmittable",
+    "targetAudience" : "internal",
+    "workflowId" : 5258
+  } ],
+  "clientContext" : {
+    "clientContextVariables" : [ ],
+    "inheritedVariables" : { }
+  },
+  "columns" : [ ],
+  "grants" : [ {
+    "inherited" : false,
+    "type" : "viewer",
+    "flags" : [ "public" ]
+  } ],
+  "metadata" : {
+    "additionalAccessPoints" : [ {
+      "urls" : {
+        "text/plain" : "ftp://ftp.nhtsa.dot.gov/FARS"
+      },
+      "title" : "FTP Raw Data"
+    } ],
+    "custom_fields" : {
+      "Common Core Extensions" : {
+        "categoryDesignation" : "Statistical",
+        "phone" : "202-366-2622",
+        "agencyProgramURL" : "http://www-fars.nhtsa.dot.gov/Main/index.aspx",
+        "analysisUnit" : "Crash  / Vehicle  / driver /person",
+        "agencyDataSeriesURL" : "ftp://ftp.nhtsa.dot.gov/FARS",
+        "collectionInstrument" : "Web application"
+      },
+      "Common Core" : {
+        "Update Frequency" : "R/P1Y",
+        "Unique Identifier" : "25.3"
+      },
+      "Common Core 3" : {
+        "Contact Email" : "NHTSA-Datahub@dot.gov",
+        "Rights" : "public",
+        "Language" : [ "en-US" ],
+        "Geographic Name" : "latitude/longitude",
+        "Described By" : "http://www-fars.nhtsa.dot.gov/Main/index.aspx",
+        "Contact Name" : "NHTSA-Datahub",
+        "Temporal Applicability" : "R/1975-01-01/P1Y",
+        "Program Code" : [ "021:000" ],
+        "Theme" : [ "Transportation" ],
+        "Publisher" : "National Highway Traffic Safety Administration",
+        "Bureau Code" : [ "021:18" ]
+      }
+    },
+    "accessPoints" : {
+      "text/plain" : "ftp://ftp.nhtsa.dot.gov/FARS"
+    }
+  },
+  "owner" : {
+    "id" : "ksns-ue6z",
+    "createdAt" : 1713534818,
+    "displayName" : "NHTSA-Data Team",
+    "screenName" : "NHTSA-Data Team",
+    "type" : "team",
+    "members" : [ {
+      "id" : "43rx-qr9d",
+      "createdAt" : 1624887696,
+      "displayName" : "Ibrahim, Abdulaziz (NHTSA)",
+      "screenName" : "Ibrahim, Abdulaziz (NHTSA)",
+      "teamId" : 1597343,
+      "teamRole" : "owner",
+      "type" : "interactive",
+      "flags" : [ "siteMember" ]
+    }, {
+      "id" : "ub79-3ar5",
+      "createdAt" : 1542287539,
+      "displayName" : "Amy Lee",
+      "screenName" : "Amy Lee",
+      "teamId" : 1597343,
+      "teamRole" : "member",
+      "type" : "interactive",
+      "flags" : [ "siteMember" ]
+    }, {
+      "id" : "uatt-a9dr",
+      "createdAt" : 1592484821,
+      "displayName" : "Andy Silletti",
+      "screenName" : "Andy Silletti",
+      "teamId" : 1597343,
+      "teamRole" : "member",
+      "type" : "interactive",
+      "flags" : [ "siteMember" ]
+    }, {
+      "id" : "djrz-ygsy",
+      "createdAt" : 1592485391,
+      "displayName" : "BienvenidoOrtiz",
+      "screenName" : "BienvenidoOrtiz",
+      "teamId" : 1597343,
+      "teamRole" : "member",
+      "type" : "interactive",
+      "flags" : [ "siteMember" ]
+    }, {
+      "id" : "jk3f-enp5",
+      "createdAt" : 1665598302,
+      "displayName" : "Gobel, Brandon (NHTSA)",
+      "screenName" : "Gobel, Brandon (NHTSA)",
+      "teamId" : 1597343,
+      "teamRole" : "member",
+      "type" : "interactive",
+      "flags" : [ "siteMember" ]
+    }, {
+      "id" : "pp9d-thz4",
+      "createdAt" : 1507727169,
+      "displayName" : "Gary Lesser",
+      "screenName" : "Gary Lesser",
+      "teamId" : 1597343,
+      "teamRole" : "member",
+      "type" : "interactive",
+      "flags" : [ "siteMember" ]
+    }, {
+      "id" : "qexf-wu67",
+      "createdAt" : 1595421136,
+      "displayName" : "Gopal Rajanala",
+      "screenName" : "Gopal Rajanala",
+      "teamId" : 1597343,
+      "teamRole" : "owner",
+      "type" : "interactive",
+      "flags" : [ "siteMember" ]
+    }, {
+      "id" : "5was-yujz",
+      "createdAt" : 1524580356,
+      "displayName" : "Greg Radja",
+      "screenName" : "Greg Radja",
+      "teamId" : 1597343,
+      "teamRole" : "member",
+      "type" : "interactive",
+      "flags" : [ "siteMember" ]
+    }, {
+      "id" : "we8j-d2cc",
+      "createdAt" : 1642786573,
+      "displayName" : "Jeff Goodboy",
+      "screenName" : "Jeff Goodboy",
+      "teamId" : 1597343,
+      "teamRole" : "member",
+      "type" : "interactive",
+      "flags" : [ "siteMember" ]
+    }, {
+      "id" : "t5xm-r8th",
+      "createdAt" : 1723661578,
+      "displayName" : "Jingfei Wu",
+      "screenName" : "Jingfei Wu",
+      "teamId" : 1597343,
+      "teamRole" : "member",
+      "type" : "interactive",
+      "flags" : [ "siteMember" ]
+    }, {
+      "id" : "hsdh-2yqf",
+      "createdAt" : 1663878138,
+      "displayName" : "Padela, Joyce (NHTSA)",
+      "screenName" : "Padela, Joyce (NHTSA)",
+      "teamId" : 1597343,
+      "teamRole" : "owner",
+      "type" : "interactive",
+      "flags" : [ "siteMember" ]
+    }, {
+      "id" : "cpz9-fyh3",
+      "createdAt" : 1542280756,
+      "displayName" : "Lynn Greenbauer",
+      "screenName" : "Lynn Greenbauer",
+      "teamId" : 1597343,
+      "teamRole" : "member",
+      "type" : "interactive",
+      "flags" : [ "siteMember" ]
+    }, {
+      "id" : "qesv-6zxw",
+      "createdAt" : 1709209482,
+      "displayName" : "Vadlamudi, Muralidhar CTR (NHTSA)",
+      "screenName" : "Vadlamudi, Muralidhar CTR (NHTSA)",
+      "teamId" : 1597343,
+      "teamRole" : "member",
+      "type" : "interactive",
+      "flags" : [ "siteMember" ]
+    }, {
+      "id" : "ucsz-3sck",
+      "createdAt" : 1705515193,
+      "displayName" : "Najeeb Rahman",
+      "screenName" : "Najeeb Rahman",
+      "teamId" : 1597343,
+      "teamRole" : "member",
+      "type" : "interactive",
+      "flags" : [ "siteMember" ]
+    }, {
+      "id" : "crku-b7ei",
+      "createdAt" : 1713536729,
+      "displayName" : "NHTSA Datahub",
+      "screenName" : "NHTSA Datahub",
+      "teamId" : 1597343,
+      "teamRole" : "member",
+      "type" : "interactive",
+      "flags" : [ "siteMember" ]
+    }, {
+      "id" : "24es-8ut9",
+      "createdAt" : 1540220021,
+      "displayName" : "Sreeni Angara",
+      "screenName" : "Sreeni Angara",
+      "teamId" : 1597343,
+      "teamRole" : "member",
+      "type" : "interactive",
+      "flags" : [ "siteMember" ]
+    }, {
+      "id" : "u5j6-szdg",
+      "createdAt" : 1708955272,
+      "displayName" : "Midha, Sanjay (NHTSA)",
+      "screenName" : "Midha, Sanjay (NHTSA)",
+      "teamId" : 1597343,
+      "teamRole" : "member",
+      "type" : "interactive",
+      "flags" : [ "siteMember" ]
+    }, {
+      "id" : "yqig-5wmp",
+      "createdAt" : 1767384049,
+      "displayName" : "Shankar Patil",
+      "screenName" : "Shankar Patil",
+      "teamId" : 1597343,
+      "teamRole" : "member",
+      "type" : "interactive",
+      "flags" : [ "siteMember" ]
+    }, {
+      "id" : "dy7g-yzqi",
+      "createdAt" : 1704291695,
+      "displayName" : "Rajendraprasad, Tamilselvan (NHTSA)",
+      "screenName" : "Rajendraprasad, Tamilselvan (NHTSA)",
+      "teamId" : 1597343,
+      "teamRole" : "member",
+      "type" : "interactive",
+      "flags" : [ "siteMember" ]
+    }, {
+      "id" : "pwqs-d269",
+      "createdAt" : 1676473438,
+      "displayName" : "Topka, Tanya (NHTSA)",
+      "screenName" : "Topka, Tanya (NHTSA)",
+      "teamId" : 1597343,
+      "teamRole" : "member",
+      "type" : "interactive",
+      "flags" : [ "siteMember" ]
+    } ]
+  },
+  "query" : { },
+  "rights" : [ "read" ],
+  "tableAuthor" : {
+    "id" : "ksns-ue6z",
+    "createdAt" : 1713534818,
+    "displayName" : "NHTSA-Data Team",
+    "screenName" : "NHTSA-Data Team",
+    "type" : "team",
+    "members" : [ {
+      "id" : "43rx-qr9d",
+      "createdAt" : 1624887696,
+      "displayName" : "Ibrahim, Abdulaziz (NHTSA)",
+      "screenName" : "Ibrahim, Abdulaziz (NHTSA)",
+      "teamId" : 1597343,
+      "teamRole" : "owner",
+      "type" : "interactive",
+      "flags" : [ "siteMember" ]
+    }, {
+      "id" : "ub79-3ar5",
+      "createdAt" : 1542287539,
+      "displayName" : "Amy Lee",
+      "screenName" : "Amy Lee",
+      "teamId" : 1597343,
+      "teamRole" : "member",
+      "type" : "interactive",
+      "flags" : [ "siteMember" ]
+    }, {
+      "id" : "uatt-a9dr",
+      "createdAt" : 1592484821,
+      "displayName" : "Andy Silletti",
+      "screenName" : "Andy Silletti",
+      "teamId" : 1597343,
+      "teamRole" : "member",
+      "type" : "interactive",
+      "flags" : [ "siteMember" ]
+    }, {
+      "id" : "djrz-ygsy",
+      "createdAt" : 1592485391,
+      "displayName" : "BienvenidoOrtiz",
+      "screenName" : "BienvenidoOrtiz",
+      "teamId" : 1597343,
+      "teamRole" : "member",
+      "type" : "interactive",
+      "flags" : [ "siteMember" ]
+    }, {
+      "id" : "jk3f-enp5",
+      "createdAt" : 1665598302,
+      "displayName" : "Gobel, Brandon (NHTSA)",
+      "screenName" : "Gobel, Brandon (NHTSA)",
+      "teamId" : 1597343,
+      "teamRole" : "member",
+      "type" : "interactive",
+      "flags" : [ "siteMember" ]
+    }, {
+      "id" : "pp9d-thz4",
+      "createdAt" : 1507727169,
+      "displayName" : "Gary Lesser",
+      "screenName" : "Gary Lesser",
+      "teamId" : 1597343,
+      "teamRole" : "member",
+      "type" : "interactive",
+      "flags" : [ "siteMember" ]
+    }, {
+      "id" : "qexf-wu67",
+      "createdAt" : 1595421136,
+      "displayName" : "Gopal Rajanala",
+      "screenName" : "Gopal Rajanala",
+      "teamId" : 1597343,
+      "teamRole" : "owner",
+      "type" : "interactive",
+      "flags" : [ "siteMember" ]
+    }, {
+      "id" : "5was-yujz",
+      "createdAt" : 1524580356,
+      "displayName" : "Greg Radja",
+      "screenName" : "Greg Radja",
+      "teamId" : 1597343,
+      "teamRole" : "member",
+      "type" : "interactive",
+      "flags" : [ "siteMember" ]
+    }, {
+      "id" : "we8j-d2cc",
+      "createdAt" : 1642786573,
+      "displayName" : "Jeff Goodboy",
+      "screenName" : "Jeff Goodboy",
+      "teamId" : 1597343,
+      "teamRole" : "member",
+      "type" : "interactive",
+      "flags" : [ "siteMember" ]
+    }, {
+      "id" : "t5xm-r8th",
+      "createdAt" : 1723661578,
+      "displayName" : "Jingfei Wu",
+      "screenName" : "Jingfei Wu",
+      "teamId" : 1597343,
+      "teamRole" : "member",
+      "type" : "interactive",
+      "flags" : [ "siteMember" ]
+    }, {
+      "id" : "hsdh-2yqf",
+      "createdAt" : 1663878138,
+      "displayName" : "Padela, Joyce (NHTSA)",
+      "screenName" : "Padela, Joyce (NHTSA)",
+      "teamId" : 1597343,
+      "teamRole" : "owner",
+      "type" : "interactive",
+      "flags" : [ "siteMember" ]
+    }, {
+      "id" : "cpz9-fyh3",
+      "createdAt" : 1542280756,
+      "displayName" : "Lynn Greenbauer",
+      "screenName" : "Lynn Greenbauer",
+      "teamId" : 1597343,
+      "teamRole" : "member",
+      "type" : "interactive",
+      "flags" : [ "siteMember" ]
+    }, {
+      "id" : "qesv-6zxw",
+      "createdAt" : 1709209482,
+      "displayName" : "Vadlamudi, Muralidhar CTR (NHTSA)",
+      "screenName" : "Vadlamudi, Muralidhar CTR (NHTSA)",
+      "teamId" : 1597343,
+      "teamRole" : "member",
+      "type" : "interactive",
+      "flags" : [ "siteMember" ]
+    }, {
+      "id" : "ucsz-3sck",
+      "createdAt" : 1705515193,
+      "displayName" : "Najeeb Rahman",
+      "screenName" : "Najeeb Rahman",
+      "teamId" : 1597343,
+      "teamRole" : "member",
+      "type" : "interactive",
+      "flags" : [ "siteMember" ]
+    }, {
+      "id" : "crku-b7ei",
+      "createdAt" : 1713536729,
+      "displayName" : "NHTSA Datahub",
+      "screenName" : "NHTSA Datahub",
+      "teamId" : 1597343,
+      "teamRole" : "member",
+      "type" : "interactive",
+      "flags" : [ "siteMember" ]
+    }, {
+      "id" : "24es-8ut9",
+      "createdAt" : 1540220021,
+      "displayName" : "Sreeni Angara",
+      "screenName" : "Sreeni Angara",
+      "teamId" : 1597343,
+      "teamRole" : "member",
+      "type" : "interactive",
+      "flags" : [ "siteMember" ]
+    }, {
+      "id" : "u5j6-szdg",
+      "createdAt" : 1708955272,
+      "displayName" : "Midha, Sanjay (NHTSA)",
+      "screenName" : "Midha, Sanjay (NHTSA)",
+      "teamId" : 1597343,
+      "teamRole" : "member",
+      "type" : "interactive",
+      "flags" : [ "siteMember" ]
+    }, {
+      "id" : "yqig-5wmp",
+      "createdAt" : 1767384049,
+      "displayName" : "Shankar Patil",
+      "screenName" : "Shankar Patil",
+      "teamId" : 1597343,
+      "teamRole" : "member",
+      "type" : "interactive",
+      "flags" : [ "siteMember" ]
+    }, {
+      "id" : "dy7g-yzqi",
+      "createdAt" : 1704291695,
+      "displayName" : "Rajendraprasad, Tamilselvan (NHTSA)",
+      "screenName" : "Rajendraprasad, Tamilselvan (NHTSA)",
+      "teamId" : 1597343,
+      "teamRole" : "member",
+      "type" : "interactive",
+      "flags" : [ "siteMember" ]
+    }, {
+      "id" : "pwqs-d269",
+      "createdAt" : 1676473438,
+      "displayName" : "Topka, Tanya (NHTSA)",
+      "screenName" : "Topka, Tanya (NHTSA)",
+      "teamId" : 1597343,
+      "teamRole" : "member",
+      "type" : "interactive",
+      "flags" : [ "siteMember" ]
+    } ]
+  },
+  "tags" : [ "crash", "death", "fars", "fatal", "fatal vehicle crashes", "fatality analysis  traffic safety", "injury", "vehicle" ],
+  "flags" : [ "default", "federated", "internalToPublicFederatedView" ]
+}
+

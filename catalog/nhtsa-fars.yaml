@@ -1,0 +1,218 @@
+schema_version: 1
+id: nhtsa-fars
+name: "Fatality Analysis Reporting System (FARS): fatal motor-vehicle crashes, vehicles and persons"
+publisher:
+  name: National Highway Traffic Safety Administration (NHTSA), National Center for Statistics and Analysis
+  url: https://www.nhtsa.gov
+  type: us_federal
+homepage: https://www.nhtsa.gov/research-data/fatality-analysis-reporting-system-fars
+description: >-
+  A census of every motor-vehicle crash on a US public road in which someone died within 30 days (about 35,000-40,000
+  crashes a year), compiled by NHTSA from police crash reports, death certificates and other state records coded by
+  FARS analysts in every state. Three linked record-level tables: accident (one row per crash, with location, time,
+  road, weather and death count), person (everyone involved, killed or not, with person type such as pedestrian or
+  bicyclist, injury severity, age, sex, restraint and alcohol results) and vehicle (one row per motor vehicle, with
+  body type, speeding and driver fields), for data years 2010-2024, plus a small librarycard-computed table of deaths by
+  state, year and person type for "pedestrian/cyclist deaths by state by year". Data Commons has no FARS data; this adds
+  the crash-, vehicle- and person-level records themselves.
+domains: [transportation, health]
+tags: [fars, nhtsa, traffic-fatalities, traffic-deaths, road-deaths, fatal-crashes, car-crashes, motor-vehicle-crashes,
+       pedestrian-deaths, pedestrian-fatalities, bicyclist-deaths, cyclist-fatalities, bike-deaths, vision-zero,
+       road-safety, traffic-safety, drunk-driving, alcohol-impaired, seat-belts, helmet-use, speeding, crash-data,
+       vulnerable-road-users, highway-safety]
+coverage:
+  geography: United States — 50 states and DC (crash location; Puerto Rico is published separately and not included)
+  countries: [US]
+  geographic_granularity: [state, county, event, person]
+  time_range:
+    start: "2010"
+    end: "2024"
+    notes: >-
+      Data years 2010-2024 (the mirror takes every national file from MIRROR_START_YEAR = 2010 to the newest in NHTSA's
+      bucket). 2010-2023 are NHTSA's final files; 2024 is the Annual Report File (ARF, first release, 2026-04-01),
+      which NHTSA replaces with a final file about a year later. FARS itself goes back to 1975 (older years are at the
+      same URL pattern but not mirrored). Crashes are dated by crash date; a death up to 30 days later counts in the
+      crash's year.
+  temporal_granularity: annual
+  unit_of_observation: >-
+    Table accident: one fatal crash (key year + ST_CASE). Table person: one person involved in a fatal crash, killed
+    or not (key year + ST_CASE + VEH_NO + PER_NO; VEH_NO 0 for pedestrians and other non-motorists). Table vehicle: one
+    motor vehicle in transport (year + ST_CASE + VEH_NO). Table derived_fatalities_state_year_ptype: one state, year
+    and person type, with the number of persons killed.
+access:
+  method: bulk_download
+  endpoints:
+    - url: https://static.nhtsa.gov/nhtsa/downloads/FARS/{year}/National/FARS{year}NationalCSV.zip
+      description: >-
+        NHTSA's yearly national CSV zip (14 MB for 2010 to 35 MB for 2021; 20-34 CSVs). The adapter reads the
+        accident, person and vehicle members (path and case vary by year; matched by basename).
+    - url: https://static.nhtsa.gov/?prefix=nhtsa/downloads/FARS/20
+      description: >-
+        Public S3 listing of NHTSA's FARS bucket (production.static.nhtsa.dot.gov); the adapter takes the available
+        years from it (keys FARS/<year>/National/FARS<year>NationalCSV.zip). Also the change-detection target.
+    - url: https://static.nhtsa.gov/nhtsa/downloads/FARS/{year}/FARS{year} Release Notes.txt
+      description: >-
+        Release notes for the newest year, read to tell an Annual Report File ("first release of the 2024 FARS annual
+        file") from a final file ("first release of the 2023 FARS final file").
+  formats: [csv, zip]
+  rate_limits: None published.
+  auth: none
+  notes: >-
+    Mirror scope: tables accident, person and vehicle for every data year from 2010 to the newest published (2024 as of
+    2026-12-01), partitioned by table, year and state (one partition is one table-year-state, e.g. person 2022 CA is
+    10,636 rows and 1.6 MB compressed; the largest, vehicle 2022 CA, 1.1 MB per chunk), plus
+    derived_fatalities_state_year_ptype (8,160 rows) in one partition. Dry run 2026-12-01: 2,548,919 rows, 2,355
+    partitions, 350 MB compressed, 7.6 minutes to ingest. Other FARS files (pbtype, cevent, drugs, distract, race, vPIC decodes, the
+    auxiliary ACC_AUX/PER_AUX/VEH_AUX files, multiple-imputation BAC files MIPER/MIACC, Puerto Rico) are not mirrored;
+    get them from NHTSA. To widen the years, lower MIRROR_START_YEAR in src/odc/adapters/nhtsa_fars.py (check older
+    layouts first). Documentation: FARS Analytical User's Manual 1975-2024,
+    https://crashstats.nhtsa.dot.gov/Api/Public/ViewPublication/813794 (coding of every variable by year). NHTSA's
+    www.nhtsa.gov pages answer scripts with HTTP 403 (Akamai); the data bucket does not.
+update:
+  cadence: annual
+  expected_lag: >-
+    The Annual Report File for data year Y is published about 15 months after the year ends (spring of Y+2; 2024 ARF on
+    2026-04-01) and replaced by the final file a year later (2023 final on 2026-04-01). NHTSA also re-releases older
+    years with corrections (2021 on 2026-06-24, 2022 on 2026-04-01).
+change_detection:
+  method: regex
+  url: https://static.nhtsa.gov/?prefix=nhtsa/downloads/FARS/20
+  pattern: '<Key>(nhtsa/downloads/FARS/20\d\d/National/FARS20\d\dNationalCSV\.zip</Key><LastModified>[^<]+)</LastModified>'
+  poll_interval_days: 7
+  notes: >-
+    The bucket listing's key and LastModified for every national CSV zip. It moves when NHTSA publishes a new year's
+    ARF, replaces an ARF with the final file, or re-releases a corrected year (all of which change data we serve), and
+    not otherwise (the listing has no rotating content).
+license:
+  name: Public domain (U.S. Government Work, 17 U.S.C. 105)
+  spdx: null
+  url: https://data.transportation.gov/d/kcpj-k9k9
+  redistribution: allowed
+  commercial_use: "yes"
+  attribution: >-
+    National Highway Traffic Safety Administration (NHTSA), Fatality Analysis Reporting System (FARS), national data
+    files (final files 2010-2023; 2024 Annual Report File). Table derived_fatalities_state_year_ptype is computed by
+    librarycard from those files and is not an official NHTSA statistic.
+  evidence: evidence/licenses/nhtsa-fars/
+  checked_at: "2026-12-01"
+  notes: >-
+    POLICY §Licensing rule 9: produced and published by NHTSA (DOT bureau 021:18); DOT's data.json and Socrata records
+    for FARS carry no license field and no conditions ("Rights": "public"). No third-party content (vPIC decodes are
+    NHTSA's own). NHTSA's site-level policy page was unreachable (HTTP 403 to scripts). See NOTES.md.
+key_variables:
+  - name: table
+    label: Table
+    definition: >-
+      accident, person, vehicle (NHTSA's records) or derived_fatalities_state_year_ptype (librarycard's counts). Mirror
+      partition key; required.
+  - name: year
+    label: Data year
+    definition: FARS data year (crash year), added by librarycard from the file's year. Mirror partition key.
+  - name: state
+    label: State (postal)
+    definition: >-
+      Postal code of the crash state, added by librarycard from NHTSA's STATE (FIPS) code. Mirror partition key; also
+      accepts names and FIPS codes.
+  - name: ST_CASE
+    label: Crash id
+    definition: >-
+      NHTSA's consecutive case number, unique within a data year (first one or two digits are the state FIPS code).
+      Join accident, person and vehicle on year + ST_CASE (and VEH_NO for vehicle-person).
+  - name: FATALS
+    label: Deaths in the crash
+    unit: persons
+    definition: Accident table. Number of persons who died within 30 days of the crash.
+  - name: PER_TYP
+    label: Person type
+    definition: >-
+      Person table and derived table. NHTSA code: 1 driver, 2 passenger of a motor vehicle in transport, 3 occupant of
+      a parked/not-in-transport vehicle, 4 occupant of a non-motor-vehicle transport device, 5 pedestrian, 6 bicyclist,
+      7 other cyclist/pedalcyclist, 8 person on a personal conveyance (2020-2021: split into 11 motorized, 12
+      non-motorized, 13 unknown), 9 unknown occupant type, 10 person in/on a building, 19 unknown non-motorist type.
+      PER_TYPNAME holds NHTSA's label (2015+).
+  - name: INJ_SEV
+    label: Injury severity
+    definition: >-
+      Person table. KABCO scale: 4 fatal injury (K), 3 suspected serious (A), 2 suspected minor (B), 1 possible (C),
+      0 no apparent injury (O), 5 injured severity unknown, 6 died prior to crash, 9 unknown/not reported (8 also
+      occurs in 2010-2014; see the manual). Persons killed = INJ_SEV 4.
+  - name: fatalities
+    label: Persons killed (derived)
+    unit: persons
+    definition: >-
+      derived_fatalities_state_year_ptype only: count of person-table rows with INJ_SEV = 4 for that year, state and
+      PER_TYP, computed by librarycard. 0 rows are included for every state and every PER_TYP that occurs that year.
+  - name: AGE
+    label: Age
+    unit: years
+    definition: Person table. Age in years; 998 not reported, 999 unknown (kept as codes, not null).
+  - name: LATITUDE
+    label: Crash latitude
+    unit: degrees
+    definition: >-
+      Accident table (with LONGITUD). Decimal degrees; 77.7777 not reported, 88.8888 not available, 99.9999 unknown
+      (codes kept as published).
+caveats:
+  - >-
+    Tables and the derived counts: `table` is required. accident, person and vehicle are NHTSA's records as published.
+    derived_fatalities_state_year_ptype is computed by librarycard from NHTSA's FARS person file and is not an official
+    NHTSA statistic: for each data year, state (crash state) and PER_TYP it counts person rows with INJ_SEV = 4 (fatal
+    injury), with no other filters, weighting or imputation, and includes 0 rows for every state and every PER_TYP
+    code present that year. It reconciles exactly with the person table (and the national totals with the sum of
+    accident FATALS). NHTSA's own state tables (Traffic Safety Facts fact sheets, the FARS Encyclopedia) are published
+    only as PDFs and web-app tables, so we built this instead; cite NHTSA FARS as the data and librarycard for the
+    counts. Example: pedestrian deaths by state 2010-2024 = table derived_fatalities_state_year_ptype, PER_TYP 5
+    (765 rows, one fetch); bicyclists PER_TYP 6.
+  - >-
+    Final vs Annual Report File: 2010-2023 rows are NHTSA's final files; data year 2024 is the Annual Report File (ARF,
+    released 2026-04-01). The final file, about a year later, adds late-reported deaths and corrections, typically
+    changing the national count by up to a few hundred deaths (2022 final file as served here: 42,721). The
+    derived table's file_status column says which file each year comes from; check provenance before comparing years.
+    NHTSA also re-releases older years with corrections at the same URL (2021 on 2026-06-24), and the mirror follows.
+  - >-
+    Codes, not labels, before 2015: every coded column holds NHTSA's numeric codes. The *NAME label columns (e.g.
+    PER_TYPNAME, HARM_EVNAME, STATENAME) are NHTSA's own labels and exist only from data year 2015; for 2010-2014 look
+    codes up in the FARS Analytical User's Manual (https://crashstats.nhtsa.dot.gov/Api/Public/ViewPublication/813794).
+    In the derived table PER_TYPNAME for 2010-2014 is filled by librarycard with the 2015 labels (the codes did not
+    change). "Unknown", "not reported" and "not applicable" are codes (e.g. AGE 998/999, HOUR 99, LATITUDE 77.7777/
+    88.8888/99.9999, TRAV_SP 998/999), not nulls: exclude them before averaging. Empty fields are null.
+  - >-
+    Coding changes across years: columns come and go and codes are redefined (the Analytical User's Manual lists each
+    change). Notable ones: PER_TYP 8 "personal conveyance" was split into 11/12/13 for 2020-2021 only, and 7 was
+    relabelled "Other Pedalcyclist"; RACE moved from the person table to a separate race file (not mirrored) in 2019;
+    WEATHER1/WEATHER2 and the crash-level CF1-CF3 factors left the accident table in 2020 (crashrf/driverrf files,
+    not mirrored); 2010-2012 person and vehicle files carry VIN-decode columns (VINA_MOD, VIN_BT, ...) that later moved
+    to the vPIC decode files; the person table's striking-vehicle field is N_MOT_NO in 2010-2014 and STR_VEH from
+    2015; MAKE/MAK_MOD and BODY_TYP code lists are revised periodically. Check a column exists in every year you
+    compare.
+  - >-
+    Pedestrians and cyclists: they are in the person table only (VEH_NO 0; PER_TYP 5, 6, 7 and personal-conveyance
+    codes), with no vehicle row; STR_VEH (N_MOT_NO before 2015) says which vehicle struck them. The person table holds everyone involved in a
+    fatal crash, survivors included: always filter INJ_SEV 4 to count deaths. Detailed pedestrian/bicyclist crash
+    typing (PBTYPE) and non-motorist contributing factors (nm* files) are separate FARS files, not mirrored.
+  - >-
+    Scope of FARS: only crashes on public trafficways that kill someone within 30 days, in the 50 states and DC
+    (Puerto Rico is a separate file, not included). Crashes on private property (parking lots, driveways) and deaths
+    after 30 days are excluded, so FARS counts differ from death-certificate (CDC NVSS/WONDER) motor-vehicle deaths,
+    which are by place of residence and include non-traffic deaths. State is where the crash happened.
+  - >-
+    Columns dropped by librarycard: the 12-character partial VIN and its VIN_1-VIN_12 characters, trailer VINs and the
+    driver's ZIP code (vehicle table), and the masked death-certificate number CERT_NO (person, 2010-2014). FARS is
+    de-identified by NHTSA (no names or addresses), but these fields add re-identification risk and little analytic
+    value; get them from NHTSA's files if you need them. Crash latitude/longitude, date and time are kept.
+  - >-
+    Size and partitions: one partition is one table, year and state (person 2022 California is 10,636 rows). Always
+    filter `table`, `year` and `state`; a nationwide query on a detail table reads 51 partitions per year (person:
+    about 15 MB compressed) and returns at most 5,000 rows per fetch. For national or multi-year totals use the derived table
+    or iterate state by state. Joins (person to accident attributes) must be done by the caller on year + ST_CASE.
+  - >-
+    Alcohol and drug fields: BAC (ALC_RES) is missing for many drivers and NHTSA's own alcohol-impaired estimates use
+    multiple imputation (MIPER/MIACC files, not mirrored); counting persons with a reported positive BAC understates
+    alcohol involvement. DR_DRINK/DRUNK_DR are police-reported or test-based indicators, not NHTSA's imputed figures.
+related: [data-commons]
+status: healthy
+status_reason: Onboarded; contract tests pass.
+status_since: "2026-12-01"
+last_verified: "2026-12-01"
+adapter: nhtsa_fars
+adapter_version: 1.0.0

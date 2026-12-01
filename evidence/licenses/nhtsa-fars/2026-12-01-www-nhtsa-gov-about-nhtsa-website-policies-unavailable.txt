@@ -1,0 +1,13 @@
+URL: https://www.nhtsa.gov/about-nhtsa/website-policies
+Attempted: 2026-12-01T22:29:58+00:00
+Error: HTTP 403 from https://www.nhtsa.gov/about-nhtsa/website-policies: <HTML><HEAD>
+<TITLE>Access Denied</TITLE>
+</HEAD><BODY>
+<H1>Access Denied</H1>
+ 
+You don't have permission to access "http&#58;&#47;&#47;www&#46;nhtsa&#46;gov&#47;about&#45;nhtsa&#47;website&#45;policies" on this server.<P>
+Reference&#32;&#35;18&#46;13192117&#46;1796164199&#46;7420663e
+<P>https&#58;&#47;&#47;errors&#46;edgesuite&#46;net&#47;18&#46;13192117&#46;1796164199&#46;7420663e</P>
+</BODY>
+</HTML>
+
