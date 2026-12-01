@@ -1,0 +1,207 @@
+{
+ "_source_url": "https://data.transportation.gov/data.json",
+ "_retrieved": "2026-12-01T22:30:01+00:00",
+ "_pattern": "^Fatality Analysis Reporting System",
+ "_matches": 4,
+ "_catalog_license_counts": {
+  "null": 969,
+  "https://www.usa.gov/government-works": 576,
+  "http://creativecommons.org/licenses/by-sa/4.0/legalcode": 9,
+  "http://creativecommons.org/licenses/by-sa/3.0/legalcode": 33,
+  "http://creativecommons.org/publicdomain/zero/1.0/legalcode": 10,
+  "http://creativecommons.org/licenses/by-nc-sa/3.0/legalcode": 8,
+  "http://www.usa.gov/publicdomain/label/1.0/": 1,
+  "http://opendatacommons.org/licenses/pddl/1.0/": 1,
+  "http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/": 2
+ },
+ "entries": [
+  {
+   "accessLevel": "public",
+   "landingPage": "https://data.transportation.gov/d/jrab-i2nr",
+   "issued": "2018-12-17",
+   "@type": "dcat:Dataset",
+   "collectionInstrument": "Web application",
+   "modified": "2026-09-03",
+   "keyword": [
+    "fatal vehicle crashes",
+    "fatality analysis  traffic safety",
+    "fatal",
+    "crash",
+    "death",
+    "fars",
+    "vehicle",
+    "injury"
+   ],
+   "contactPoint": {
+    "@type": "vcard:Contact",
+    "fn": "NHTSA-Data Team",
+    "hasEmail": "mailto:no-reply@data.transportation.gov"
+   },
+   "publisher": {
+    "@type": "org:Organization",
+    "name": "data.transportation.gov"
+   },
+   "identifier": "25.2",
+   "title": "Fatality Analysis Reporting System ( FARS ) - Online Query Tool",
+   "agencyProgramURL": "http://www-fars.nhtsa.dot.gov/Main/index.aspx",
+   "distribution": [
+    {
+     "@type": "dcat:Distribution",
+     "downloadURL": "http://www-fars.nhtsa.dot.gov/QueryTool/QuerySection/SelectYear.aspx",
+     "mediaType": "text/html",
+     "title": "Online Query Tool"
+    }
+   ],
+   "agencyDataSeriesURL": "ftp://ftp.nhtsa.dot.gov/FARS",
+   "theme": [
+    "Automobiles"
+   ],
+   "accrualPeriodicity": "R/P1Y",
+   "categoryDesignation": "Statistical",
+   "analysisUnit": "Crash  / Vehicle  / driver /person",
+   "phone": "202-366-2622",
+   "_licenses_found": []
+  },
+  {
+   "accessLevel": "public",
+   "landingPage": "https://data.transportation.gov/d/kcpj-k9k9",
+   "issued": "2018-12-17",
+   "@type": "dcat:Dataset",
+   "collectionInstrument": "Web application",
+   "modified": "2026-09-03",
+   "keyword": [
+    "fatality analysis  traffic safety",
+    "crash",
+    "death",
+    "fars",
+    "fatal",
+    "vehicle",
+    "injury",
+    "fatal vehicle crashes"
+   ],
+   "contactPoint": {
+    "@type": "vcard:Contact",
+    "fn": "NHTSA-Data Team",
+    "hasEmail": "mailto:no-reply@data.transportation.gov"
+   },
+   "publisher": {
+    "@type": "org:Organization",
+    "name": "data.transportation.gov"
+   },
+   "identifier": "25.3",
+   "title": "Fatality Analysis Reporting System ( FARS ) - FTP Raw Data",
+   "agencyProgramURL": "http://www-fars.nhtsa.dot.gov/Main/index.aspx",
+   "distribution": [
+    {
+     "@type": "dcat:Distribution",
+     "downloadURL": "ftp://ftp.nhtsa.dot.gov/FARS",
+     "mediaType": "text/plain",
+     "title": "FTP Raw Data"
+    }
+   ],
+   "agencyDataSeriesURL": "ftp://ftp.nhtsa.dot.gov/FARS",
+   "theme": [
+    "Automobiles"
+   ],
+   "accrualPeriodicity": "R/P1Y",
+   "categoryDesignation": "Statistical",
+   "analysisUnit": "Crash  / Vehicle  / driver /person",
+   "phone": "202-366-2622",
+   "_licenses_found": []
+  },
+  {
+   "accessLevel": "public",
+   "landingPage": "https://data.transportation.gov/d/mzrg-xkip",
+   "issued": "2018-12-17",
+   "@type": "dcat:Dataset",
+   "collectionInstrument": "Web application",
+   "modified": "2026-09-03",
+   "keyword": [
+    "fatal",
+    "fars",
+    "injury",
+    "fatal vehicle crashes",
+    "vehicle",
+    "death",
+    "crash",
+    "fatality analysis  traffic safety"
+   ],
+   "contactPoint": {
+    "@type": "vcard:Contact",
+    "fn": "NHTSA-Data Team",
+    "hasEmail": "mailto:no-reply@data.transportation.gov"
+   },
+   "publisher": {
+    "@type": "org:Organization",
+    "name": "data.transportation.gov"
+   },
+   "identifier": "DOT-25",
+   "title": "Fatality Analysis Reporting System ( FARS )",
+   "agencyProgramURL": "http://www-fars.nhtsa.dot.gov/Main/index.aspx",
+   "distribution": [
+    {
+     "@type": "dcat:Distribution",
+     "downloadURL": "http://www-fars.nhtsa.dot.gov/QueryTool/QuerySection/SelectYear.aspx",
+     "mediaType": "text/html",
+     "title": "Online Query Tool"
+    }
+   ],
+   "agencyDataSeriesURL": "https://www.nhtsa.gov/content/nhtsa-ftp/251",
+   "theme": [
+    "Automobiles"
+   ],
+   "accrualPeriodicity": "R/P1Y",
+   "categoryDesignation": "Statistical",
+   "analysisUnit": "Crash  / Vehicle  / driver /person",
+   "phone": "202-366-2622",
+   "_licenses_found": []
+  },
+  {
+   "accessLevel": "public",
+   "landingPage": "https://data.transportation.gov/d/vzqv-j5g4",
+   "issued": "2018-12-17",
+   "@type": "dcat:Dataset",
+   "collectionInstrument": "Web application",
+   "modified": "2026-09-03",
+   "keyword": [
+    "fatal",
+    "crash",
+    "death",
+    "fars",
+    "vehicle",
+    "injury",
+    "fatal vehicle crashes",
+    "fatality analysis  traffic safety"
+   ],
+   "contactPoint": {
+    "@type": "vcard:Contact",
+    "fn": "NHTSA-Data Team",
+    "hasEmail": "mailto:no-reply@data.transportation.gov"
+   },
+   "publisher": {
+    "@type": "org:Organization",
+    "name": "data.transportation.gov"
+   },
+   "identifier": "25.1",
+   "title": "Fatality Analysis Reporting System ( FARS ) - Online Query Tool",
+   "agencyProgramURL": "http://www-fars.nhtsa.dot.gov/Main/index.aspx",
+   "distribution": [
+    {
+     "@type": "dcat:Distribution",
+     "downloadURL": "http://www-fars.nhtsa.dot.gov/QueryTool/QuerySection/SelectYear.aspx",
+     "mediaType": "text/html",
+     "title": "Online Query Tool"
+    }
+   ],
+   "agencyDataSeriesURL": "ftp://ftp.nhtsa.dot.gov/FARS",
+   "theme": [
+    "Automobiles"
+   ],
+   "accrualPeriodicity": "R/P1Y",
+   "categoryDesignation": "Statistical",
+   "analysisUnit": "Crash  / Vehicle  / driver /person",
+   "phone": "202-366-2622",
+   "_licenses_found": []
+  }
+ ]
+}

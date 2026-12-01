@@ -39,3 +39,4 @@ sdmx.data.unicef.org                 # unicef-data-warehouse (SDMX API)
 population.un.org                    # un-world-population-prospects
 s3.amazonaws.com                     # us-foreign-assistance (contractor's S3 copy: files.explorer.devtechlab.com bucket, path-style)
 foreignassistance.gov                # us-foreign-assistance (one plain HEAD of the official file per run/check; Cloudflare-challenged)
+static.nhtsa.gov                     # nhtsa-fars (yearly FARS national CSV zips, S3 bucket listing, release notes)
