@@ -216,7 +216,8 @@ Access
   licence and point at the same SDMX queries. Whole-dataflow SDMX queries (`.../all`) can take many minutes; query by
   country (REF_AREA slot of the key, `+`-joined) instead.
 - **WHO has two data term sets**: www.who.int data-policy terms (GHO; public-health purposes only, deletion on demand →
-  link_only) and data.who.int terms (CC BY 4.0 for that portal's datasets). Classify by the portal/API you actually call.
+  link_only) and data.who.int terms (labelled CC BY 4.0, but "with additional terms" that also allow deletion demands →
+  also link_only; checked 2026-12-01). Read the whole terms page, not just the licence badge.
 - **HTML error pages with status 200** (BEA for unknown tables): `http.download` now rejects HTML responses unless
   `allow_html=True`, so they're never cached or parsed as data.
 

@@ -47,5 +47,6 @@
 - attribution: WHO's required format (dataset title, year, access date, acknowledgement of the reporting countries).
 - Consequence: no mirror and no cache. The local odc-server fetches live from the OData API, and the production Worker
   returns how_to_access.
-- Possible follow-up (operator/maintainer): a separate catalog entry for data.who.int ("Datadot") indicator CSVs under
-  CC BY 4.0 would be `allowed` and mirrorable for the subset of indicators that portal publishes.
+- Correction 2026-12-01: data.who.int is **not** plainly CC BY 4.0. Its CC BY grant is "with the additional terms below",
+  and those terms let WHO terminate and require destruction of all copies within 7 days, the same deletion clause as
+  here. It is queued as `who-data-portal` (reason `license`); see `evidence/licenses/who-data-portal/NOTES.md`.
