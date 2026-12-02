@@ -1,0 +1,32 @@
+Excerpts from the publisher's own files (POLICY Licensing rule 8), retrieved 2026-12-02.
+
+1. Data file: https://worldjusticeproject.org/rule-of-law-index/downloads/2026_wjp_rule_of_law_index_HISTORICAL_DATA_FILE.xlsx
+   sha256 a07dd4e21a88378c768e171d6972f2c0de17f20ecc3143fd646dba25a2a1193f; HTTP Last-Modified: Sun, 29 Nov 2026 15:04:33 GMT; ETag "6b0c3f01-2198a4".
+   Sheets: Introduction, WJP ROL Index 2012-2013 Scores ... WJP ROL Index 2026 Scores, Historical Data.
+   The 'Introduction' sheet contains only: "The World Justice Project" / "Rule of Law Index 2026" /
+   "www.worldjusticeproject.org". No shared string in the workbook matches
+   licen|copyright|creative|permission|terms|reproduc|cite|citation|(c): the file carries no licence or terms.
+
+2. Report: https://worldjusticeproject.org/rule-of-law-index/downloads/WJPIndex2026.pdf
+   sha256 48f9320d45261e58f1a4c9a391e71de417ec518b7c9b03dfaf7cf701378b6333. Copyright page (text extracted with pdftotext):
+---
+© Copyright 2026 by the World Justice Project.
+The WJP Rule of Law Index and the World
+Justice Project Rule of Law Index are
+trademarks of the World Justice Project.
+All Rights Reserved.
+Requests to reproduce this document should
+be sent to:
+WJP Rule of Law Index Permissions
+World Justice Project
+1025 Vermont Avenue, NW, Suite 1200
+Washington, DC 20005 USA
+E-mail: wjp@worldjusticeproject.org
+ISBN (digital version): 9
+---
+
+3. Download menu (site JavaScript https://worldjusticeproject.org/rule-of-law-index/assets/index-CJ4ec3gK.js,
+   retrieved 2026-12-02): the public 'Download' menu lists
+   {name:`Dataset`,type:`csv`,link:`/rule-of-law-index/downloads/<year>_wjp_rule_of_law_index_HISTORICAL_DATA_FILE.xlsx`}
+   as a plain link, with no form, login or terms acknowledgement. The directory URL /rule-of-law-index/downloads/
+   itself answers HTTP 403 with the single-page app (see the -unavailable snapshot); the file URL answers 200.

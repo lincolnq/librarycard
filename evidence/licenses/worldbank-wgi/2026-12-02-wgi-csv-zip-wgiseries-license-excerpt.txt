@@ -1,0 +1,11 @@
+Excerpt of metadata shipped inside the download (POLICY Licensing rule 8)
+URL: https://databank.worldbank.org/data/download/WGI_CSV.zip (redirects to https://databankfiles.worldbank.org/public/ddpext_download/WGI_CSV.zip)
+Retrieved: 2026-12-02 (HTTP Last-Modified: Fri, 25 Sep 2026 21:10:28 GMT)
+Archive sha256: 137acf55c0899d1c319be282ca173e944aa3a5f5b7693d916518e484987c4434
+Member: WGISeries.csv (36 series rows), column 'License Type'
+Counts of 'License Type' values: {'CC BY-4.0': 36}
+
+Example row (GOV_WGI_RL.EST):
+  Indicator Name: Rule of Law - Governance estimate (approx. -2.5 to +2.5)
+  Source: Detailed documentation of the WGI, interactive tools for exploring the data, and full access to the underlying source data available at www.govindicators.org. Worldwide Governance Indicators, 2025 Revision, World Bank (www.govindicators.org), Accessed on 12/15/2025. And: World Bank (2025). “The Worldwide Governance Indicators: Revised Methodology for Measuring Governance Using Perception Data.” Washington, DC: World Bank Group. The 2025 revision builds upon the original WGI methodology which was introduced in 1999 and summarized by the following paper: Kaufmann, Daniel & Aart C. Kraay. (2024). “The Worldwide Governance Indicators: Methodology and 2024 Update.” Policy Research Working Paper. 
+  License Type: CC BY-4.0

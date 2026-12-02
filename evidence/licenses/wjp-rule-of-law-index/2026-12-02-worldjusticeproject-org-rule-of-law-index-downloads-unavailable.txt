@@ -1,0 +1,13 @@
+URL: https://worldjusticeproject.org/rule-of-law-index/downloads/
+Attempted: 2026-12-02T15:43:49+00:00
+Error: HTTP 403 from https://worldjusticeproject.org/rule-of-law-index/downloads/: <!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <script>
+      // WJP's menu loads in the #embedMenu iframe below. If the menu URL
+      // doesn't reach the menu page (e.g. a relative "../wjp-index" on a deep
+      // page like /rule-of-law-index/country/2026/Albania/), the server
+      // answers with this app, which then loads again inside its own menu
+      // frame, and again inside that one. If this page finds itself in the
+      // menu frame, stop loading it an

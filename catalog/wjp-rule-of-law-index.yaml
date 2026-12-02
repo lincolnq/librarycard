@@ -1,0 +1,142 @@
+schema_version: 1
+id: wjp-rule-of-law-index
+name: WJP Rule of Law Index — Current & Historical Data (overall, factor and sub-factor scores, 2012-2013 to 2026)
+publisher:
+  name: World Justice Project (WJP)
+  url: https://worldjusticeproject.org/
+  type: research_institution
+homepage: https://worldjusticeproject.org/rule-of-law-index/
+description: >-
+  The World Justice Project's annual measure of how the rule of law is experienced and perceived in 143 countries and
+  jurisdictions, including the United States. WJP builds it from its own General Population Poll (household surveys
+  of about 1,000 people per country) and Qualified Respondents' Questionnaires (legal practitioners and academics),
+  aggregated into an overall score, 8 factors (constraints on government powers, absence of corruption, open
+  government, fundamental rights, order and security, regulatory enforcement, civil justice, criminal justice) and 44
+  sub-factors, each scored 0-1. Served here: WJP's harmonised historical file, one row per country and edition from
+  2012-2013 to 2026. Data Commons does not carry the WJP Index (checked 2026-12-02). The data's terms are silent, so
+  rows are fetched from WJP on demand and never mirrored.
+domains: [international_development, politics_legislation, crime_justice]
+tags: [wjp, world-justice-project, rule-of-law, rule-of-law-index, justice, civil-justice, criminal-justice, corruption, absence-of-corruption, fundamental-rights, open-government, order-and-security, regulatory-enforcement, constraints-on-government-powers, checks-and-balances, judicial-independence, access-to-justice, governance, general-population-poll, expert-survey, composite-index]
+coverage:
+  geography: World — 143 countries and jurisdictions in the 2026 edition (97 in 2012-2013, growing to 139 in 2021 and 142-143 since 2023), including the United States, Hong Kong SAR and Kosovo.
+  countries: ["AE", "AF", "AG", "AL", "AO", "AR", "AT", "AU", "BA", "BB", "BD", "BE", "BF", "BG", "BJ", "BO", "BR", "BS", "BW", "BY", "BZ", "CA", "CD", "CG", "CI", "CL", "CM", "CN", "CO", "CR", "CY", "CZ", "DE", "DK", "DM", "DO", "DZ", "EC", "EE", "EG", "ES", "ET", "FI", "FR", "GA", "GB", "GD", "GE", "GH", "GM", "GN", "GR", "GT", "GY", "HK", "HN", "HR", "HT", "HU", "ID", "IE", "IN", "IR", "IT", "JM", "JO", "JP", "KE", "KG", "KH", "KN", "KR", "KW", "KZ", "LB", "LC", "LK", "LR", "LT", "LU", "LV", "MA", "MD", "ME", "MG", "MK", "ML", "MM", "MN", "MR", "MT", "MU", "MW", "MX", "MY", "MZ", "NA", "NE", "NG", "NI", "NL", "NO", "NP", "NZ", "PA", "PE", "PH", "PK", "PL", "PT", "PY", "QA", "RO", "RS", "RU", "RW", "SD", "SE", "SG", "SI", "SK", "SL", "SN", "SR", "SV", "TG", "TH", "TN", "TR", "TT", "TZ", "UA", "UG", "US", "UY", "UZ", "VC", "VE", "VN", "XK", "ZA", "ZM", "ZW"]
+  geographic_granularity: [nation]
+  time_range:
+    start: "2012"
+    end: "2026"
+    notes: >-
+      Editions 2012-2013, 2014, 2015, 2016, 2017-2018, then annual 2019-2026 (13 editions). Editions are labelled by
+      publication; their survey fieldwork mostly took place in the preceding year(s). Before 2015 scores are not
+      strictly comparable with later editions.
+  temporal_granularity: annual
+  unit_of_observation: Country x Index edition
+access:
+  method: bulk_download
+  endpoints:
+    - url: https://worldjusticeproject.org/rule-of-law-index/downloads/2026_wjp_rule_of_law_index_HISTORICAL_DATA_FILE.xlsx
+      description: >-
+        WJP "Current & Historical Data" workbook (~2.2 MB), linked as "Dataset" from the Index site's Download menu.
+        The adapter reads its "Historical Data" sheet. It tries the next edition's file name first
+        (<YEAR>_wjp_rule_of_law_index_HISTORICAL_DATA_FILE.xlsx) and falls back to the newest one that exists.
+    - url: https://worldjusticeproject.org/rule-of-law-index/
+      description: Index landing page; its meta description names the current edition (change detection only).
+  formats: [xlsx]
+  rate_limits: None published. Each fetch downloads the whole 2.2 MB workbook (not cached, see licence).
+  auth: none
+  notes: >-
+    No form, sign-up or bot challenge guards the file; the directory URL /rule-of-law-index/downloads/ answers 403 with
+    the web app, but the file URLs answer 200. Per-edition sheets in the same workbook also hold global, regional and
+    income-group ranks; the Index report, country profiles, methodology and variable map are PDFs on the same Download
+    menu. Earlier copies of the historical file lived under /sites/default/files/documents/ (e.g.
+    FINAL_2021_wjp_rule_of_law_index_HISTORICAL_DATA_FILE.xlsx).
+update:
+  cadence: annual
+  expected_lag: Published each October-November; the 2026 edition's file was posted 2026-11-29.
+change_detection:
+  method: regex
+  url: https://worldjusticeproject.org/rule-of-law-index/
+  pattern: '(The \d{4} edition covers \d+ countries)'
+  poll_interval_days: 7
+  notes: >-
+    The landing page's meta description names the current edition and its country count ("The 2026 edition covers
+    143 countries"), so the fingerprint moves when a new edition is published and not on routine site deploys (the
+    JavaScript bundle name changes with every deploy). Corrections to the current edition's file are not detected.
+license:
+  name: No licence stated for the data (WJP reports are "© World Justice Project. All Rights Reserved")
+  spdx: null
+  url: https://worldjusticeproject.org/rule-of-law-index/
+  redistribution: link_only
+  commercial_use: unclear
+  attribution: >-
+    World Justice Project, WJP Rule of Law Index 2026, Current & Historical Data (worldjusticeproject.org). WJP Rule of
+    Law Index is a trademark of the World Justice Project.
+  evidence: evidence/licenses/wjp-rule-of-law-index/
+  checked_at: "2026-12-02"
+key_variables:
+  - name: country_code
+    label: Country code
+    definition: Three-letter code from WJP's file (ISO 3166-1 alpha-3 / World Bank codes, e.g. USA, XKX Kosovo). `country` holds WJP's spelling of the name.
+  - name: year
+    label: Index edition
+    definition: "Edition label as WJP publishes it: '2012-2013', '2014', '2015', '2016', '2017-2018', '2019' ... '2026'. `year_end` is its last year as an integer."
+  - name: rol_score
+    label: WJP Rule of Law Index overall score
+    unit: 0-1 (1 = strongest adherence to the rule of law)
+    definition: Simple average of the eight factor scores.
+  - name: f_1
+    label: "Factor 1: Constraints on Government Powers"
+    unit: 0-1
+    definition: Average of sub-factors f_1_1 (limits by the legislature) to f_1_6 (transition of power subject to law).
+  - name: f_2
+    label: "Factor 2: Absence of Corruption"
+    unit: 0-1
+    definition: Corruption in the executive (f_2_1), judiciary (f_2_2), police and military (f_2_3) and legislature (f_2_4).
+  - name: f_4
+    label: "Factor 4: Fundamental Rights"
+    unit: 0-1
+    definition: Equal treatment, right to life and security, due process, freedoms of expression, belief, privacy, assembly, labour rights (f_4_1..f_4_8).
+  - name: f_7
+    label: "Factor 7: Civil Justice"
+    unit: 0-1
+    definition: Accessibility, non-discrimination, corruption, government influence, delay, enforcement and ADR in civil justice (f_7_1..f_7_7).
+  - name: f_8
+    label: "Factor 8: Criminal Justice"
+    unit: 0-1
+    definition: Effective investigation and adjudication, corrections, impartiality, corruption, government influence and due process (f_8_1..f_8_7). The other factors are f_3 Open Government, f_5 Order and Security, f_6 Regulatory Enforcement; metadata.variable_labels names every column.
+  - name: region
+    label: WJP region
+    definition: "WJP's regional grouping, e.g. 'EU, EFTA, and North America', 'Sub-Saharan Africa' (WJP's own, not the World Bank's)."
+caveats:
+  - >-
+    Licence: WJP publishes no licence or terms of use for the Index data, and its reports are "© World Justice
+    Project ... All Rights Reserved", with reproduction requests to "WJP Rule of Law Index Permissions"
+    (wjp@worldjusticeproject.org). librarycard therefore treats the data as link-only: it is fetched from WJP on demand,
+    not cached or mirrored, and reuse beyond your own analysis may need WJP's permission. Cite WJP for every number.
+  - >-
+    Scores before 2015 are not strictly comparable with later editions (WJP): until 2015 countries were scored relative
+    to the countries in each edition's sample, and the indicators and questionnaires were revised between editions.
+    Comparisons are more reliable from 2015 on. The country sample grew from 97 (2012-2013) to 143 (2026), so global or
+    regional averages across editions mix different country sets.
+  - >-
+    Editions are labelled by publication, not by reference year: '2017-2018' is one edition, and survey fieldwork for an
+    edition mostly happened in the year(s) before. The household poll (General Population Poll) is fielded in each
+    country only every few years, so year-to-year changes in many countries are driven by the expert questionnaires.
+  - >-
+    The Index measures adherence to the rule of law as experienced and perceived by households and legal experts, not
+    laws on the books; scores are not accompanied by standard errors or confidence intervals in this file, so small
+    differences between countries or years may not be meaningful.
+  - >-
+    The "Historical Data" sheet is harmonised to the current factor and sub-factor numbering (e.g. Factor 3 is Open
+    Government). Early reports numbered factors differently (in 2012-2013 Factor 3 was Order and Security), so match
+    published report tables by name, not number. Ranks are not served; the per-edition sheets of the same workbook
+    hold them.
+  - >-
+    A few sub-factor cells in early editions are blank in WJP's file and are returned as null. Informal justice (a
+    ninth factor WJP collects for some countries) is not part of the Index or of this file.
+related: [worldbank-wgi, data-commons]
+status: healthy
+status_reason: Onboarded; contract tests pass.
+status_since: "2026-12-02"
+last_verified: "2026-12-02"
+adapter: wjp_rule_of_law_index
+adapter_version: 1.0.0

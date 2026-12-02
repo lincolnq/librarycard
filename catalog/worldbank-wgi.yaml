@@ -1,0 +1,145 @@
+schema_version: 1
+id: worldbank-wgi
+name: Worldwide Governance Indicators (WGI), 2026 update — governance estimates and 0-100 scores, 1996-2025
+publisher:
+  name: World Bank
+  url: https://www.worldbank.org/
+  type: intergovernmental
+homepage: https://www.worldbank.org/en/publication/worldwide-governance-indicators
+description: >-
+  Composite indicators of six dimensions of governance (voice and accountability, political stability and absence of
+  violence/terrorism, government effectiveness, regulatory quality, rule of law, control of corruption) for 216
+  economies, 1996-2025, including the United States. The World Bank combines perception data from 35 household and
+  firm surveys and expert assessments with an unobserved components model; each economy-year-dimension gets a
+  governance estimate in standard-normal units with its standard error, a score on an absolute 0-100 scale with a
+  90% confidence interval, and the number of sources behind it. Data Commons does not serve the WGI (checked
+  2026-12-02); this entry adds all of it, with the standard errors, score intervals and source counts that are needed
+  to tell real differences from noise, from the World Bank's own bulk file for the September 2026 update.
+domains: [international_development, politics_legislation]
+tags: [wgi, worldwide-governance-indicators, governance, world-bank, worldbank, kaufmann-kraay, voice-and-accountability, political-stability, violence, terrorism, government-effectiveness, regulatory-quality, rule-of-law, control-of-corruption, corruption, institutions, democracy, accountability, perceptions, composite-index, governance-score, standard-error, confidence-interval]
+coverage:
+  geography: World — 216 economies (World Bank codes; includes territories such as Puerto Rico, Hong Kong SAR, West Bank and Gaza, Kosovo, Jersey and the former Netherlands Antilles). No regional or income-group aggregates.
+  countries: ["AD", "AE", "AF", "AG", "AI", "AL", "AM", "AN", "AO", "AR", "AS", "AT", "AU", "AW", "AZ", "BA", "BB", "BD", "BE", "BF", "BG", "BH", "BI", "BJ", "BM", "BN", "BO", "BR", "BS", "BT", "BW", "BY", "BZ", "CA", "CD", "CF", "CG", "CH", "CI", "CK", "CL", "CM", "CN", "CO", "CR", "CU", "CV", "CY", "CZ", "DE", "DJ", "DK", "DM", "DO", "DZ", "EC", "EE", "EG", "ER", "ES", "ET", "FI", "FJ", "FM", "FR", "GA", "GB", "GD", "GE", "GF", "GH", "GL", "GM", "GN", "GQ", "GR", "GT", "GU", "GW", "GY", "HK", "HN", "HR", "HT", "HU", "ID", "IE", "IL", "IN", "IQ", "IR", "IS", "IT", "JE", "JM", "JO", "JP", "KE", "KG", "KH", "KI", "KM", "KN", "KP", "KR", "KW", "KY", "KZ", "LA", "LB", "LC", "LI", "LK", "LR", "LS", "LT", "LU", "LV", "LY", "MA", "MC", "MD", "ME", "MG", "MH", "MK", "ML", "MM", "MN", "MO", "MQ", "MR", "MT", "MU", "MV", "MW", "MX", "MY", "MZ", "NA", "NC", "NE", "NG", "NI", "NL", "NO", "NP", "NR", "NU", "NZ", "OM", "PA", "PE", "PF", "PG", "PH", "PK", "PL", "PR", "PS", "PT", "PW", "PY", "QA", "RE", "RO", "RS", "RU", "RW", "SA", "SB", "SC", "SD", "SE", "SG", "SI", "SK", "SL", "SM", "SN", "SO", "SR", "SS", "ST", "SV", "SY", "SZ", "TD", "TG", "TH", "TJ", "TL", "TM", "TN", "TO", "TR", "TT", "TV", "TW", "TZ", "UA", "UG", "US", "UY", "UZ", "VC", "VE", "VI", "VN", "VU", "WS", "XK", "YE", "ZA", "ZM", "ZW"]
+  geographic_granularity: [nation]
+  time_range:
+    start: "1996"
+    end: "2025"
+    notes: >-
+      Biennial 1996, 1998 and 2000, then annual 2002-2025 (1997, 1999 and 2001 were never estimated). WGI 2026 update
+      (released September 2026) under the methodology revised in 2025; the whole series back to 1996 was recalculated.
+      Coverage of small territories varies by year (e.g. Anguilla from 2004).
+  temporal_granularity: annual
+  unit_of_observation: Economy x year x governance dimension
+access:
+  method: bulk_download
+  endpoints:
+    - url: https://databank.worldbank.org/data/download/WGI_CSV.zip
+      description: >-
+        DataBank bulk download for source 3 (Worldwide Governance Indicators), ~3.3 MB zip with WGICSV.csv (one row
+        per economy x series, one column per year), WGICountry.csv (region, income group) and WGISeries.csv
+        (definitions, licence). Redirects to databankfiles.worldbank.org. The adapter reshapes it to long format.
+  formats: [csv]
+  rate_limits: None published.
+  auth: none
+  notes: >-
+    The same estimates are on the WGI site as Excel/Stata files (wgidataset_with_sourcedata-2026.xlsx, which also has
+    each underlying source's rescaled value) and in the World Bank API (api.worldbank.org/v2, source=3). librarycard
+    uses the DataBank CSV because it carries only the WGI's own composite outputs: the source-level values of five
+    proprietary sources may not be redistributed (see caveats). Methodology paper, reproducibility package and
+    interactive tables: https://www.worldbank.org/en/publication/worldwide-governance-indicators/documentation
+update:
+  cadence: annual
+  expected_lag: ~9 months (the 2026 update, covering 2025, was released in September 2026)
+  notes: Released each autumn; each release can revise the whole history.
+change_detection:
+  method: http_headers
+  url: https://databankfiles.worldbank.org/public/ddpext_download/WGI_CSV.zip
+  headers: [etag, last-modified]
+  poll_interval_days: 7
+  notes: >-
+    The DataBank bulk file is regenerated only when the WGI database is updated (last 2026-09-25), so its ETag and
+    Last-Modified move on releases and corrections. The adapter also fails loudly if the series codes (EST, SE, SC,
+    SC_LB, SC_UB, SR) change, which is how a methodology revision like 2025's would surface.
+license:
+  name: Creative Commons Attribution 4.0 International (CC BY 4.0), World Bank terms
+  spdx: CC-BY-4.0
+  url: https://datacatalog.worldbank.org/public-licenses
+  redistribution: allowed
+  commercial_use: "yes"
+  attribution: >-
+    Worldwide Governance Indicators, 2026 Update, World Bank (www.govindicators.org). Licensed under CC BY 4.0.
+    Reshaped by librarycard from the World Bank's DataBank bulk file (one row per economy, year and dimension); values
+    unchanged.
+  evidence: evidence/licenses/worldbank-wgi/
+  checked_at: "2026-12-02"
+key_variables:
+  - name: country_code
+    label: Economy code
+    definition: World Bank three-letter code, ISO 3166-1 alpha-3 for most economies (exceptions include XKX Kosovo, ANT Netherlands Antilles, JEY Jersey).
+  - name: year
+    label: Year
+    definition: Year the estimate refers to (1996, 1998, 2000, 2002-2025).
+  - name: dimension
+    label: Governance dimension
+    definition: "va Voice and Accountability; pv Political Stability and Absence of Violence/Terrorism; ge Government Effectiveness; rq Regulatory Quality; rl Rule of Law; cc Control of Corruption (dimension_name gives the full name)."
+  - name: estimate
+    label: Governance estimate
+    unit: standard-normal units (approx. -2.5 to +2.5)
+    definition: Unobserved-components-model estimate of the dimension; higher is better. Publisher series GOV_WGI_<DIM>.EST.
+  - name: std_error
+    label: Standard error of the estimate
+    unit: standard-normal units
+    definition: Model-based standard error of `estimate` (GOV_WGI_<DIM>.SE). Larger when fewer or less precise sources cover the economy.
+  - name: score
+    label: Governance score
+    unit: 0-100
+    definition: The estimate mapped onto an absolute 0-100 scale anchored on hypothetical best (100) and worst (0) performers (GOV_WGI_<DIM>.SC). Introduced in the 2025 revision; comparable across countries and years.
+  - name: score_lower
+    label: Score, lower 90% bound
+    unit: 0-100
+    definition: Lower bound of the 90% confidence interval of `score` (GOV_WGI_<DIM>.SC_LB); score_upper is the upper bound (SC_UB).
+  - name: n_sources
+    label: Number of sources
+    unit: count
+    definition: Number of underlying data sources used for the economy-year-dimension (GOV_WGI_<DIM>.SR).
+  - name: region
+    label: World Bank region
+    definition: Region from the file's WGICountry.csv (current World Bank classification, not historical); income_group likewise.
+caveats:
+  - >-
+    Methodology break, 2025 revision: the World Bank revised the WGI methodology in 2025 and recalculated every year
+    back to 1996. The old percentile rank (and its lower/upper bounds) was dropped and replaced by an absolute 0-100
+    score with a 90% confidence interval; the estimate is still in standard-normal units. Do not mix values from
+    pre-2025 WGI releases (or from papers and dashboards built on them) with this series, and do not read the 0-100
+    score as a percentile.
+  - >-
+    The WGI are perception-based composites with real measurement error. Compare economies or years only when the 90%
+    intervals (score_lower..score_upper) do not overlap; the World Bank stresses that many apparent differences and
+    year-to-year changes are not statistically significant. Changes can also come from sources entering or leaving the
+    composite (watch n_sources), and perceptions can lag actual reforms.
+  - >-
+    The World Bank's Usage Advisory says the WGI "are intended for research and policy analysis purposes" and "are not
+    intended to serve as definitive criteria for use in credit assessments, sovereign credit ratings, investment risk,
+    or other critical financial decisions". This is guidance, not a licence condition (the data are CC BY 4.0).
+  - >-
+    Source-level data are not served. The World Bank also publishes each underlying source's rescaled value, but those
+    of five proprietary sources (EIU, Gallup World Poll, PRS Group, S&P Global, World Economic Forum) may not be
+    redistributed without the providers' permission. Get them from the publisher's "Raw Data from Underlying Data
+    Sources" workbook on the WGI site for your own analysis.
+  - >-
+    The estimate is in standard-normal units with a mean near zero across economies; the World Bank introduced the
+    0-100 `score`, anchored on fixed best and worst benchmarks, "to facilitate comparisons across countries and over
+    time". Prefer `score` (with its interval) for trends; `std_error` belongs to `estimate`, not to `score`.
+  - >-
+    No WGI values exist for 1997, 1999 or 2001. Small territories have short or gappy series and few sources (large
+    std_error). region and income_group are the current World Bank classifications applied to every year.
+  - >-
+    librarycard reshaped the publisher's wide file (one column per year) into one row per economy, year and dimension
+    and omitted economy-years with no values; numbers are unchanged. `n_sources` is stored as an integer.
+related: [wjp-rule-of-law-index, data-commons]
+status: healthy
+status_reason: Onboarded; contract tests pass.
+status_since: "2026-12-02"
+last_verified: "2026-12-02"
+adapter: worldbank_wgi
+adapter_version: 1.0.0

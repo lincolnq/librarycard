@@ -1,0 +1,67 @@
+URL: https://www.worldbank.org/en/publication/worldwide-governance-indicators
+Final-URL: https://www.worldbank.org/en/publication/worldwide-governance-indicators
+Retrieved: 2026-12-02T15:43:46+00:00
+HTTP-Status: 200
+Raw-SHA256: e5ddea8011dc7ec1905e7bf00683c3d7dfdf6fa712d6fe3110192fffd1e8f888
+Raw-Bytes: 56255
+---
+Worldwide Governance Indicators
+
+ Composite indicators of governance in more than 200 economies.
+
+ The 2026 governance indicators are now published! 
+
+ Home 
+
+ Usage Advisory 
+
+ Interactive Data Access 
+
+ Documentation 
+
+ FAQ 
+
+ Project Updates 
+
+ Select a EDS Sub navigation page  selecting option, leaving this page 
+
+ Home 
+ Home
+ Usage Advisory 
+ Interactive Data Access 
+ Documentation 
+ FAQ 
+ Project Updates 
+
+ What are the WGI?
+
+ Governance—the traditions and institutions by which authority in a country is exercised—plays a central role in shaping development outcomes. A large body of research highlights how inclusive and accountable institutions support higher economic growth, stronger public services, and expanded opportunities. When governance systems struggle to perform these functions, development outcomes are often harder to sustain. 
+ The Worldwide Governance Indicators (WGI) are one of the leading global initiatives for measuring governance. First published in 1999, they provide annual composite indicators summarizing six dimensions of governance: Voice and Accountability, Political Stability, Government Effectiveness, Regulatory Quality, Rule of Law, and Control of Corruption. The WGI draws on perception data from 35 cross-country sources—including household surveys, firm surveys, and expert assessments—to offer a comparable picture of governance quality across more than 200 economies from 1996 to 2025. 
+ The WGI provides two complementary outputs: (i) governance estimates expressed in a standard statistical unit, and (ii) scores on an absolute 0–100 scale anchored to fixed reference points. Historical estimates have been recalculated back to 1996 to ensure full consistency over time.
+ Click here for a non-technical summary of the WGI methodology. For a complete description of the WGI methodology, please refer to the Worldwide Governance Indicators: Methodology for Measuring Governance Using Perception Data .
+ We welcome feedback from users, including suggestions for additional data sources.  Please email feedback and questions to wgi@worldbank.org .
+
+ Usage Advisory
+ The WGI are based on perceptions gathered from household and firm surveys, as well as expert assessments. Because WGI scores reflect this collective feedback, they should be treated as estimates rather than definitive ratings of government performance. Furthermore, scores can fluctuate based on changes in source data or data availability, and public perceptions may naturally lag behind actual policy reforms. Consequently, the WGI are intended strictly for research, policy analysis, and government reflection. They should not serve as definitive criteria for credit ratings, investment risk, or other critical financial decisions. Read the full Usage Advisory .
+
+ Access the Data
+
+ Interactive Data Access   
+
+ WGI 2026: Governance Estimates and Scores (1996-2025) ( Excel ) ( Stata ) 
+
+ Raw Data from Underlying Data Sources (1996-2025) ( Excel ) 
+
+ Download sample WGI calculations ( Excel ) 
+
+ Access to full reproducibility package 
+
+ Cite the Dataset
+ Worldwide Governance Indicators, 2026 Update, World Bank ( www.govindicators.org ), Accessed on 9/25/2026.
+ World Bank (2026). “The Worldwide Governance Indicators: Methodology for Measuring Governance Using Perception Data.” Washington, DC: World Bank Group.
+ The 2026 update builds upon the original WGI methodology which was introduced in 1999 and summarized by the following paper:
+ Kaufmann, Daniel & Aart C. Kraay. (2024). “The Worldwide Governance Indicators: Methodology and 2024 Update.” Policy Research Working Paper. Washington, DC: World Bank Group.
+
+ This site uses cookies to optimize functionality and give you the best possible experience. If you continue to navigate this website beyond this page, cookies will be placed on your browser. To learn more about cookies, click here . 
+
+ ×
