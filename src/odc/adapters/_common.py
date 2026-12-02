@@ -3,6 +3,7 @@
 * ``census_api``   - api.census.gov datasets (ACS, decennial, SAIPE, CBP, ...)
 * ``socrata``      - Socrata SODA endpoints (data.cdc.gov, many state portals)
 * ``scan_csv``     - stream a (possibly zipped/gzipped) CSV and filter rows
+* ``xlsx_sheet_names`` / ``xlsx_rows`` - read .xlsx worksheets with the stdlib (zipfile + ElementTree)
 * ``ckan_like_json`` helpers can be added here when a second adapter needs them
 """
 
@@ -404,3 +405,76 @@ def remote_zip_lines(url: str, m: RemoteZipMember, encoding: str = "utf-8") -> I
             yield tail.rstrip(b"\r").decode(encoding, errors="replace")
     finally:
         stream.close()
+
+
+# ------------------------------------------------------------------ xlsx (stdlib only)
+
+_XL_NS = {"m": "http://schemas.openxmlformats.org/spreadsheetml/2006/main",
+          "r": "http://schemas.openxmlformats.org/officeDocument/2006/relationships",
+          "pr": "http://schemas.openxmlformats.org/package/2006/relationships"}
+
+
+def _xl_col(ref: str) -> int:
+    n = 0
+    for ch in ref:
+        if not ch.isalpha():
+            break
+        n = n * 26 + (ord(ch.upper()) - 64)
+    return n - 1
+
+
+def _xl_text(el) -> str:
+    return "".join(t.text or "" for t in el.iter(f"{{{_XL_NS['m']}}}t"))
+
+
+def xlsx_sheet_names(path) -> dict[str, str]:
+    """{sheet name: zip member path} for an .xlsx workbook, in workbook order."""
+    import xml.etree.ElementTree as ET
+    with zipfile.ZipFile(path) as z:
+        wb = ET.fromstring(z.read("xl/workbook.xml"))
+        rels = ET.fromstring(z.read("xl/_rels/workbook.xml.rels"))
+    targets = {r.get("Id"): r.get("Target", "") for r in rels.findall("pr:Relationship", _XL_NS)}
+    out = {}
+    for s in wb.iter(f"{{{_XL_NS['m']}}}sheet"):
+        t = targets.get(s.get(f"{{{_XL_NS['r']}}}id"), "").lstrip("/")
+        out[s.get("name")] = t if t.startswith("xl/") else f"xl/{t}"
+    return out
+
+
+def xlsx_rows(path, sheet: str) -> Iterator[list[str]]:
+    """Yield each row of worksheet `sheet` as a list of cell strings (shared/inline strings resolved, numbers as
+    written in the file, empty string for blank cells; gaps filled using the cell references). Dates are not
+    converted (they come back as serial numbers)."""
+    import xml.etree.ElementTree as ET
+    names = xlsx_sheet_names(path)
+    if sheet not in names:
+        raise SourceError(f"{path}: no worksheet named {sheet!r} (have {list(names)})", kind="schema")
+    m = f"{{{_XL_NS['m']}}}"
+    with zipfile.ZipFile(path) as z:
+        shared: list[str] = []
+        if "xl/sharedStrings.xml" in z.namelist():
+            with z.open("xl/sharedStrings.xml") as fh:
+                for _, el in ET.iterparse(fh):
+                    if el.tag == f"{m}si":
+                        shared.append(_xl_text(el))
+                        el.clear()
+        with z.open(names[sheet]) as fh:
+            for _, el in ET.iterparse(fh):
+                if el.tag != f"{m}row":
+                    continue
+                cells: list[str] = []
+                for c in el.findall(f"{m}c"):
+                    ref, typ = c.get("r") or "", c.get("t")
+                    idx = _xl_col(ref) if ref else len(cells)
+                    if typ == "inlineStr":
+                        val = _xl_text(c)
+                    else:
+                        v = c.find(f"{m}v")
+                        val = v.text or "" if v is not None else ""
+                        if typ == "s" and val != "":
+                            val = shared[int(val)]
+                    while len(cells) < idx:
+                        cells.append("")
+                    cells.append(val)
+                el.clear()
+                yield cells

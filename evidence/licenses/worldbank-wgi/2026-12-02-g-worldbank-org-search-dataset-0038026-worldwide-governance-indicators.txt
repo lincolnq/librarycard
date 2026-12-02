@@ -1,0 +1,118 @@
+URL: https://datacatalog.worldbank.org/search/dataset/0038026/worldwide-governance-indicators
+Final-URL: https://datacatalog.worldbank.org/search/dataset/0038026/worldwide-governance-indicators
+Retrieved: 2026-12-02T15:43:45+00:00
+HTTP-Status: 200
+Raw-SHA256: 15b23d76c297332affb954fc641e303667b8d81ebbf009c9d7e2699b64883e16
+Raw-Bytes: 199333
+---
+Data Catalog Home Data Collections Contact Us API FAQs 
+
+ Metadata last updated on Sep 29, 2026 
+ Compare 
+ Version : 
+ 8 (Latest) 7 6 5 4 3 2 1 
+
+ Governance—the traditions and institutions by which authority in a country is exercised—plays a central role in shaping development outcomes. A large body of research highlights how inclusive and accountable institutions support higher economic growth, stronger public services, and expanded opportunities. When governance systems struggle to perform these functions, development outcomes are often harder to sustain. 
+ First published in 1999, the Worldwide Governance Indicators (WGI) provide annual composite indicators summarizing six dimensions of governance: Voice and Accountability, Political Stability, Government Effectiveness, Regulatory Quality, Rule of Law, and Control of Corruption. In the WGI 2026 release, historical estimates have been recalculated back to 1996 to ensure full consistency over time. 
+ The WGI draw on perception data from 35 cross-country sources—including household surveys, firm surveys, and expert assessments—to offer a comparable picture of governance quality across more than 200 economies from 1996 to 2025. The WGI provide two complementary outputs: (i) governance estimates expressed in a standard statistical unit, and (ii) scores on a 0–100 scale anchored to fixed reference points.
+ The WGI composite indicators and underlying source data are available at www.govindicators.org.
+
+ Overview 
+ Indicators 
+ Citations 
+ API api 
+ METADATA 
+
+ Databank access databank 
+ METADATA 
+
+ WGI 2026: Governance Estimates and Scores (1996-2025) (Excel) excel 
+ Last Updated : Sep 18, 2026
+ Size : 10.5 MB
+ Preview 
+ API Service 
+
+ Raw Data from Underlying Data Sources (1996-2025) excel 
+ Last Updated : Sep 18, 2026
+ Size : 28.2 MB
+ Preview 
+ API Service 
+
+ Worldwide Governance Indicators html 
+
+ The Worldwide Governance Indicators: Methodology Paper (2026) (pdf) html 
+
+ WGI Interactive Data Access html 
+
+ Full Reproducibility Package html 
+
+ WGI 2026: Governance Estimates and Scores (1996-2025) (Stata) stata 
+ Last Updated : Sep 18, 2026
+ Size : 14.5 MB
+
+ WGI Calculator (Excel) xlsx 
+
+ Metadata
+ Coverage & Extent
+ Geographical Coverage
+ Afghanistan , Albania , Algeria , American Samoa , Andorra , Angola , Antigua and Barbuda , Argentina , Armenia , Aruba , Australia , Austria , Azerbaijan + View More ...
+
+ Granularity List
+ National
+
+ Temporal Coverage
+ 1996 - 2025
+
+ Periodicity
+ Annual 
+
+ Additional Metadata
+
+ View More
+
+ CLEAR FILTERS 
+ No Data Available
+
+ Sort By  Year (Desc) Year (Asc) Title (Desc) Title (Asc) CLEAR FILTERS 
+
+ No Data Available
+
+ Data Access and Licensing
+ Classification : Public 
+ This dataset is classified as Public under the Access to Information Classification Policy. Users inside and outside the Bank can access this dataset.
+ License : Creative Commons Attribution 4.0
+ This dataset is licensed under Creative Commons Attribution 4.0 
+
+ Contact
+ wgi@worldbank.org 
+
+ Topics
+ Public Sector Management 
+
+ Related Links
+ Worldwide Governance Indicators 
+ WGI Table 
+ The Worldwide Governance Indicators: 2025 Methodology Revision 
+ Usage Advisory 
+
+ Tags
+ Control of Corruption , feature prosperity theme profile , feature topic profile p3 000003 , Governance , Government Effectiveness , P3 , P3 000003 , P3 000016 , P3 000017 , Political Instability , Regulatory Quality , Rule of Law , Voice and Accountability 
+
+ Statistics
+ Views ( 79,723 )
+ Downloads ( 5,851 )
+
+ Share Metadata
+ The information on this page (the dataset metadata) is also available in these formats.
+ Email JSON 
+
+ WBG External Sites:   
+ World Bank 
+ | 
+ MIGA 
+ | 
+ IFC 
+ | 
+ ICSID 
+
+ Emergency Contact Number (US): (202) 458-8888 | © 2022 The World Bank Group, All Rights Reserved

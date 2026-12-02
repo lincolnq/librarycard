@@ -40,3 +40,6 @@ population.un.org                    # un-world-population-prospects
 s3.amazonaws.com                     # us-foreign-assistance (contractor's S3 copy: files.explorer.devtechlab.com bucket, path-style)
 foreignassistance.gov                # us-foreign-assistance (one plain HEAD of the official file per run/check; Cloudflare-challenged)
 static.nhtsa.gov                     # nhtsa-fars (yearly FARS national CSV zips, S3 bucket listing, release notes)
+databank.worldbank.org               # worldbank-wgi (DataBank bulk file WGI_CSV.zip; 301 to databankfiles)
+databankfiles.worldbank.org          # worldbank-wgi (redirect target of the bulk file; change detection)
+worldjusticeproject.org              # wjp-rule-of-law-index (historical data xlsx; landing page for change detection)

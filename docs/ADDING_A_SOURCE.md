@@ -218,6 +218,12 @@ Access
 - **WHO has two data term sets**: www.who.int data-policy terms (GHO; public-health purposes only, deletion on demand →
   link_only) and data.who.int terms (labelled CC BY 4.0, but "with additional terms" that also allow deletion demands →
   also link_only; checked 2026-12-01). Read the whole terms page, not just the licence badge.
+- **World Bank DataBank bulk files** (`databank.worldbank.org/data/download/<CODE>_CSV.zip`, e.g. `WGI_CSV.zip`) are keyless,
+  small, carry a `License Type` per series in `<CODE>Series.csv`, and redirect to `databankfiles.worldbank.org` (whose
+  ETag/Last-Modified make a good release signal).
+- **Single-page-app hosts answer 200 with HTML for files that don't exist** (worldjusticeproject.org: a guessed
+  next-edition URL returns the web app). `http.download` rejects it as kind `parse` with "HTML page"; treat that like a
+  404 when probing for a newer file.
 - **HTML error pages with status 200** (BEA for unknown tables): `http.download` now rejects HTML responses unless
   `allow_html=True`, so they're never cached or parsed as data.
 
@@ -236,5 +242,10 @@ Licensing
 - FEC's data.json spells the field `licence`; CMS puts licenses only on distributions; CDC PLACES has it only in Socrata
   view metadata; CDC SVI only on CDC's ArcGIS Online item. `pod_license_excerpt.py` handles the first two.
 - A LICENSE file in an agency's *code* repository is not a data license (FEC).
+- **Read the dataset's usage advisory, not just the catalog licence badge.** WGI is CC BY 4.0, but the World Bank's
+  usage advisory forbids redistributing the rescaled source-level values of five proprietary inputs that its main
+  Excel file also contains; `worldbank-wgi` reads the DataBank CSV, which has only the composite outputs.
+- **No data licence plus "All Rights Reserved" on the report** (WJP Rule of Law Index): silent terms → `link_only`, even
+  when the file is a plain public link; rule 10 needs an actual non-commercial licence.
 - **Contractor-run federal programs** (DHS Program/ICF for USAID): rule 9(d), not public domain by default. A terms page
   that only asks for a citation is silent on redistribution → `link_only` (`dhs-program-indicators`).

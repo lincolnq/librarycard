@@ -40,5 +40,9 @@
  "us foreign assistance obligations disbursements": "us-foreign-assistance",
  "foreignassistance.gov usaid implementing partners": "us-foreign-assistance",
  "USAID disbursements by fiscal year": "us-foreign-assistance",
- "pedestrian cyclist traffic deaths by state": "nhtsa-fars"
+ "pedestrian cyclist traffic deaths by state": "nhtsa-fars",
+ "rule of law index": "wjp-rule-of-law-index",
+ "worldwide governance indicators": "worldbank-wgi",
+ "control of corruption government effectiveness": "worldbank-wgi",
+ "world justice project civil justice criminal justice": "wjp-rule-of-law-index"
 }

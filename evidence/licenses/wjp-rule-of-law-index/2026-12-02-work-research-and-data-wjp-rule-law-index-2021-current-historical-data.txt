@@ -1,0 +1,350 @@
+URL: https://worldjusticeproject.org/our-work/research-and-data/wjp-rule-law-index-2021/current-historical-data
+Final-URL: https://worldjusticeproject.org/our-work/research-and-data/wjp-rule-law-index-2021/current-historical-data
+Retrieved: 2026-12-02T15:43:48+00:00
+HTTP-Status: 200
+Raw-SHA256: a837cd0a927b5563cde2882b78d79e77d4eaf44dbf112f61373a1061098d3771
+Raw-Bytes: 82997
+---
+Skip to main content
+
+ About Us 
+
+ Our Work 
+
+ Index 
+
+ News 
+
+ Stay up to date 
+
+ Donate 
+
+ Toggle navigation 
+
+ About Us 
+
+ Our Work 
+
+ Research and Data 
+
+ Access to Justice 
+
+ Country Reports 
+
+ World Justice Project EUROVOICES 
+
+ Environmental Governance Indicators for Latin America and the Caribbean 
+
+ Rule of Law in Mexico 
+
+ Rule of Law in the United States 
+
+ Why the UN Needs an Official SDG Indicator on Measuring Access to Civil Justice 
+
+ Scholarship 
+
+ Rule of Law Research Consortium 
+
+ Research Conferences 
+
+ The Twin Crises of Public Health and the Rule of Law 
+
+ Engagement 
+
+ World Justice Forum 
+
+ World Justice Challenge 
+
+ Asia Pacific Justice Forum 
+
+ Warsaw Principles for the Rule of Law 
+
+ Private Sector Partnership 
+
+ Rule of Law Solutions 
+
+ Anthony Lewis Journalism Prize 
+
+ Program Library 
+
+ Photo Essays 
+
+ Network 
+
+ Index 
+
+ News 
+
+ Stay up to date 
+
+ Donate 
+
+ About Us
+
+ The WJP is an independent, multidisciplinary organization working to advance the rule of law worldwide.
+
+ Overview 
+
+ What is the Rule of Law? 
+
+ Our Approach 
+
+ Mission 
+
+ Publications 
+
+ Who We Are 
+
+ Board of Directors 
+
+ Honorary Chairs 
+
+ Officers 
+
+ Leadership Council 
+
+ Our Team 
+
+ William H. Neukom 
+
+ Supporters 
+
+ Financials 
+
+ Connect 
+
+ Email Sign Up 
+
+ Podcast 
+
+ News 
+
+ Employment 
+
+ Contact 
+
+ Our Work
+
+ We engage advocates from across the globe and from multiple work disciplines to advance the rule of law.
+
+ Scholarship 
+
+ Rule of Law Research Consortium 
+
+ Research Conferences 
+
+ The Twin Crises of Public Health and the Rule of Law 
+
+ Research 
+
+ Access to Justice 
+
+ Country Reports 
+
+ World Justice Project EUROVOICES 
+
+ Environmental Governance Indicators for Latin America and the Caribbean 
+
+ Rule of Law in Mexico 
+
+ Rule of Law in the United States 
+
+ Why the UN Needs an Official SDG Indicator on Measuring Access to Civil Justice 
+
+ Engagement 
+
+ World Justice Forum 
+
+ World Justice Challenge 
+
+ Asia Pacific Justice Forum 
+
+ Warsaw Principles for the Rule of Law 
+
+ Private Sector Partnership 
+
+ Rule of Law Solutions 
+
+ Anthony Lewis Journalism Prize 
+
+ Program Library 
+
+ Photo Essays 
+
+ Network 
+
+ Current & Historical Data
+
+ The World Justice Project (WJP) Rule of Law Index® is a quantitative assessment tool designed by the World Justice Project to offer a detailed and comprehensive picture of the extent to which countries adhere to the rule of law in practice.
+
+ Factors of the WJP Rule of Law Index include:
+
+ Constraints on Government Powers
+
+ Absence of Corruption
+
+ Open Government
+
+ Fundamental Rights
+
+ Order and Security
+
+ Regulatory Enforcement 
+
+ Civil Justice
+
+ Criminal Justice
+
+ (Data is collected for a ninth factor measuring Informal Justice, but it is not used in aggregated scores and rankings. This is due to the complexities of these systems and the difficulties in measuring their fairness and effectiveness in a matter that is both systematic and comparable across countries.)  
+
+ The following dataset presents the overall, factor, and sub-factor scores for the countries and jurisdictions included in each iteration of the Index since 2012, where 1 signifies the highest score and 0 signifies the lowest score.  
+
+ Please note that, before 2015, scores across iterations of the Index are not strictly comparable. This is primarily due to two reasons. First, countries are scored relative to other countries in the sample. Ninety-seven (97) countries/jurisdictions were included in the 2012-2013 dataset. Ninety-nine (99) countries/jurisdictions were included in 2014. One hundred and two (102) countries/jurisdictions were included in 2015. One hundred and thirteen (113) countries/jurisdictions were included in 2016 and 2017-2018. One hundred and twenty-six (126) countries/jurisdictions are included in 2019. One hundred and twenty-eight (128) countries/jurisdictions are included in 2020. One hundred and thirty-nine (139) countries/jurisdictions are included in 2021. Second, the construction of the indicators and the underlying survey instruments were slightly revised with the publication of each report during those years. For these reasons, we ask all users to use caution in comparing scores over time, though it can be noted that indicator construction and WJP's survey instruments have remained relatively stable since 2015, so comparisons can be made with more confidence from 2015-2021.
+
+ Download .xlsx: 
+
+ Current & Historical Data (2021) 
+
+ Our Work 
+
+ Research and Data 
+
+ Access to Justice 
+
+ Country Reports 
+
+ The Rule of Law in Afghanistan 
+
+ The Rule of Law in Pakistan 
+
+ WJP Open Government Index 
+
+ Dimensions of Open Government 
+
+ Global Scores & Rankings 
+
+ Regional Scores & Rankings 
+
+ WJP Open Government Index Methodology 
+
+ World Justice Project EUROVOICES 
+
+ Environmental Governance Indicators for Latin America and the Caribbean 
+
+ Rule of Law in Mexico 
+
+ Rule of Law in the United States 
+
+ Why the UN Needs an Official SDG Indicator on Measuring Access to Civil Justice 
+
+ Scholarship 
+
+ Rule of Law Research Consortium 
+
+ Research Conferences 
+
+ 2014 WJP Scholars Conference 
+
+ Panel I: Concept & General Issues 
+
+ Panel II: The Rule of Law and its Antinomies 
+
+ Panel III: Issues in Measurement of Rule of Law 
+
+ Panel IV: Implementing Rule of Law in Practice 
+
+ Panel V: Empirical Applications 
+
+ Panel VI: Empirical Applications II 
+
+ 2016 WJP Scholars Conference 
+
+ 2018 WJP Scholars Conference 
+
+ Reducing Violence and Improving the Rule of Law 
+
+ The Twin Crises of Public Health and the Rule of Law 
+
+ Engagement 
+
+ World Justice Forum 
+
+ World Justice Challenge 
+
+ Access to Justice for All and the COVID-19 Pandemic: Recommendations for Action 
+
+ Accountable Governance and the COVID-19 Pandemic: Recommendations for Action 
+
+ Anti-Corruption and Open Government in the COVID-19 Pandemic: Recommendations for Action 
+
+ Fundamental Rights and Non-Discrimination in the COVID-19 Pandemic: Recommendations for Action 
+
+ World Justice Challenge 2021 Finalists Regional Showcase 
+
+ World Justice Challenge 2021 Finalists Regional Showcase: Africa and the Middle East 
+
+ World Justice Challenge 2021 Finalists Regional Showcase: Asia and the Pacific 
+
+ World Justice Challenge 2021 Finalists Regional Showcase: Europe, North America, and Central Asia 
+
+ World Justice Challenge 2021 Finalists Regional Showcase: Latin America and the Caribbean 
+
+ World Justice Challenge 2021 Live Awards Presentation 
+
+ Asia Pacific Justice Forum 
+
+ Warsaw Principles for the Rule of Law 
+
+ Private Sector Partnership 
+
+ Rule of Law Solutions 
+
+ Anthony Lewis Journalism Prize 
+
+ Program Library 
+
+ Photo Essays 
+
+ Network 
+
+ SDG Acceleration Actions 
+
+ Follow us:
+
+ RESOURCES
+
+ About Us 
+
+ Publications 
+
+ Our Network 
+
+ Privacy Policy 
+
+ Terms of Service 
+
+ Copyright Policy 
+
+ GET INVOLVED
+
+ Email Sign Up 
+
+ Employment 
+
+ Events 
+
+ Donate 
+
+ FOLLOW US
+
+ EMAIL US 
+
+ CONTACT US
+
+ Locations 
+
+ [email protected] 
+
+ World Justice Project is a 501(c)(3) - © World Justice Project 2008-2026 - View our privacy policy 
+
+Get the latest WJP News and Updates Sign Up

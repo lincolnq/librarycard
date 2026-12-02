@@ -1,0 +1,57 @@
+URL: https://www.worldbank.org/en/publication/worldwide-governance-indicators/usage-advisory
+Final-URL: https://www.worldbank.org/en/publication/worldwide-governance-indicators/usage-advisory
+Retrieved: 2026-12-02T15:43:46+00:00
+HTTP-Status: 200
+Raw-SHA256: 6eede498d63cb85b5c5aedc2957570b815a88efc55f9f189c83a2a942c4ac739
+Raw-Bytes: 36967
+---
+Home | Worldwide Governance Indicators 
+
+ Worldwide Governance Indicators
+
+ Composite indicators of governance in more than 200 economies.
+
+ The 2026 governance indicators are now published! 
+
+ Home 
+
+ Usage Advisory 
+
+ Interactive Data Access 
+
+ Documentation 
+
+ FAQ 
+
+ Project Updates 
+
+ Select a EDS Sub navigation page  selecting option, leaving this page 
+
+ Home 
+ Home 
+ Usage Advisory
+ Interactive Data Access 
+ Documentation 
+ FAQ 
+ Project Updates 
+
+ Usage Advisory
+
+ About the WGI 
+ The Worldwide Governance Indicators (WGI) are a research product of the staff of the World Bank with external contributions. The findings, interpretations, and conclusions expressed in this work do not necessarily reflect the views of the World Bank, its Board of Executive Directors, or the governments they represent, nor do they constitute an official World Bank rating of the quality of governance in a particular country. The World Bank does not guarantee the accuracy, completeness, or currency of the data included in this work and does not assume responsibility for any errors, omissions, or discrepancies in the information, or liability with respect to the use of or failure to use the information, methods, processes, or conclusions set forth.
+
+ Usage Advisory: 
+ This usage advisory aims to provide clarity on the limitations and appropriate use of the WGI data, ensuring that users are well-informed about the nature and scope of the indicators.  Please see the WGI FAQs for additional information.
+ Amalgamation of Survey Data and Expert Assessments:  The WGI are based on 35 data sources that fall into two broad categories: (1) surveys of households and firms (accounting for 14 data sources), and (2) expert assessments (accounting for 21 data sources).  Household and firm surveys capture the views of people living and working in the countries to which the data apply.  Expert assessments reflect the views and perceptions of experts employed and/or convened by the organizations producing the data sources. 
+ WGI is Derived from Subjective Perceptions-Based Data:  All the data used in the WGI is perceptions-based and inherently subjective. The views and perceptions of firms, experts and households matter because they make decisions based on those views and perceptions.
+ Governance Scores: Accordingly, the governance scores of countries in the WGI are intended to reflect general conclusions arising from the compilation of accumulated data, applying the methodology described. A country's scores may change from year to year because of variations in the underlying values in the source data, or in some cases, data availability. Scores are not intended to reflect a definitive statement or hierarchy of government performance or effectiveness.
+ Lag in Perception Changes:  Perceptions may be slower to change than actual governance reforms. As a result, there may be a delay between changes in laws, rules, and their implementation in any country and the perceptions of those changes captured in survey data and expert assessments.
+ Intended Use of WGI:  The WGI are intended for research and policy analysis purposes. WGI data are not intended to serve as definitive criteria for use in credit assessments, sovereign credit ratings, investment risk, or other critical financial decisions. Users are advised to carefully consider the strengths and limitations of the WGI in relation to the context and purpose of such decisions.
+
+ Third-Party Proprietary Data:
+ Certain data sources used in the Worldwide Governance Indicators (WGI) are provided under license or other data access agreements with third-party organizations—the Economist Intelligence Unit, Gallup World Poll, The PRS Group, S&P Global, and the World Economic Forum. To support transparency, the World Bank publishes only standardized, rescaled values derived from these sources. These published values are not the original data supplied by these third-party providers, do not disclose the underlying proprietary data, and do not make such data publicly available.
+ The standardized, rescaled values derived from these five sources may be used only for users’ own analysis, research, or educational activities. Users may not redistribute, republish, or otherwise make these standardized, rescaled values publicly available, in whole or in part, without prior authorization from the relevant third-party data provider.  Access to, or use of, the standardized, rescaled values made available by the World Bank does not create, imply, or evidence any license, data access right, or other relationship between the user and any third-party data provider. These terms take precedence over any other terms and conditions applicable to World Bank publications, whether provided on the World Bank websites or elsewhere. In the event of any conflict, these specific terms shall prevail.     
+
+ This site uses cookies to optimize functionality and give you the best possible experience. If you continue to navigate this website beyond this page, cookies will be placed on your browser. To learn more about cookies, click here . 
+
+ ×
