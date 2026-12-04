@@ -1,0 +1,192 @@
+{
+  "generated_at": "2026-12-04T19:14:29+00:00",
+  "sources_tested": 6,
+  "sources_failed": 0,
+  "total_active_sources": 36,
+  "results": [
+    {
+      "source_id": "oecd-crs",
+      "status": "healthy",
+      "status_since": "2026-11-30",
+      "passed": true,
+      "cases": [
+        {
+          "source_id": "oecd-crs",
+          "case": "kenya_malaria_2022_disbursements",
+          "passed": true,
+          "kind": null,
+          "message": "ok",
+          "seconds": 3.44,
+          "rows": 31
+        },
+        {
+          "source_id": "oecd-crs",
+          "case": "usa_to_kenya_health_2022",
+          "passed": true,
+          "kind": null,
+          "message": "ok",
+          "seconds": 2.01,
+          "rows": 30
+        }
+      ]
+    },
+    {
+      "source_id": "un-world-population-prospects",
+      "status": "healthy",
+      "status_since": "2026-11-30",
+      "passed": true,
+      "cases": [
+        {
+          "source_id": "un-world-population-prospects",
+          "case": "world_tfr_2100_by_variant",
+          "passed": true,
+          "kind": null,
+          "message": "ok",
+          "seconds": 2.32,
+          "rows": 3
+        },
+        {
+          "source_id": "un-world-population-prospects",
+          "case": "burundi_single_age_2000",
+          "passed": true,
+          "kind": null,
+          "message": "ok",
+          "seconds": 5.32,
+          "rows": 101
+        },
+        {
+          "source_id": "un-world-population-prospects",
+          "case": "togo_age5_2022_interim_update",
+          "passed": true,
+          "kind": null,
+          "message": "ok",
+          "seconds": 2.82,
+          "rows": 21
+        }
+      ]
+    },
+    {
+      "source_id": "unicef-data-warehouse",
+      "status": "healthy",
+      "status_since": "2026-11-30",
+      "passed": true,
+      "cases": [
+        {
+          "source_id": "unicef-data-warehouse",
+          "case": "kenya_under5_mortality_2015",
+          "passed": true,
+          "kind": null,
+          "message": "ok",
+          "seconds": 0.87,
+          "rows": 8
+        },
+        {
+          "source_id": "unicef-data-warehouse",
+          "case": "kenya_dtp3_2019",
+          "passed": true,
+          "kind": null,
+          "message": "ok",
+          "seconds": 0.5,
+          "rows": 1
+        },
+        {
+          "source_id": "unicef-data-warehouse",
+          "case": "kenya_subnational_child_mortality",
+          "passed": true,
+          "kind": null,
+          "message": "ok",
+          "seconds": 0.6,
+          "rows": 94
+        }
+      ]
+    },
+    {
+      "source_id": "unitedstates-congress-legislators",
+      "status": "healthy",
+      "status_since": "2026-11-24",
+      "passed": true,
+      "cases": [
+        {
+          "source_id": "unitedstates-congress-legislators",
+          "case": "current_full_roster",
+          "passed": true,
+          "kind": null,
+          "message": "ok",
+          "seconds": 0.07,
+          "rows": 539
+        },
+        {
+          "source_id": "unitedstates-congress-legislators",
+          "case": "historical_known_member",
+          "passed": true,
+          "kind": null,
+          "message": "ok",
+          "seconds": 0.22,
+          "rows": 1
+        },
+        {
+          "source_id": "unitedstates-congress-legislators",
+          "case": "senate_finance_membership",
+          "passed": true,
+          "kind": null,
+          "message": "ok",
+          "seconds": 0.05,
+          "rows": 111
+        }
+      ]
+    },
+    {
+      "source_id": "urban-education-data-ccd",
+      "status": "healthy",
+      "status_since": "2026-11-24",
+      "passed": true,
+      "cases": [
+        {
+          "source_id": "urban-education-data-ccd",
+          "case": "delaware_finance_2019",
+          "passed": true,
+          "kind": null,
+          "message": "ok",
+          "seconds": 1.12,
+          "rows": 46
+        },
+        {
+          "source_id": "urban-education-data-ccd",
+          "case": "delaware_enrollment_2020_total",
+          "passed": true,
+          "kind": null,
+          "message": "ok",
+          "seconds": 0.21,
+          "rows": 45
+        }
+      ]
+    },
+    {
+      "source_id": "us-foreign-assistance",
+      "status": "healthy",
+      "status_since": "2026-11-30",
+      "passed": true,
+      "cases": [
+        {
+          "source_id": "us-foreign-assistance",
+          "case": "kenya_health_fy2023_disbursements",
+          "passed": true,
+          "kind": null,
+          "message": "ok",
+          "seconds": 2.22,
+          "rows": 300
+        },
+        {
+          "source_id": "us-foreign-assistance",
+          "case": "usaid_disbursements_by_fiscal_year_summary",
+          "passed": true,
+          "kind": null,
+          "message": "ok",
+          "seconds": 0.59,
+          "rows": 2386
+        }
+      ]
+    }
+  ],
+  "quarantine_overdue": []
+}
