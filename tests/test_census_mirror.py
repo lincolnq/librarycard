@@ -131,3 +131,28 @@ def test_census_partition_keys_are_row_columns():
     for a in (acs.ADAPTER, pl.ADAPTER):
         assert set(a.mirror_required) <= set(a.mirror_partition_keys)
     assert mirror.MAX_CHUNK_BYTES <= 32_000_000
+
+
+def test_acs_latest_year_skips_embargoed_release(monkeypatch):
+    """Before a release date www2.census.gov serves a 200 HTML rejection page for the embargoed files (#25)."""
+    import datetime as dt
+    import types
+
+    class FakeDate(dt.date):
+        @classmethod
+        def today(cls):
+            return cls(2026, 12, 8)
+
+    def head(url, params=None):
+        if "/2026/" in url:
+            raise http.SourceError(f"HTTP 404 from {url}", kind="http", url=url, status=404)
+        ctype = "text/html; charset=utf-8" if "/2025/" in url else ""
+        return types.SimpleNamespace(headers={"content-type": ctype} if ctype else {})
+
+    monkeypatch.setattr(acs.dt, "date", FakeDate)
+    monkeypatch.setattr(http, "head", head)
+    acs._latest_cache.clear()
+    try:
+        assert acs.latest_year("5yr") == 2024
+    finally:
+        acs._latest_cache.clear()
