@@ -1,0 +1,12 @@
+Excerpt of metadata shipped inside the download (POLICY Licensing rule 8)
+URL: https://databank.worldbank.org/data/download/FINDEX_CSV.zip (redirects to https://databankfiles.worldbank.org/public/ddpext_download/FINDEX_CSV.zip)
+Retrieved: 2026-12-08 (HTTP Last-Modified: Tue, 16 Dec 2025 23:33:08 GMT; ETag 0x8DE3CFB785B2A78)
+Archive sha256: a84c612909be0ecf619a78c42b6343d7f28d438a54782d772264fd688292556d
+Member: FINDEXSeries.csv (3313 series rows), column 'License Type'
+Counts of 'License Type' values: {'CC BY-4.0': 3313}
+
+Example row (mobileaccount.t.d):
+  Indicator Name: Mobile money account  (% age 15+)
+  Long definition: The percentage of respondents who report personally using a mobile money service in the past year, (% age 15+)
+  Source: Global Findex Database
+  License Type: CC BY-4.0

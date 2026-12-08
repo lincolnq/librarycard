@@ -1,0 +1,66 @@
+URL: https://data.imf.org/en/datasets/IMF.STA:FAS
+Final-URL: https://data.imf.org/en/datasets/IMF.STA:FAS
+Retrieved: 2026-12-08T22:03:29+00:00
+HTTP-Status: 200
+Raw-SHA256: 8c99ebd621fc52c90048cea8a90ec2368f038e27fd5574dfde5105a7400f2783
+Raw-Bytes: 306922
+---
+Skip to main menu Skip to main content 
+
+ English 
+
+ IMF DATA
+ SIGN IN 
+ Help 
+
+ Data Home 
+ Datasets 
+ FAS 
+ Financial Access Survey (FAS)
+ API 
+ VIEW DATA 
+ DOWNLOAD 
+
+ The Financial Access Survey (FAS) dataset includes annual statistics on financial service access and usage. Selected data series are disaggregated by gender (male and female), the type of financial service provider (e.g., commercial banks, credit unions, and microfinance institutions) and the type of customer (e.g., households and SMEs). 
+
+ Metadata 
+
+ Highlights : 
+ FAS 2025 Annual Report: Fintech, a Catalyst for Financial Services Access, Innovation, and Growth ,
+ FAS Guidelines and Manual ,
+ FAS History ,
+ FAS Frequently Asked Questions 
+
+ Latest Updates
+
+ PRESS RELEASE
+
+ IMF Releases the 2025 Financial Access Survey Results
+
+ Documents 
+ Financial Access Survey (FAS) All Documents 
+
+ API 
+
+ Excel Add-in 
+
+ Release Calendar 
+
+ Datasets 
+
+ Tables 
+
+ Dashboards 
+
+ Documents 
+
+ Videos 
+
+ News 
+
+ About Research Countries Capacity Development News Events 
+ Videos Data Publications Social Media Hub Annual Report Copyright and Usage 
+ Privacy Notice Contact Us Careers Glossary Scam Alert IMF Brand 
+ عربي 中文 FRANÇAIS 日本語 Русский Español 
+
+ © 2026 INTERNATIONAL MONETARY FUND. ALL RIGHTS RESERVED.

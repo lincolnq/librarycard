@@ -44,5 +44,7 @@
  "rule of law index": "wjp-rule-of-law-index",
  "worldwide governance indicators": "worldbank-wgi",
  "control of corruption government effectiveness": "worldbank-wgi",
- "world justice project civil justice criminal justice": "wjp-rule-of-law-index"
+ "world justice project civil justice criminal justice": "wjp-rule-of-law-index",
+ "mobile money account ownership survey": "worldbank-global-findex",
+ "registered mobile money accounts agents transactions": "imf-financial-access-survey"
 }

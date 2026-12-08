@@ -54,7 +54,8 @@ A source may be onboarded only if **all** of these hold:
      environment/disasters as they bear on policy.
    - **Global health & development**: population and demographic health, disease burden, mortality, nutrition,
      immunisation, maternal and child health, health systems, development finance and foreign aid (by any donor),
-     and humanitarian needs. Prefer sources with sub-national (`admin1`/`admin2`) detail or project-level records.
+     humanitarian needs, and financial inclusion (account ownership, mobile money, access to financial services;
+     added at the operator's request, 2026-12-08). Prefer sources with sub-national (`admin1`/`admin2`) detail or project-level records.
    Out-of-domain candidates go to `ops/queue.yaml` with reason `scope`.
 5. **Complements Google Data Commons** where possible. Data Commons (catalog id `data-commons`)
    already serves many headline indicators through its own MCP server. Prefer microdata,
