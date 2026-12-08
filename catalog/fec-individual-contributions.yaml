@@ -70,7 +70,7 @@ license:
   commercial_use: "no"
   attribution: "Federal Election Commission, Contributions by individuals file (indiv<YY>), FEC bulk data, https://www.fec.gov/data/browse-data/?tab=bulk-data. Contributor information may not be sold or used to solicit contributions or for commercial purposes (52 U.S.C. 30111(a)(4))."
   evidence: evidence/licenses/fec-individual-contributions/
-  checked_at: "2026-11-25"
+  checked_at: "2026-12-08"
   notes: >-
     Served under POLICY §Scope 3's exception for statutory disclosure of political contributions, with its guardrails.
     Redistribution allowed under §Licensing rule 9 (federal work, no copyright terms). The statutory sale-or-use
@@ -116,6 +116,6 @@ related: [fec-all-candidates]
 status: healthy
 status_reason: Onboarded; contract tests pass.
 status_since: "2026-11-25"
-last_verified: "2026-11-25"
+last_verified: "2026-12-08"
 adapter: fec_individual_contributions
 adapter_version: 1.0.0
