@@ -1,0 +1,133 @@
+schema_version: 1
+id: worldbank-global-findex
+name: Global Findex Database 2025 — account ownership, mobile money, digital payments, saving and borrowing, 2011-2024
+publisher:
+  name: World Bank
+  url: https://www.worldbank.org/
+  type: intergovernmental
+homepage: https://www.worldbank.org/en/publication/globalfindex
+description: >-
+  Survey-based indicators of how adults (age 15+) use financial services: account ownership at banks and with mobile
+  money providers, how often people deposit, send and withdraw mobile money, digital payments, saving, borrowing,
+  financial resilience, and (from 2024) mobile phone and internet use. The World Bank compiles them from nationally
+  representative surveys carried out with the Gallup World Poll in more than 160 economies, in rounds dated 2011, 2014,
+  2017, 2021/2022 and 2024. Each value is a percentage of a stated population, for all adults and for twelve
+  demographic groups (women, men, young, older, education, income, rural, urban, labour force). This is the
+  demand-side view of mobile money (who has and uses an account); imf-financial-access-survey gives the supply-side
+  counts (registered accounts, agents, transaction values). librarycard serves all 3,313 series from the World Bank's
+  own bulk file, including the demographic breakdowns.
+domains: [international_development, economy]
+tags: [findex, global-findex, financial-inclusion, mobile-money, mobile-money-account, account-ownership, unbanked, banking, digital-payments, digital-financial-services, savings, borrowing, credit, remittances, financial-resilience, mobile-phone, internet-use, digital-connectivity, gender-gap, world-bank, worldbank, gallup-world-poll, survey, m-pesa, fintech]
+coverage:
+  geography: World — 162 economies (World Bank codes, including the United States, Kosovo XKX, West Bank and Gaza PSE, Taiwan TWN, Hong Kong SAR) plus 12 aggregates (WLD world; EAP, ECA, LAC, MNA, SAS, SSA regions; LIC, LMC, UMC, HIC, LMY income groups). Not every economy is surveyed in every round.
+  countries: ["AE", "AF", "AL", "AM", "AO", "AR", "AT", "AU", "AZ", "BA", "BD", "BE", "BF", "BG", "BH", "BI", "BJ", "BO", "BR", "BT", "BW", "BY", "BZ", "CA", "CD", "CF", "CG", "CH", "CI", "CL", "CM", "CN", "CO", "CR", "CY", "CZ", "DE", "DJ", "DK", "DO", "DZ", "EC", "EE", "EG", "ES", "ET", "FI", "FR", "GA", "GB", "GE", "GH", "GM", "GN", "GR", "GT", "HK", "HN", "HR", "HT", "HU", "ID", "IE", "IL", "IN", "IQ", "IR", "IS", "IT", "JM", "JO", "JP", "KE", "KG", "KH", "KM", "KR", "KW", "KZ", "LA", "LB", "LK", "LR", "LS", "LT", "LU", "LV", "LY", "MA", "MD", "ME", "MG", "MK", "ML", "MM", "MN", "MR", "MT", "MU", "MV", "MW", "MX", "MY", "MZ", "NA", "NE", "NG", "NI", "NL", "NO", "NP", "NZ", "OM", "PA", "PE", "PH", "PK", "PL", "PR", "PS", "PT", "PY", "QA", "RO", "RS", "RU", "RW", "SA", "SD", "SE", "SG", "SI", "SK", "SL", "SN", "SO", "SS", "SV", "SY", "SZ", "TD", "TG", "TH", "TJ", "TM", "TN", "TR", "TT", "TW", "TZ", "UA", "UG", "US", "UY", "UZ", "VE", "VN", "XK", "YE", "ZA", "ZM", "ZW"]
+  geographic_granularity: [nation]
+  time_range:
+    start: "2011"
+    end: "2024"
+    notes: >-
+      Survey rounds 2011, 2014, 2017, 2021 and 2024 (roughly every three years, not annual). For the fourth round the file has 135 economies under 2021 and 16 others under 2022 (Azerbaijan, Botswana, DR Congo, Comoros, Ethiopia,
+      The Gambia, Guatemala, Lesotho, Madagascar, Mexico, Mauritania, Niger, Eswatini, Chad, Viet Nam, Yemen), whose
+      values are under year 2022. Most series exist only for recent rounds; 2011 has the fewest.
+  temporal_granularity: irregular
+  unit_of_observation: Economy (or aggregate) x indicator series x survey round
+access:
+  method: bulk_download
+  endpoints:
+    - url: https://databank.worldbank.org/data/download/FINDEX_CSV.zip
+      description: >-
+        DataBank bulk download for source 28 (Global Findex database), ~80 MB zip with FINDEXCSV.csv (one row per
+        economy x series, one column per survey year), FINDEXCountry.csv (region, income group) and FINDEXSeries.csv
+        (definitions, licence). Redirects to databankfiles.worldbank.org. The adapter reshapes it to long format.
+  formats: [csv]
+  rate_limits: None published.
+  auth: none
+  notes: >-
+    The same indicators are on the publisher's download page as GlobalFindexDatabase2025.csv/.xlsx
+    (https://www.worldbank.org/en/publication/globalfindex/download-data) and in the World Bank API
+    (api.worldbank.org/v2, source=28). Respondent-level microdata are in the World Bank Microdata Library
+    (https://microdata.worldbank.org/index.php/catalog/7860) under that library's own terms and are not served here.
+    Report, methodology and questionnaire: https://www.worldbank.org/en/publication/globalfindex. Overlap with Data Commons was not checked (its API needs a key).
+update:
+  cadence: irregular
+  expected_lag: About a year after fieldwork (the 2024 round was published in 2025); a new round roughly every three years.
+  notes: The bulk file is also regenerated for corrections between rounds (last modified 2025-12-16).
+change_detection:
+  method: http_headers
+  url: https://databankfiles.worldbank.org/public/ddpext_download/FINDEX_CSV.zip
+  headers: [etag, last-modified]
+  poll_interval_days: 7
+  notes: >-
+    The DataBank bulk file is regenerated only when the Findex database is updated, so its ETag and Last-Modified move
+    on new rounds and corrections. The adapter fails loudly if the files, header or the demographic suffix numbering
+    change.
+license:
+  name: Creative Commons Attribution 4.0 International (CC BY 4.0), World Bank terms
+  spdx: CC-BY-4.0
+  url: https://datacatalog.worldbank.org/public-licenses
+  redistribution: allowed
+  commercial_use: "yes"
+  attribution: >-
+    World Bank, The Global Findex Database 2025 (https://www.worldbank.org/en/publication/globalfindex). Licensed
+    under CC BY 4.0. Reshaped by librarycard from the World Bank's DataBank bulk file (one row per economy, series and
+    survey year, with the demographic group split out of the series code); values unchanged.
+  evidence: evidence/licenses/worldbank-global-findex/
+  checked_at: "2026-12-08"
+key_variables:
+  - name: country_code
+    label: Economy or aggregate code
+    definition: World Bank three-letter code (ISO 3166-1 alpha-3 for most economies; XKX Kosovo). Aggregates are WLD, EAP, ECA, LAC, MNA, SAS, SSA, LIC, LMC, UMC, HIC, LMY and have null region and income_group.
+  - name: indicator_code
+    label: Publisher series code
+    definition: "The World Bank's series code, e.g. mobileaccount.t.d (mobile money account), account.t.d (any account), fiaccount.t.d (bank or similar institution account), fin17b (saved using a mobile money account). A suffix .1 to .12 marks a demographic group."
+  - name: base_indicator
+    label: Series code without the demographic suffix
+    definition: Derived by librarycard from indicator_code so that one indicator's breakdowns can be selected together; equal to indicator_code when group is 'all'.
+  - name: group
+    label: Demographic group
+    definition: "Derived by librarycard from the series-code suffix: all (no suffix), women (.1), men (.2), young 15-24 (.3), older 25+ (.4), primary_or_less (.5), secondary_or_more (.6), poorest_40 (.7), richest_60 (.8), rural (.9), urban (.10), out_of_labor_force (.11), in_labor_force (.12)."
+  - name: indicator_name
+    label: Indicator name
+    definition: The publisher's name, which states the population the percentage is of, e.g. "(% age 15+)", "(% with a phone, age 15+)" or "(% without an account, age 15+)".
+  - name: year
+    label: Survey round year
+    definition: 2011, 2014, 2017, 2021, 2022 or 2024 (see coverage notes for 2021 vs 2022).
+  - name: value
+    label: Survey estimate
+    unit: percent (0-100)
+    definition: Weighted share of the population named in indicator_name. Aggregates are population-weighted averages computed by the World Bank.
+  - name: region
+    label: World Bank region
+    definition: Region from the file's FINDEXCountry.csv, labelled with its classification year, e.g. "Sub-Saharan Africa (FY24)"; income_group likewise. Current classification applied to every round.
+caveats:
+  - >-
+    These are sample-survey estimates (approximately 1,000 adults per economy and round, per the publisher's methodology page), not counts. The file gives no margins of error; differences of a few percentage points between economies, groups or
+    rounds are often within sampling error, and demographic breakdowns are less precise than the all-adults figure.
+  - >-
+    "Mobile money account" (mobileaccount.t.d) means the respondent personally used a mobile money service in the past
+    year. It is not comparable with provider-side counts of registered or active accounts (imf-financial-access-survey),
+    where one person can hold several accounts and dormant accounts are counted. Many economies, mostly high-income ones, have no value for mobile money series; missing is not zero.
+  - >-
+    Read the population in each indicator name. Most series are "% age 15+", but series with suffix .s and some others
+    use a narrower base (e.g. "% with a phone", "% without an account", "% of mobile money account owners"); these
+    cannot be compared with or added to all-adult percentages.
+  - >-
+    Not annual. Rounds are 2011, 2014, 2017, 2021 and 2024; 16 economies have their fourth-round values under 2022 instead of 2021. Question wording and the set of indicators changed between rounds, so many series have only
+    one or two points, and a long series may reflect wording changes as well as real change. Survey mode can differ between economies and rounds; see the publisher's methodology page.
+  - >-
+    Regional aggregates EAP, ECA, LAC, MNA and SSA exclude high-income economies (MNA is 'Middle East, North Africa, Afghanistan & Pakistan') and use the World Bank's fiscal-year 2024 classification for every round. The World Bank excludes the
+    Russian Federation from the ECA average for most indicators. Aggregates exist for fewer series than economies do.
+  - >-
+    `group` defaults to 'all'. On the hosted server a query that does not filter on group returns only the all-adults
+    series; pass group (e.g. women, rural) with the base indicator code to get breakdowns. Rural/urban breakdowns
+    exist for fewer economies and rounds.
+  - >-
+    librarycard reshaped the publisher's wide file (one column per survey year) into one row per economy, series and
+    year, dropped empty cells, and added base_indicator and group from the series code; numbers are unchanged.
+related: [imf-financial-access-survey, worldbank-wgi, data-commons]
+status: healthy
+status_reason: Onboarded; contract tests pass.
+status_since: "2026-12-08"
+last_verified: "2026-12-08"
+adapter: worldbank_global_findex
+adapter_version: 1.0.0

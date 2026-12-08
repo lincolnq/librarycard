@@ -1,0 +1,60 @@
+URL: https://www.worldbank.org/en/publication/globalfindex/download-data
+Final-URL: https://www.worldbank.org/en/publication/globalfindex/download-data
+Retrieved: 2026-12-08T22:07:41+00:00
+HTTP-Status: 200
+Raw-SHA256: 164c033d864184f9428d9342a9363fa43543566c32bb29f3fe15dcab16cb39dd
+Raw-Bytes: 42052
+---
+The Global Findex Database 2025 
+
+ The Global Findex Database 2025
+
+ Home 
+
+ Report 
+
+ Visualizations 
+
+ Download data 
+
+ Resources 
+
+ Archive 
+
+ Methodology 
+
+ Select a EDS Sub navigation page  selecting option, leaving this page 
+
+ Home 
+ Home 
+ Report 
+ Visualizations 
+ Download data
+ Resources 
+ Archive 
+ Methodology 
+
+ Download data
+
+ The Global Findex Database provides almost 300 indicators on topics such as mobile phone ownership, internet use, digital safety, account ownership, payments, saving, credit, and financial resilience. Global Findex data are reported for all indicators by country, region, and income group. Data are also included summarized by gender, income (adults living in the wealthiest 60% and poorest 40% of households), labor force participation (adults in and out of the workforce), age (young and older adults), and rural and urban residence. Available indicators are reported for 2024, 2021, 2017, 2014, and 2011.
+
+ Country-level data :  Excel  (.xlsx) | Excel  (.csv) |  Stata  (.dta) |  World Bank Databank 
+ Individual-level data :  World Bank Microdata Library 
+ Visualize the data: 
+ Visit Data360 to download and visualize the data
+ View country data visualizations here 
+ Replicate any figure from the Global Findex 2025 report with the data tool here 
+ Download the Questionnaire:  
+ Findex Questionnaire:   English  |   Arabic  | Chinese |  French  | Hindi |  Portugese | Russian |  Spanish  | Urdu 
+ Connectivity Questionnaire:  English  |   Arabic  | Chinese |  French  | Hindi |  Portugese | Russian |  Spanish  | Urdu 
+ All languages available upon request. Reach out to  globalfindex@worldbank.org 
+ Download report 
+
+ Data Documentation 
+ Methodology 
+ Glossary 
+ Archive 
+
+ This site uses cookies to optimize functionality and give you the best possible experience. If you continue to navigate this website beyond this page, cookies will be placed on your browser. To learn more about cookies, click here . 
+
+ ×

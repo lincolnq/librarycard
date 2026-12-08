@@ -89,3 +89,15 @@ queued:
       srhdpeuwpubsa.blob.core.windows.net, 92.7 MB in total), 33 TB indicators have none, and the only indicator list is
       the site's undocumented /api/datadot/ OData endpoint. Evidence and details in evidence/licenses/who-data-portal/NOTES.md.
     added: "2026-12-01"
+  - id: gsma-mobile-money-metrics
+    name: GSMA Mobile Money Metrics / Global Mobile Money Dataset (industry-reported accounts, agents, transaction values; deployment tracker)
+    homepage: https://www.gsma.com/solutions-and-impact/connectivity-for-good/mobile-money/gsma-mobile-money-metrics/
+    reason: publisher_blocked
+    detail: >-
+      Checked 2026-12-08 while onboarding mobile money data (worldbank-global-findex, imf-financial-access-survey).
+      www.gsma.com answers scripts with HTTP 403 and a Cloudflare JavaScript challenge (cf-mitigated: challenge) on the
+      Mobile Money Metrics pages, so neither the data files nor the terms could be read; no official keyless API or
+      bulk host was found. GSMA is an industry association (not a government, IGO or research institution), so POLICY
+      Scope 1 also needs a judgment before onboarding. If the terms become readable, expect link_only unless they
+      clearly allow redistribution.
+    added: "2026-12-08"

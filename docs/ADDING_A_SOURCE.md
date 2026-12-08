@@ -221,6 +221,11 @@ Access
 - **World Bank DataBank bulk files** (`databank.worldbank.org/data/download/<CODE>_CSV.zip`, e.g. `WGI_CSV.zip`) are keyless,
   small, carry a `License Type` per series in `<CODE>Series.csv`, and redirect to `databankfiles.worldbank.org` (whose
   ETag/Last-Modified make a good release signal).
+- **IMF Data API** (`api.imf.org/external/sdmx/2.1`, keyless): ask for CSV with the header
+  `Accept: application/vnd.sdmx.data+csv;version=1.0.0` (a `format=` parameter is ignored and you get XML). Unknown
+  codes return 200 with a header only. The CSV mixes observation rows with series-attribute rows that have no
+  `TIME_PERIOD`; `OBS_VALUE` is in full units and `SCALE` is only the display scale. IMF terms forbid automated bulk
+  download and put duties on redistributors → `link_only`, and adapters must require a country or indicator.
 - **Single-page-app hosts answer 200 with HTML for files that don't exist** (worldjusticeproject.org: a guessed
   next-edition URL returns the web app). `http.download` rejects it as kind `parse` with "HTML page"; treat that like a
   404 when probing for a newer file.

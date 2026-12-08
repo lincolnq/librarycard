@@ -1,0 +1,137 @@
+schema_version: 1
+id: imf-financial-access-survey
+name: IMF Financial Access Survey (FAS) — mobile money accounts, agents and transactions; bank branches, ATMs, deposits and loans, 2004 onward
+publisher:
+  name: International Monetary Fund (IMF), Statistics Department
+  url: https://www.imf.org/
+  type: intergovernmental
+homepage: https://data.imf.org/en/datasets/IMF.STA:FAS
+description: >-
+  Annual supply-side statistics on access to and use of financial services, reported to the IMF by central banks and
+  financial regulators of about 190 economies since 2004. For mobile money it gives the number of registered and
+  active accounts, registered and active agent outlets, the number and value of transactions, and outstanding
+  balances; it also covers bank branches, ATMs, depositors, borrowers, deposits and loans by type of institution, with
+  some series split by sex. Each series is published as a count or amount and normalised per adult, per square km or as
+  a share of GDP. These are administrative counts of accounts and transactions (the supply side); for survey estimates
+  of the share of adults who use mobile money see worldbank-global-findex. Not mirrored: librarycard's hosted server
+  only describes this source; the local server fetches from the IMF's API.
+domains: [international_development, economy]
+tags: [imf, fas, financial-access-survey, financial-inclusion, mobile-money, mobile-money-accounts, mobile-money-agents, mobile-money-transactions, registered-accounts, active-accounts, agent-outlets, atm, bank-branches, depositors, borrowers, deposits, loans, microfinance, digital-financial-services, fintech, m-pesa, central-bank, supply-side]
+coverage:
+  geography: World — about 190 reporting economies (IMF country codes; ISO3 for most, but Kosovo is KOS and West Bank and Gaza is WBG). No regional aggregates. About 90 economies have reported a mobile money series at some point (about 75 for recent years).
+  countries: ["AD", "AE", "AF", "AG", "AI", "AL", "AM", "AO", "AR", "AT", "AU", "AW", "AZ", "BA", "BB", "BD", "BE", "BF", "BG", "BH", "BI", "BJ", "BN", "BO", "BR", "BS", "BT", "BW", "BY", "BZ", "CA", "CD", "CF", "CG", "CH", "CI", "CL", "CM", "CN", "CO", "CR", "CV", "CW", "CY", "CZ", "DE", "DJ", "DK", "DM", "DO", "DZ", "EC", "EE", "EG", "ES", "ET", "FI", "FJ", "FM", "FR", "GA", "GB", "GD", "GE", "GH", "GM", "GN", "GQ", "GR", "GT", "GW", "GY", "HK", "HN", "HR", "HT", "HU", "ID", "IE", "IL", "IN", "IQ", "IR", "IS", "IT", "JM", "JO", "JP", "KE", "KG", "KH", "KI", "KM", "KN", "KR", "KW", "KZ", "LA", "LB", "LC", "LI", "LK", "LR", "LS", "LT", "LU", "LV", "LY", "MA", "MC", "MD", "ME", "MG", "MH", "MK", "ML", "MN", "MO", "MR", "MS", "MT", "MU", "MV", "MW", "MX", "MY", "MZ", "NA", "NE", "NG", "NI", "NL", "NO", "NP", "NR", "NZ", "OM", "PA", "PE", "PG", "PH", "PK", "PL", "PS", "PT", "PW", "PY", "QA", "RO", "RS", "RU", "RW", "SA", "SB", "SC", "SD", "SE", "SG", "SI", "SK", "SL", "SM", "SN", "SR", "SS", "ST", "SV", "SY", "SZ", "TD", "TG", "TH", "TJ", "TL", "TN", "TO", "TR", "TT", "TZ", "UA", "UG", "US", "UY", "UZ", "VC", "VE", "VN", "VU", "WS", "XK", "YE", "ZA", "ZM", "ZW"]
+  geographic_granularity: [nation]
+  time_range:
+    start: "2004"
+    end: "2025"
+    notes: Annual. Mobile money series start when a country began reporting them (Kenya 2007). The latest year is partial until all authorities have reported.
+  temporal_granularity: annual
+  unit_of_observation: Country x series (indicator, institution sector, customer sector, sex, transformation) x year
+access:
+  method: api
+  endpoints:
+    - url: https://api.imf.org/external/sdmx/2.1/data/IMF.STA,FAS/{COUNTRY}.{INDICATOR}....{TYPE_OF_TRANSFORMATION}.
+      description: >-
+        IMF Data SDMX 2.1 REST API, dataflow IMF.STA:FAS. Key = COUNTRY.INDICATOR.SECTOR.COUNTERPARTY_SECTOR.SEX.
+        TYPE_OF_TRANSFORMATION.FREQUENCY ('+' joins values, empty = all); startPeriod/endPeriod select years. The
+        adapter asks for SDMX-CSV with the header "Accept: application/vnd.sdmx.data+csv;version=1.0.0".
+  formats: [csv, xml]
+  rate_limits: None published for the keyless API. IMF's site terms forbid automated bulk download without permission; the adapter requires a country or indicator on every request and never fetches the whole dataflow.
+  auth: none
+  notes: >-
+    Dataset page with the data explorer, FAS Guidelines and Manual, and annual reports:
+    https://data.imf.org/en/datasets/IMF.STA:FAS. Structure (dimensions and code lists):
+    https://api.imf.org/external/sdmx/2.1/dataflow/IMF.STA/FAS?references=all. Mobile money indicator codes: FA67
+    registered accounts, FA63 active accounts, FA57 registered agent outlets, FA5 active agent outlets, FA66 number of
+    transactions, FA65 value of transactions, FA64 outstanding balances, FA1 transactions per active account.
+update:
+  cadence: annual
+  expected_lag: The annual release (autumn) adds the previous calendar year; late reporters are added through the year.
+  notes: The API is refreshed between annual releases as authorities report or revise.
+change_detection:
+  method: regex
+  url: https://data.imf.org/en/datasets/IMF.STA:FAS
+  pattern: 'FAS (20\d\d) Annual Report'
+  poll_interval_days: 14
+  notes: >-
+    The dataset page's Highlights link names the latest annual report ("FAS 2025 Annual Report"); the year moves once
+    per annual release. Routine refreshes do not move it, and nothing is mirrored. Layout changes surface through the
+    adapter's header check in the contract tests.
+license:
+  name: IMF Copyright and Usage terms, Special Terms for Statistical Data (free reuse with attribution; conditions on redistributors; commercial reuse by permission)
+  spdx: null
+  url: https://www.imf.org/en/about/copyright-and-terms
+  redistribution: link_only
+  commercial_use: unclear
+  attribution: >-
+    Source: International Monetary Fund, Financial Access Survey (FAS), https://data.imf.org/en/datasets/IMF.STA:FAS.
+    Retrieved through the IMF Data API by librarycard; observations without a value are omitted and columns renamed,
+    values unchanged. Use is subject to the IMF's Copyright and Usage terms
+    (https://www.imf.org/en/about/copyright-and-terms).
+  evidence: evidence/licenses/imf-financial-access-survey/
+  checked_at: "2026-12-08"
+  notes: >-
+    The IMF lets users "download, extract, copy, create derivative works, publish, distribute, and use" its data with
+    attribution, but adds a duty on redistributors to promote their users' compliance, asks for permission before
+    "any potential commercial reuse", forbids automated bulk download without permission and reserves the right to
+    terminate access. POLICY Licensing rule 7 (conditions on downstream users) makes this link_only. See NOTES.md.
+key_variables:
+  - name: country_code
+    label: Country code
+    definition: IMF country code as published (ISO 3166-1 alpha-3 for most; KOS Kosovo, WBG West Bank and Gaza). No country names are returned.
+  - name: indicator
+    label: FAS indicator code
+    definition: "Publisher code, e.g. FA67 registered mobile money accounts, FA63 active mobile money accounts, FA57/FA5 registered/active mobile money agent outlets, FA66 number and FA65 value of mobile money transactions, FA64 outstanding balances, FA18 ATMs. indicator_name gives the label."
+  - name: transformation
+    label: Unit or normalisation
+    definition: "Publisher's TYPE_OF_TRANSFORMATION: NUM number; XDC domestic currency; POGDP percent of GDP; PTADLT_NUM per 1,000 adults; PHTADLT_NUM per 100,000 adults; PTKM2_NUM per 1,000 square km; PONFC percent of non-financial corporations."
+  - name: value
+    label: Observation value
+    unit: depends on transformation
+    definition: Publisher's OBS_VALUE in full units (XDC values are units of national currency, not millions). Renamed from OBS_VALUE.
+  - name: year
+    label: Reference year
+    definition: Calendar year (TIME_PERIOD). Stocks such as accounts and outlets are end-of-year; transactions are totals during the year.
+  - name: sector
+    label: Institution type
+    definition: "Publisher's SECTOR code for the reporting institution type (e.g. COMBANK commercial banks, CUCC credit unions, MFI microfinance institutions); _Z (not applicable) for mobile money series. counterparty_sector is the customer type (S14 households, SMES small and medium enterprises)."
+  - name: sex
+    label: Sex of account holder
+    definition: _T total, F female, M male (only some deposit and loan series are split by sex).
+  - name: display_scale
+    label: Publisher's display scale
+    definition: Power of ten the IMF's own tables display the value in (6 = shown in millions). `value` is already in full units; do not multiply by it.
+caveats:
+  - >-
+    Use is subject to the IMF's terms: attribute as "Source: International Monetary Fund, Financial Access Survey
+    (FAS)" with a link, state any transformation you make, pass these terms on if you redistribute the data, and ask
+    the IMF (copyright@imf.org) before commercial reuse. The IMF also does not permit use of its content to train
+    large language models without permission. librarycard does not mirror this source.
+  - >-
+    Accounts are not people. Registered and active mobile money accounts count accounts, and one person can hold
+    several (Kenya reports more than 2,000 registered accounts per 1,000 adults), while survey sources such as
+    worldbank-global-findex count adults who use mobile money. Never present per-adult account figures as the share of
+    adults with an account.
+  - >-
+    Coverage is uneven: about 90 economies have ever reported a mobile money series (about 75 for recent years), and start years
+    differ. Missing observations are omitted from results and mean "not reported", not zero. The most recent year is
+    incomplete. Cross-country totals or regional sums built from this data undercount.
+  - >-
+    Definitions vary by country and over time (authorities apply their own rule for what counts as an "active" account or outlet; some report registered and active agent outlets as the same number). The IMF marks breaks and
+    definitional differences in country notes that this API response does not carry; check the dataset page before
+    comparing levels across countries or reading a jump as real growth.
+  - >-
+    Each series is repeated in several transformations (count, per 1,000 adults, per 1,000 km2, % of GDP). Filter on
+    `transformation`; do not sum or average across them. Values in domestic currency (XDC) are nominal and in
+    different currencies, so they cannot be compared or added across countries without conversion.
+  - >-
+    The publisher's series_name for registered mobile money agent outlets in number form (FA57, NUM) reads
+    "Geographical Outreach"; indicator_name uses the IMF code list's label instead. Country codes are the IMF's
+    (KOS, WBG), which differ from World Bank codes (XKX, PSE) when joining with other sources.
+related: [worldbank-global-findex, data-commons]
+status: healthy
+status_reason: Onboarded; contract tests pass.
+status_since: "2026-12-08"
+last_verified: "2026-12-08"
+adapter: imf_financial_access_survey
+adapter_version: 1.0.0
