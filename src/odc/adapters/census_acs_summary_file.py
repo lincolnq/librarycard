@@ -110,7 +110,11 @@ def latest_year(dataset: str) -> int:
     this = dt.date.today().year
     for y in range(this, FIRST_YEAR - 1, -1):
         try:
-            http.head(_dat_url(y, dataset, "B01003"))
+            r = http.head(_dat_url(y, dataset, "B01003"))
+            if "html" in r.headers.get("content-type", "").lower():
+                # Embargoed release: the files exist behind HTTP auth before the public release date. HEAD answers
+                # 401 and the GET fallback can get a CDN-cached 200 "Request Rejected" HTML page. Not published yet.
+                continue
             _latest_cache[dataset] = y
             return y
         except SourceError as e:
@@ -139,7 +143,7 @@ def _clean(v: str | None):
 
 class CensusAcsSummaryFile(SourceAdapter):
     source_id = "census-acs-summary-file"
-    version = "1.1.0"
+    version = "1.1.1"
     usage = ("Pick a detailed table id (e.g. B19013 = median household income, B01003 = total population, "
              "B17001 = poverty status) and a geography. Columns are <TABLE>_E### (estimate) and <TABLE>_M### "
              "(90% margin of error); `metadata.variable_labels` maps them to labels. Table ids are listed in "
