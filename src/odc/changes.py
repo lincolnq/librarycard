@@ -58,8 +58,28 @@ def probe_csv(url: str) -> tuple[bool, str]:
     return ok, f"HTTP {r.status_code} {ctype.split(';')[0]}{extra}".strip()
 
 
+MAX_ITEMS = 5000
+
+
 def fingerprint(cd: dict) -> tuple[str, str]:
     """Return (fingerprint, human-readable detail)."""
+    return fingerprint_with_items(cd)[:2]
+
+
+def diff_items(previous: list[str] | None, current: list[str] | None) -> tuple[list[str], list[str]] | None:
+    """(added, removed) between two item lists, or None when either side is unknown."""
+    if previous is None or current is None:
+        return None
+    a, b = set(previous), set(current)
+    return sorted(b - a), sorted(a - b)
+
+
+def fingerprint_with_items(cd: dict) -> tuple[str, str, list[str] | None]:
+    """Return (fingerprint, human-readable detail, items).
+
+    ``items`` is the full list behind a list-valued signal (regex matches, or a json_field path that yields a list of
+    scalars), so the monitor can say what was added or removed: the detail string is truncated and two long lists
+    usually look identical in it. None for other signals or lists longer than MAX_ITEMS."""
     method = cd["method"]
     url = cd["url"]
     params = cd.get("params")
@@ -75,11 +95,11 @@ def fingerprint(cd: dict) -> tuple[str, str]:
             # every flip into a "change" (and a re-ingest).
             ok, why = probe_csv(cd["preferred_url"])
             detail += f"; preferred_url {'served' if ok else 'not served'} ({why})"
-        return hashlib.sha256(json.dumps(vals, sort_keys=True).encode()).hexdigest()[:16], detail
+        return hashlib.sha256(json.dumps(vals, sort_keys=True).encode()).hexdigest()[:16], detail, None
     r = http.request("GET", url, params=params, retries=2)
     if method == "content_hash":
         h = hashlib.sha256(r.content).hexdigest()
-        return h[:16], f"sha256={h[:16]} bytes={len(r.content)}"
+        return h[:16], f"sha256={h[:16]} bytes={len(r.content)}", None
     if method == "json_field":
         try:
             data = r.json()
@@ -88,12 +108,18 @@ def fingerprint(cd: dict) -> tuple[str, str]:
         paths = cd["json_path"] if isinstance(cd["json_path"], list) else [cd["json_path"]]
         vals = {p: extract_json_path(data, p) for p in paths}
         s = json.dumps(vals, sort_keys=True, default=str)
-        return hashlib.sha256(s.encode()).hexdigest()[:16], s[:400]
+        items = None
+        if len(paths) == 1:
+            v = vals[paths[0]]
+            if isinstance(v, list) and len(v) <= MAX_ITEMS and all(isinstance(x, (str, int, float)) for x in v):
+                items = sorted({str(x) for x in v})
+        return hashlib.sha256(s.encode()).hexdigest()[:16], s[:400], items
     if method == "regex":
         rx = re.compile(cd["pattern"])
         found = [m.group(1) if m.groups() else m.group(0) for m in rx.finditer(r.text)]
         if not found:
             raise SourceError(f"pattern {cd['pattern']!r} matched nothing at {url}", kind="schema", url=url)
-        s = json.dumps(sorted(set(found)))
-        return hashlib.sha256(s.encode()).hexdigest()[:16], f"matches={s[:300]}"
+        uniq = sorted(set(found))
+        s = json.dumps(uniq)
+        return hashlib.sha256(s.encode()).hexdigest()[:16], f"matches={s[:300]}", uniq if len(uniq) <= MAX_ITEMS else None
     raise ValueError(f"unknown change_detection method {method}")

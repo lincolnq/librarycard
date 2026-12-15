@@ -35,8 +35,8 @@ def test_json_path():
 
 def test_detect_lifecycle(cat, monkeypatch):
     sid = "noaa-nclimgrid-daily"
-    fps = iter([("aaa", "d1"), ("aaa", "d1"), ("bbb", "d2")])
-    monkeypatch.setattr(dc, "fingerprint", lambda cd: next(fps))
+    fps = iter([("aaa", "d1", None), ("aaa", "d1", None), ("bbb", "d2", None)])
+    monkeypatch.setattr(dc, "fingerprint_with_items", lambda cd: next(fps))
     state = {}
     r1 = dc.run(cat, state, force_all=True, only={sid})
     assert r1["changed"] == [] and state[sid]["fingerprint"] == "aaa"  # baseline, no report
@@ -46,12 +46,44 @@ def test_detect_lifecycle(cat, monkeypatch):
     assert r3["changed"][0]["previous_detail"] == "d1" and r3["changed"][0]["new_detail"] == "d2"
 
 
+def test_detect_reports_added_and_removed_items(cat, monkeypatch):
+    """List-valued signals: the truncated detail usually looks identical, so the report names what moved."""
+    sid = "unicef-data-warehouse"
+    fps = iter([("aaa", "m", ["A(1.0)", "B(1.0)"]), ("bbb", "m", ["A(1.0)", "B(1.1)", "C(1.0)"]), ("ccc", "h", None)])
+    monkeypatch.setattr(dc, "fingerprint_with_items", lambda cd: next(fps))
+    state = {}
+    dc.run(cat, state, force_all=True, only={sid})
+    assert state[sid]["items"] == ["A(1.0)", "B(1.0)"]
+    ch = dc.run(cat, state, force_all=True, only={sid})["changed"][0]
+    assert ch["added"] == ["B(1.1)", "C(1.0)"] and ch["removed"] == ["B(1.0)"]
+    _, body = fi.changed_body(ch, cat.get(sid) if hasattr(cat, "get") else None)
+    assert "| Added | `B(1.1)`, `C(1.0)` |" in body and "| Removed | `B(1.0)` |" in body
+    ch = dc.run(cat, state, force_all=True, only={sid})["changed"][0]  # no item list now: no diff claimed
+    assert "added" not in ch and "items" not in state[sid]
+
+
+def test_fingerprint_items(monkeypatch):
+    from odc import changes
+
+    class R:
+        text = "Dataflow=UNICEF:CME(1.0) Dataflow=UNICEF:PT(1.0) Dataflow=UNICEF:CME(1.0)"
+
+        def json(self):
+            return {"value": [{"Code": "SEX"}, {"Code": "AGEGROUP"}]}
+    monkeypatch.setattr(changes.http, "request", lambda *a, **k: R())
+    fp, detail, items = changes.fingerprint_with_items({"method": "regex", "url": "https://x", "pattern": r"UNICEF:([A-Z]+\([0-9.]+\))"})
+    assert items == ["CME(1.0)", "PT(1.0)"] and changes.fingerprint({"method": "regex", "url": "https://x", "pattern": r"UNICEF:([A-Z]+\([0-9.]+\))"}) == (fp, detail)
+    assert changes.fingerprint_with_items({"method": "json_field", "url": "https://x", "json_path": "value[*].Code"})[2] == ["AGEGROUP", "SEX"]
+    assert changes.fingerprint_with_items({"method": "json_field", "url": "https://x", "json_path": "value"})[2] is None
+    assert changes.diff_items(None, ["a"]) is None and changes.diff_items(["a", "b"], ["b", "c"]) == (["c"], ["a"])
+
+
 def test_detect_errors_need_two_strikes(cat, monkeypatch):
     sid = "noaa-nclimgrid-daily"
 
     def boom(cd):
         raise SourceError("down", kind="network")
-    monkeypatch.setattr(dc, "fingerprint", boom)
+    monkeypatch.setattr(dc, "fingerprint_with_items", boom)
     state = {}
     r1 = dc.run(cat, state, force_all=True, only={sid})
     assert r1["unreachable"] == [] and len(r1["errors_below_threshold"]) == 1

@@ -49,6 +49,8 @@ The monitor (`monitor/detect_changes.py`) polls each source every `poll_interval
 fingerprint with the previous one. The first observation is a baseline (never reported). A changed fingerprint
 opens/updates a `source-changed` issue. Choose a signal that moves on **new releases, schema/methodology changes,
 moved files or license changes** — not on every routine data refresh (that would open an issue daily).
+For list-valued signals (`regex`, or a `json_field` path that yields a list of scalars) the monitor keeps the full list
+in its state and the issue names the items **added** and **removed**, because the truncated detail rarely shows them.
 
 | method | config | fingerprint | good for |
 |---|---|---|---|

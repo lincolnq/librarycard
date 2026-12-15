@@ -13,7 +13,7 @@ Methods (catalog field ``change_detection.method``):
   regex         fingerprint = all matches of ``pattern`` in the response body
   none          never polled (restricted / catalog-only entries)
 
-State file (JSON): {source_id: {fingerprint, detail, last_checked, last_changed,
+State file (JSON): {source_id: {fingerprint, detail, items (list-valued signals only), last_checked, last_changed,
 consecutive_errors, last_error}}. First observation records a baseline and is
 NOT reported as a change. Errors are only reported as ``unreachable`` after
 UNREACHABLE_AFTER consecutive failures, so one flaky poll doesn't open an issue.
@@ -34,7 +34,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from odc import http  # noqa: E402
 from odc.catalog import Catalog  # noqa: E402
 from odc.http import SourceError  # noqa: E402,F401
-from odc.changes import extract_json_path, fingerprint  # noqa: E402,F401
+from odc.changes import diff_items, extract_json_path, fingerprint, fingerprint_with_items  # noqa: E402,F401
 
 UNREACHABLE_AFTER = 2
 
@@ -69,7 +69,7 @@ def run(cat: Catalog, state: dict, force_all: bool = False, only: set[str] | Non
             continue
         report["checked"].append(sid)
         try:
-            fp, detail = fingerprint(cd)
+            fp, detail, items = fingerprint_with_items(cd)
         except Exception as ex:  # noqa: BLE001
             kind = getattr(ex, "kind", "error")
             st["consecutive_errors"] = st.get("consecutive_errors", 0) + 1
@@ -88,8 +88,15 @@ def run(cat: Catalog, state: dict, force_all: bool = False, only: set[str] | Non
                 "new_fingerprint": fp, "new_detail": detail,
                 "previous_checked": st.get("last_checked"),
             })
+            d = diff_items(st.get("items"), items)
+            if d is not None:
+                report["changed"][-1]["added"], report["changed"][-1]["removed"] = d
             st["last_changed"] = t.isoformat()
         st.update({"fingerprint": fp, "detail": detail, "last_checked": t.isoformat(), "consecutive_errors": 0})
+        if items is not None:
+            st["items"] = items
+        else:
+            st.pop("items", None)
         st.pop("last_error", None)
         if prev is None:
             st["baseline_at"] = t.isoformat()
