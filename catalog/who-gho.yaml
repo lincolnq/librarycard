@@ -63,7 +63,7 @@ license:
   commercial_use: "no"
   attribution: "WHO, <dataset or indicator title>, Global Health Observatory, <year>, accessed <date>; with acknowledgement of the country or countries that provided the underlying data."
   evidence: evidence/licenses/who-gho/
-  checked_at: "2026-11-30"
+  checked_at: "2026-12-15"
   notes: >-
     The terms grant use only "for public health purposes", allow only minimal alteration without written authorisation,
     prohibit sale and use with the promotion of a commercial enterprise, and let WHO terminate the licence and require
@@ -99,6 +99,6 @@ related: [data-commons, unicef-data-warehouse]
 status: healthy
 status_reason: Onboarded; contract tests pass.
 status_since: "2026-11-30"
-last_verified: "2026-11-30"
+last_verified: "2026-12-15"
 adapter: who_gho
 adapter_version: 1.0.0
