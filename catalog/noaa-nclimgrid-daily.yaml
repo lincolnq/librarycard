@@ -45,9 +45,12 @@ update:
 change_detection:
   method: http_headers
   url: https://noaa-nclimgrid-daily-pds.s3.amazonaws.com/doc/nclimgrid-daily_status-web.txt
-  headers: [etag, last-modified]
+  headers: [etag]
   poll_interval_days: 7
-  notes: The status file is NCEI's changelog for the product (versions, methodology, format changes). Routine daily data updates do not touch it.
+  notes: >-
+    The status file is NCEI's changelog for the product (versions, methodology, format changes). Routine daily data
+    updates do not touch it. ETag only (the S3 content MD5): NOAA re-uploads the unchanged file from time to time, which
+    moves Last-Modified but not the content (2026-12-03, issue #31).
 license:
   name: NOAA Open Data Dissemination (NODD) — open, use as desired
   spdx: null
@@ -56,7 +59,7 @@ license:
   commercial_use: "yes"
   attribution: "NOAA National Centers for Environmental Information, nClimGrid-Daily (v1.0.0) area averages, via the NOAA Open Data Dissemination program. Values reshaped by open-data-catalog; not endorsed by NOAA."
   evidence: evidence/licenses/noaa-nclimgrid-daily/
-  checked_at: "2026-11-24"
+  checked_at: "2026-12-15"
 key_variables:
   - name: fips
     definition: 5-digit county FIPS (or 2-digit state FIPS), converted by the adapter from NCEI's own state numbering.
@@ -87,6 +90,6 @@ related: [fema-disaster-declarations]
 status: healthy
 status_reason: Onboarded; contract tests pass.
 status_since: "2026-11-24"
-last_verified: "2026-11-24"
+last_verified: "2026-12-15"
 adapter: noaa_nclimgrid_daily
 adapter_version: 1.1.0

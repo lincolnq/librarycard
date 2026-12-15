@@ -12,6 +12,14 @@
   (https://data.unicef.org/data-for-action/unicef-indicators-on-the-state-of-children-and-women-now-100-percent-open-data-compliant/),
   summarised as: in June 2021 UNICEF attached the CC BY 3.0 IGO licence to its indicators on children and women as the
   last step of making them open data. Not saved as a snapshot (no fetchable page); recorded here as corroboration only.
+- `2026-12-15-data-unicef-org-terms-of-use-unavailable.txt` — https://data.unicef.org/terms-of-use/ — FETCH FAILED 2026-12-15T14:08:07+00:00: HTTP 403 from https://data.unicef.org/terms-of-use/: <!DOCTYPE html><html lang="en-US"><head><title>Just a moment...</title><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><meta htt
+- `2026-12-15-www-unicef-org-legal.txt` — https://www.unicef.org/legal — retrieved 2026-12-15T14:08:08+00:00 — sha256 be58adec31c95e0a…
+- `2026-12-15-hdx-package-show-unicef-cme-pnd.txt` — https://data.humdata.org/api/3/action/package_show?id=unicef-cme-pnd — retrieved 2026-12-15T14:08:09+00:00 — sha256 83de51e40e7bebeb…
+- `2026-12-15-hdx-package-show-unicef-im-dtp3.txt` — https://data.humdata.org/api/3/action/package_show?id=unicef-im-dtp3 — retrieved 2026-12-15T14:08:38+00:00 — sha256 186c556c842e1797…
+- 2026-12-15 re-check (dataflow-list change signal, issue #32): both HDX records still carry the same licence fields
+  (`cc-by-igo` / "CC BY 3.0 IGO"); www.unicef.org/legal page text is identical to 2026-11-30; data.unicef.org/terms-of-use
+  is still behind the Cloudflare challenge (not worked around). Classification unchanged. The HDX licence-list search
+  was not re-run.
 
 ## Operative terms
 - `2026-11-30-data-unicef-org-terms-of-use-unavailable.txt`: data.unicef.org (including /terms-of-use/ and the data

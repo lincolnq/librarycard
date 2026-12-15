@@ -180,6 +180,10 @@ def changed_body(c: dict, e: dict | None) -> tuple[str, str]:
         f"| Previous | `{c.get('previous_detail')}` (checked {c.get('previous_checked')}) |\n"
         f"| Now | `{c['new_detail']}` |\n"
     )
+    if "added" in c or "removed" in c:
+        def fmt(xs):
+            return trunc(", ".join(f"`{x}`" for x in xs)) if xs else "none"
+        details += f"| Added | {fmt(c.get('added') or [])} |\n| Removed | {fmt(c.get('removed') or [])} |\n"
     body = f"""## Upstream change detected: `{sid}`
 
 The monitor (no LLM) saw the publisher's change signal move. This may be a routine data release, a

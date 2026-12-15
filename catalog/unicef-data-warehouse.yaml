@@ -72,7 +72,7 @@ license:
   commercial_use: "yes"
   attribution: "UNICEF Data Warehouse, data.unicef.org (UNICEF Division of Data, Analytics, Planning and Monitoring). Licence: CC BY 3.0 IGO. Cite the indicator's DATA_SOURCE (e.g. UN IGME, WHO/UNICEF WUENIC, WHO/UNICEF JMP) where given."
   evidence: evidence/licenses/unicef-data-warehouse/
-  checked_at: "2026-11-30"
+  checked_at: "2026-12-15"
   notes: >-
     UNICEF's own dataset records for these SDMX queries (UNICEF Data and Analytics, HQ, on HDX) carry CC BY 3.0 IGO;
     data.unicef.org/terms-of-use could not be fetched (Cloudflare challenge). Mirror limited to UNICEF and UNICEF-led
@@ -114,6 +114,6 @@ related: [data-commons, who-gho]
 status: healthy
 status_reason: Onboarded; contract tests pass.
 status_since: "2026-11-30"
-last_verified: "2026-11-30"
+last_verified: "2026-12-15"
 adapter: unicef_data_warehouse
 adapter_version: 1.0.0

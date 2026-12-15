@@ -4,6 +4,10 @@
 - `2026-11-24-registry-opendata-aws-noaa-nclimgrid.txt` — https://registry.opendata.aws/noaa-nclimgrid/ — retrieved 2026-11-24T23:24:12+00:00 — sha256 a52a2e16a6a45144…
 - `2026-11-24-www-noaa-gov-information-technology-open-data-dissemination-unavailable.txt` — https://www.noaa.gov/information-technology/open-data-dissemination — FETCH FAILED 2026-11-24T23:24:12+00:00: HTTP 403 from https://www.noaa.gov/information-technology/open-data-dissemination: <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
 <HTML><HEAD><M
+- `2026-12-15-registry-opendata-aws-noaa-nclimgrid.txt` — https://registry.opendata.aws/noaa-nclimgrid/ — retrieved 2026-12-15T14:08:06+00:00 — sha256 a84852d3a8492f09…
+- `2026-12-15-www-noaa-gov-information-technology-open-data-dissemination-unavailable.txt` — https://www.noaa.gov/information-technology/open-data-dissemination — FETCH FAILED 2026-12-15T14:08:07+00:00: HTTP 403 from https://www.noaa.gov/information-technology/open-data-dissemination: <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd"> <HTML><HEAD><M
+- 2026-12-15 re-check (status-file Last-Modified touched, issue #31): AWS registry page text identical to 2026-11-24
+  (raw size differs by one byte); www.noaa.gov NODD page still returns 403 to our client. Classification unchanged.
 
 ## Operative terms
 - registry-opendata-aws snapshot (the NOAA Open Data Dissemination listing for this bucket), section "License": "NOAA data disseminated through NODD are open to the public and can be used as desired."

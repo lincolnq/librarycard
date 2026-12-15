@@ -12,6 +12,11 @@
 
 Also relied on (shared FEC evidence, not re-snapshotted): `evidence/licenses/fec-all-candidates/` (FEC data.json
 `licence` excerpt, fecgov/FEC LICENSE.md, privacy policy).
+- `2026-12-15-www-fec-gov-updates-sale-or-use-contributor-information.txt` — https://www.fec.gov/updates/sale-or-use-contributor-information/ — retrieved 2026-12-15T14:08:05+00:00 — sha256 a9d7dc13e5c1f367…
+- `2026-12-15-c-gov-campaign-finance-data-contributions-individuals-file-description.txt` — https://www.fec.gov/campaign-finance-data/contributions-individuals-file-description/ — retrieved 2026-12-15T14:08:05+00:00 — sha256 4cdb7822fd121d26…
+- `2026-12-15-www-fec-gov-data-browse-data.txt` — https://www.fec.gov/data/browse-data/?tab=bulk-data — retrieved 2026-12-15T14:08:06+00:00 — sha256 1720da9e7eeafee3…
+- 2026-12-15 re-check (weekly file regeneration, issue #30): page text of all three is identical to the 2026-12-08
+  snapshots. Classification unchanged.
 
 ## Operative terms
 - `*-sale-or-use-contributor-information.txt`: "Under the Federal Election Campaign Act (the Act), information about
