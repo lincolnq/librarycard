@@ -13,8 +13,9 @@ description: >-
   US and OECD/DAC sector and activity. Plus the publisher's own summary tables (filter `table`): annual totals by
   managing agency, funding agency and account, country, OECD/DAC sector and USG sector, for multi-year or
   all-country questions such as USAID disbursements per year, and the budget dataset (requests and appropriations).
-  Compiled from agencies' own financial reporting. Served from the site contractor's S3 copies of the official CSVs
-  dated 2026-09-02 (the September 2026 release). Data Commons has only recipient-level aggregates of all donors' aid;
+  Compiled from agencies' own financial reporting. Transactions come from the official complete CSV dated 2026-10-30
+  (the October 2026 release), supplied by the librarycard operator; the summary and budget tables from the site
+  contractor's S3 copies dated 2026-09-02 (the September 2026 release). Data Commons has only recipient-level aggregates of all donors' aid;
   this source adds the US government's own transaction records, agencies, accounts and partners back to FY1946.
 domains: [foreign_aid, international_development, government_spending, global_health]
 tags: [foreign-assistance, foreign-aid, foreignassistance-gov, us-foreign-aid, usaid, state-department, pepfar,
@@ -33,10 +34,10 @@ coverage:
     start: "1946"
     end: "2026"
     notes: >-
-      US fiscal years (Oct-Sep, named by the year they end) 1946-2026 in the 2026-09-02 file. Before FY2001 there
+      US fiscal years (Oct-Sep, named by the year they end) 1946-2026 in the 2026-10-30 file. Before FY2001 there
       are only a few hundred to a few thousand rows a year (Greenbook-style country/program totals); activity-level
-      reporting grows from FY2001 and is fullest from about FY2008. FY2026 is partial (27,824 rows against
-      ~260,000 for FY2024) and FY2025 is still filling in. '1976tq' is the July-September 1976 transition quarter.
+      reporting grows from FY2001 and is fullest from about FY2008. FY2026 is partial (39,125 rows against
+      ~259,000 for FY2024) and FY2025 is still filling in. '1976tq' is the July-September 1976 transition quarter.
   temporal_granularity: annual
   unit_of_observation: >-
     Table 'transactions' (default): one financial transaction (an obligation or a disbursement) of one activity, for
@@ -48,13 +49,15 @@ access:
   endpoints:
     - url: https://s3.amazonaws.com/files.explorer.devtechlab.com/us_foreign_aid_complete.csv
       description: >-
-        The file actually read: DevTech Systems' (the ForeignAssistance.gov contractor's) S3 copy of the official
-        complete CSV, 3,753,448,682 bytes, Last-Modified 2026-09-02, ETag "fa6633c50e525e3dafc26ff71fb0b4fa-219".
+        DevTech Systems' (the ForeignAssistance.gov contractor's) S3 copy of the official complete CSV, 3,753,448,682
+        bytes, Last-Modified 2026-09-02, ETag "fa6633c50e525e3dafc26ff71fb0b4fa-219". Read for local fetches; the
+        mirror holds the newer operator-supplied 2026-10-30 file and is not rebuilt from an older upstream file.
         Keyless; the adapter reads it with HTTP Range requests (binary search on the Country ID sort order, then
         one sequential stream per country or mirror unit).
     - url: https://foreignassistance.gov/static/us_foreign_aid_complete.csv
       description: >-
-        The official file (3,775,113,209 bytes, Last-Modified 2026-10-30). It sits behind a Cloudflare bot challenge
+        The official file (3,775,113,209 bytes, Last-Modified 2026-10-30); the mirror's transactions come from a copy
+        of it supplied by the operator on 2026-12-17 (adapter 1.2.0, ODC_FA_OPERATOR_COPY). It sits behind a Cloudflare bot challenge
         (HTTP 403, cf-mitigated: challenge), which we never try to pass; on 2026-11-30 the challenge was intermittent
         (some plain HEADs got 200 text/csv). The adapter makes one plain HEAD of it per run and reads it only if that
         returns HTTP 200 with a CSV content type; if a later request in the same fetch or mirror plan is challenged,
@@ -80,8 +83,11 @@ access:
   rate_limits: None published. S3 serves ~22 MB/s to one client.
   auth: none
   notes: >-
-    Operator decision 2026-11-30 (evidence/licenses/us-foreign-assistance/NOTES.md): use the contractor's S3 copy,
-    labelled as the September 2026 release, because the official host blocks automated clients. Data dictionary:
+    Operator decisions (evidence/licenses/us-foreign-assistance/NOTES.md): 2026-11-30, use the contractor's S3 copy,
+    labelled as the September 2026 release, because the official host blocks automated clients; 2026-12-17, the
+    operator supplied the official 2026-10-30 complete CSV, which the mirror's transactions now come from (adapter
+    1.2.0: with ODC_FA_OPERATOR_COPY set it reads that local file; without it, a mirror rebuild is skipped while the
+    only upstream file is older than 2026-10-30). Data dictionary:
     https://foreignassistance.gov/static/DataDictionary_ForeignAssistancegov.pdf (official, challenged) and the S3
     copy https://s3.amazonaws.com/files.explorer.devtechlab.com/DataDictionary_ForeignAssistancegov.pdf (prepared
     2026-07-01). Mirror: all 3,990,705 rows, partitioned by Country Code and Fiscal Year (one partition is one
@@ -103,6 +109,8 @@ change_detection:
   poll_interval_days: 7
   notes: >-
     Fingerprints the S3 object's ETag and Last-Modified (they change only when the contractor uploads a new copy).
+    Rebuilds (fingerprint change or 30-day age) are skipped while the S3 file is older than the operator-supplied
+    2026-10-30 file the mirror holds, so the mirror never goes back to an older release.
     The summary and budget files are uploaded with the complete file (all dated 2026-09-02) and are not fingerprinted
     separately; each re-ingest reads their current copies, and the mirror is re-ingested at least every 30 days.
     Each check also makes one plain HEAD of the official file (preferred_url) and records in the detail whether it
@@ -151,7 +159,7 @@ key_variables:
     definition: Transaction amount in US dollars of the year of the transaction. Negative values are de-obligations or refunds.
   - name: Constant Dollar Amount
     label: Amount, constant USD
-    unit: USD at constant prices (FY2025 dollars in the 2026-09-02 file)
+    unit: USD at constant prices (FY2025 dollars in the 2026-09-02 and 2026-10-30 files)
     definition: Inflation-adjusted amount; the base year is not stated in the data dictionary (constant/current = 1.0 for FY2025 rows).
   - name: current_amount
     label: Total, current USD (summary and budget tables)
@@ -185,13 +193,14 @@ caveats:
   - >-
     Tables: without a `table` filter you get table 'transactions' (one row per transaction; needs narrow filters, up
     to ~260,000 rows a fiscal year). The summary tables (summary_managing_agency, summary_funding_agency,
-    summary_country, summary_dac_sector, summary_usg_sector) are the publisher's own aggregates from the same
-    2026-09-02 release, not librarycard computations; use them for totals across years, countries or agencies, e.g.
+    summary_country, summary_dac_sector, summary_usg_sector) are the publisher's own aggregates from the
+    2026-09-02 (September 2026) release, not librarycard computations; use them for totals across years, countries or agencies, e.g.
     "how much did USAID disburse per year": table summary_managing_agency, Managing Agency Acronym 'USAID',
     Transaction Type Name 'Disbursements', then sum current_amount by Fiscal Year over every Country Code row (one
     fetch of about 2,400 rows for FY2011-2025; request `columns` and limit 5000). summary_country totals all agencies
-    per country; summary_dac_sector is worldwide by sector with no country. The summaries are computed from the same
-    release as the transactions (USAID disbursements to Kenya in FY2023: $680,084,453 in both on 2026-11-30). The summaries start in FY2001,
+    per country; summary_dac_sector is worldwide by sector with no country. The summaries are one release older than the
+    transactions (September vs October 2026), so sums of transaction rows can differ slightly from them, mostly in
+    FY2025-2026; older years agree (USAID disbursements to Kenya in FY2023: $680,084,453 in both). The summaries start in FY2001,
     except obligations in summary_country (FY1946+).
   - >-
     Budget data: table 'budget' and the Transaction Type Names 'Appropriated and Planned' and "President's Budget
@@ -200,11 +209,11 @@ caveats:
     the budget rows are under Managing Agency 'N/A' (Not applicable - Budget Data), so filter Transaction Type Name
     even when you filter an agency.
   - >-
-    Source file: these rows come from the ForeignAssistance.gov site contractor's (DevTech Systems) S3 copies of the
-    official complete CSV and of the summary and budget CSVs, all dated 2026-09-02 (labelled here as the September
-    2026 release). The official file on
-    foreignassistance.gov is dated 2026-10-30, is newer, and may contain updated or added transactions; we cannot
-    read it because the site blocks automated clients. ForeignAssistance.gov (U.S. Department of State) is the
+    Source files: table 'transactions' comes from the official complete CSV on foreignassistance.gov dated
+    2026-10-30 (the October 2026 release, 3,775,113,209 bytes, 4,003,635 rows), downloaded in a browser by the
+    librarycard operator and supplied on 2026-12-17, because the site blocks automated clients. The summary and
+    budget tables come from the site contractor's (DevTech Systems) S3 copies dated 2026-09-02 (the September 2026
+    release); the October summary files were not supplied. ForeignAssistance.gov (U.S. Department of State) is the
     official source: cite it, and check the site for the latest figures.
   - >-
     Obligations vs disbursements (Transaction Type Name): an obligation is a binding commitment of funds (e.g.
@@ -219,11 +228,13 @@ caveats:
     for annual totals.
   - >-
     Current vs constant dollars: Current Dollar Amount is nominal USD; Constant Dollar Amount is inflation-adjusted.
-    The data dictionary does not state the base year; in the 2026-09-02 file constant equals current for FY2025, so
+    The data dictionary does not state the base year; in the 2026-09-02 and 2026-10-30 files constant equals current
+    for FY2025, so
     the base is FY2025 dollars. The base moves with releases, so do not mix constant amounts from different
     releases.
   - >-
-    Partial latest years: FY2026 is far from complete (27,824 rows against ~260,000 for FY2024) and FY2025 is still
+    Partial latest years: FY2026 is far from complete (39,125 transaction rows in the October 2026 file against
+    ~259,000 for FY2024) and FY2025 is still
     filling in; agencies report with lags of several months and revise earlier years. The summary tables show the
     same thing (USAID disbursements: $43.8 billion in FY2023, $32.5 billion in FY2024, $23.7 billion in FY2025 and
     $1.1 billion in FY2026 in the 2026-09-02 file). A low recent total does not mean aid fell; say which years are
@@ -267,4 +278,4 @@ status_reason: Onboarded; contract tests pass.
 status_since: "2026-11-30"
 last_verified: "2026-11-30"
 adapter: us_foreign_assistance
-adapter_version: 1.1.0
+adapter_version: 1.2.0

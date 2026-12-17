@@ -36,7 +36,8 @@ MAX_DOWNLOAD_BYTES = int(os.environ.get("ODC_MAX_DOWNLOAD_BYTES", str(1_500_000_
 class SourceError(Exception):
     """The publisher could not be reached or returned something unusable.
 
-    ``kind`` is one of: network, http, parse, empty, schema. The monitor and the
+    ``kind`` is one of: network, http, parse, empty, schema, keep_current (mirror: upstream is older than the
+    current mirror; `odc mirror` skips instead of failing). The monitor and the
     contract runner use it to classify failures in needs-repair issues.
     """
 

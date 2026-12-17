@@ -103,3 +103,20 @@ Status: **onboarded 2026-11-30** as `catalog/us-foreign-assistance.yaml` from th
 - Personal data: none. The summaries hold agency, account, country, sector, transaction type, fiscal year and amounts. The budget file
   (63,030 rows, checked 2026-11-30) has 327 distinct Activity Names, all budget lines such as "Budget for Development Assistance"; no
   implementing partners.
+
+## Operator-supplied official file (2026-12-17)
+- The operator downloaded the official complete CSV (`https://foreignassistance.gov/static/us_foreign_aid_complete.csv`,
+  Last-Modified 2026-10-30) in a browser and shared it with the maintainer agent as a zip via a Google Drive link on
+  2026-12-17. The agent did not contact the challenged host to get it.
+- Zip: 117,488,197 bytes, sha256 `a6a73b0fcf7e32b5fb4899fe5f3dfc7f8dc9a0bafe64f1fe06fad05983e8b0a7`, holding
+  `us_foreign_aid_complete.csv` (plus a macOS `__MACOSX/` resource-fork entry, ignored).
+- Checks: the CSV is 3,775,113,209 bytes, exactly the Content-Length the official host reported for the 2026-10-30 file;
+  the header is the expected 56 columns; 4,003,635 rows, none malformed; fiscal years through FY2026 (39,125 FY2026 rows,
+  vs 27,824 in the 2026-09-02 S3 copy). USAID disbursements to Kenya in FY2023 are $680,084,453, as in the September files.
+  No publisher checksum is published, so the size match and layout checks are the integrity check.
+- Use: the mirror's `transactions` table is built from this file (adapter 1.2.0, `ODC_FA_OPERATOR_COPY`), labelled the
+  **October 2026 release** and described as operator-supplied in the caveats, notes and metadata. The summary and budget
+  files were not supplied and stay on the 2026-09-02 S3 copies (September 2026 release), labelled as such.
+- Classification unchanged (allowed / commercial_use yes): same Government Work, same publisher, same terms.
+- The local copy was deleted after ingest; it is not stored in R2 (the R2 REST API caps objects at ~100 MB). A rebuild
+  from an older upstream file is skipped (`keep_current`), so a re-ingest needs this file again or a newer upstream file.
