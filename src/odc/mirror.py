@@ -514,6 +514,10 @@ def run(source_ids: list[str] | None, only_due: bool, dry_run: bool, out_root: P
             report["published"].append({"source_id": sid, "release": m["release"], "rows": m["row_count"],
                                         "bytes": sum(m["pack_bytes"]), "seconds": m["ingest_seconds"]})
         except Exception as ex:  # noqa: BLE001 - keep going; failures become needs-repair issues
+            if getattr(ex, "kind", None) == "keep_current":  # adapter: upstream is older than what the mirror holds
+                log(f"skip {sid}: {ex}")
+                report["skipped"].append({"source_id": sid, "reason": str(ex)})
+                continue
             import traceback
             failures += 1
             log(f"FAILED {sid}: {type(ex).__name__}: {ex}")

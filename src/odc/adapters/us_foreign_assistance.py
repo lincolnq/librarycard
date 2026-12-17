@@ -40,6 +40,14 @@ whole. A `table` column/partition key selects them; it defaults to "transactions
 are keyed by `table` only (`mirror_sparse_keys`: they carry no Country Code / Fiscal Year key, and the Worker filters
 their rows on those columns), so "one agency, all countries, all years" is one small read.
 
+Operator-supplied copy (operator decision 2026-12-17, NOTES.md): the operator downloaded the official 2026-10-30
+complete CSV in a browser and supplied it. With ODC_FA_OPERATOR_COPY=<local path> set (and the file's size equal to
+OPERATOR_COPY["size"]), `source()` reads that file instead (via "operator_copy"; recorded URL = OFFICIAL_URL, reads
+go to the local file through `_LOCAL`). The summary files were not supplied, so they stay on the S3 copy. Because the
+S3 copy is older than the operator copy, a mirror plan WITHOUT the operator copy raises kind "keep_current" while
+the only upstream is older than OPERATOR_COPY["last_modified"]: `odc mirror` then keeps the current mirror (skip,
+not failure) instead of replacing October data with September data.
+
 Personal data (POLICY §Scope 3): see `redact_partner()`. The summary and budget files have no partner names.
 """
 
@@ -49,6 +57,7 @@ import csv
 import datetime as dt
 import hashlib
 import io
+import os
 import re
 from typing import Iterator
 
@@ -61,6 +70,10 @@ S3_BASE = "https://s3.amazonaws.com/files.explorer.devtechlab.com/"
 OFFICIAL_BASE = "https://foreignassistance.gov/static/"
 S3_URL = S3_BASE + "us_foreign_aid_complete.csv"
 OFFICIAL_URL = OFFICIAL_BASE + "us_foreign_aid_complete.csv"
+OPERATOR_COPY_ENV = "ODC_FA_OPERATOR_COPY"
+OPERATOR_COPY = {"last_modified": "2026-10-30", "size": 3_775_113_209, "supplied": "2026-12-17",
+                 "zip_sha256": "a6a73b0fcf7e32b5fb4899fe5f3dfc7f8dc9a0bafe64f1fe06fad05983e8b0a7"}
+_LOCAL: dict[str, str] = {}  # url -> local file holding exactly that file (the operator copy)
 DICTIONARY_URL = "https://s3.amazonaws.com/files.explorer.devtechlab.com/DataDictionary_ForeignAssistancegov.pdf"
 OFFICIAL_DICTIONARY_URL = "https://foreignassistance.gov/static/DataDictionary_ForeignAssistancegov.pdf"
 UNIT_BYTES = 250_000_000      # mirror unit target size (a few minutes of parsing each)
@@ -293,8 +306,49 @@ def source(demote: str | None = None) -> dict:
     if demote is not None:
         _SOURCE = None
     if _SOURCE is None:
-        _SOURCE = _resolve(OFFICIAL_URL, S3_URL, demote, 1_000_000)
+        _SOURCE = _operator_copy() or _resolve(OFFICIAL_URL, S3_URL, demote, 1_000_000)
     return _SOURCE
+
+
+def _operator_copy() -> dict | None:
+    path = os.environ.get(OPERATOR_COPY_ENV)
+    if not path:
+        return None
+    size = os.path.getsize(path)
+    if size != OPERATOR_COPY["size"]:
+        raise SourceError(f"{OPERATOR_COPY_ENV}: {size} bytes, expected {OPERATOR_COPY['size']} (the 2026-10-30 "
+                          "official file)", kind="schema")
+    _LOCAL[OFFICIAL_URL] = path
+    return {"url": OFFICIAL_URL, "size": size, "last_modified": OPERATOR_COPY["last_modified"],
+            "etag": f"zip-sha256:{OPERATOR_COPY['zip_sha256'][:16]}", "via": "operator_copy",
+            "probe": f"{OFFICIAL_URL}: not probed (operator-supplied copy, supplied {OPERATOR_COPY['supplied']})"}
+
+
+def _iter_bytes(url: str, start: int = 0, end: int | None = None) -> Iterator[bytes]:
+    """http.iter_bytes, or the operator's local copy of `url` (end inclusive, as in http.iter_bytes)."""
+    path = _LOCAL.get(url)
+    if path is None:
+        yield from http.iter_bytes(url, start=start, end=end)
+        return
+    with open(path, "rb") as fh:
+        fh.seek(start)
+        left = None if end is None else end - start + 1
+        while left is None or left > 0:
+            b = fh.read(1 << 20 if left is None else min(1 << 20, left))
+            if not b:
+                return
+            if left is not None:
+                left -= len(b)
+            yield b
+
+
+def _read_range(url: str, start: int, length: int) -> bytes:
+    path = _LOCAL.get(url)
+    if path is None:
+        return http.read_range(url, start, length)
+    with open(path, "rb") as fh:
+        fh.seek(start)
+        return fh.read(length)
 
 
 def table_source(table: str, demote: str | None = None) -> dict:
@@ -306,7 +360,10 @@ def table_source(table: str, demote: str | None = None) -> dict:
         _TABLE_SOURCES.pop(table, None)
     if table not in _TABLE_SOURCES:
         f = SUMMARY_TABLES[table]["file"]
-        if demote is None and source()["via"] != "official":
+        if demote is None and source()["via"] == "operator_copy":
+            demote = ("the operator supplied only the complete file (October 2026); this summary file is read from "
+                      "the S3 copy (September 2026 release)")
+        elif demote is None and source()["via"] != "official":
             demote = "the complete file is read from the S3 copy, so this table is too (same release)"
         _TABLE_SOURCES[table] = _resolve(OFFICIAL_BASE + f, S3_BASE + f, demote, SUMMARY_MIN_BYTES,
                                          length_optional=True)
@@ -346,6 +403,10 @@ def _resolve(official: str, s3: str, demote: str | None, min_size: int, length_o
 def release_label(src: dict, what: str = "complete CSV") -> str:
     d = src.get("last_modified")
     month = dt.date.fromisoformat(d).strftime("%B %Y") if d else "undated"
+    if src["via"] == "operator_copy":
+        return (f"{month} release: the official {what} from foreignassistance.gov (Last-Modified {d}, "
+                f"{src['size']:,} bytes), downloaded in a browser by the librarycard operator and supplied on "
+                f"{OPERATOR_COPY['supplied']}, because the official host blocks automated clients")
     where = ("the official file on foreignassistance.gov" if src["via"] == "official" else
              f"the site contractor's (DevTech Systems) S3 copy of the official {what}")
     return f"{month} release: {where}, Last-Modified {d or 'unknown'}"
@@ -376,7 +437,9 @@ def to_row(rec: list[str]) -> dict:
         raise SourceError(f"row has {len(rec)} fields, expected {NCOL}: {rec[:4]}", kind="schema")
     row: dict = {"table": TRANSACTIONS}
     for c, v in zip(HEADER, rec):
-        if v == "" or v == "NULL":
+        if v == "" or v == "NULL" or (v == "." and c == "activity_budget_amount"):
+            # "." is a missing-value marker in activity_budget_amount (3.16M rows in the 2026-10-30 file); any other
+            # non-numeric amount still fails loudly in _num().
             row[c] = None
         elif c in INT_COLS:
             row[c] = int(v) if v.lstrip("-").isdigit() else v
@@ -447,7 +510,7 @@ class _IterRaw(io.RawIOBase):
 def records(url: str, start: int, end: int | None = None) -> Iterator[list[str]]:
     """CSV records of the byte range start..end (exclusive); `start` must be a row start (or 0: the header is
     checked and skipped)."""
-    it = http.iter_bytes(url, start=start, end=None if end is None else end - 1)
+    it = _iter_bytes(url, start=start, end=None if end is None else end - 1)
     text = io.TextIOWrapper(io.BufferedReader(_IterRaw(it), 1 << 20), encoding="utf-8", errors="replace", newline="")
     reader = csv.reader(text)
     if start == 0:
@@ -467,7 +530,7 @@ def check_header(header: list[str] | None, url: str) -> None:
 
 
 def header_end(url: str) -> int:
-    b = http.read_range(url, 0, 16384)
+    b = _read_range(url, 0, 16384)
     nl = b.find(b"\n")
     if nl < 0:
         raise SourceError(f"{url}: no header line in the first 16 KB", kind="schema", url=url)
@@ -479,7 +542,7 @@ def _row_at(url: str, offset: int, size: int) -> tuple[int, int]:
     """(byte offset, Country ID) of the first row that starts at or after `offset`; (size, 10**9) past the end."""
     pos = offset
     while pos < size:
-        b = http.read_range(url, pos - 1, min(PROBE_BYTES, size - pos + 1))  # one byte back: is pos a line start?
+        b = _read_range(url, pos - 1, min(PROBE_BYTES, size - pos + 1))  # one byte back: is pos a line start?
         for m in ROW_START.finditer(b):
             line_start = pos - 1 + m.start() + 1
             tail = b[m.start() + 1:]
@@ -531,7 +594,7 @@ def _raw_lines(url: str, start: int, size: int) -> Iterator[tuple[bytes, int]]:
     """(line, length incl. newline) from a row start; only used over short windows (no quoted newlines assumed;
     `records()` re-validates every row it parses)."""
     buf = b""
-    for chunk in http.iter_bytes(url, start=start, end=min(size, start + SCAN_WINDOW * 2) - 1):
+    for chunk in _iter_bytes(url, start=start, end=min(size, start + SCAN_WINDOW * 2) - 1):
         buf += chunk
         *lines, buf = buf.split(b"\n")
         for ln in lines:
@@ -548,7 +611,7 @@ def _norm_list(v) -> list[str]:
 
 class UsForeignAssistance(SourceAdapter):
     source_id = "us-foreign-assistance"
-    version = "1.1.0"
+    version = "1.2.0"
     usage = ("`table` selects the data (default 'transactions'). 'transactions': one row per transaction "
              "(obligation, disbursement, or older budget-type rows) of a US foreign assistance activity, with recipient "
              "country, managing/funding agency, implementing partner, sector and amounts in current and constant USD; "
@@ -751,6 +814,11 @@ class UsForeignAssistance(SourceAdapter):
 
     def mirror_plan(self):
         src = source()
+        if src["via"] != "operator_copy" and (src["last_modified"] or "") < OPERATOR_COPY["last_modified"]:
+            raise SourceError(f"upstream offers only the {src['last_modified']} file ({src['via']}), older than the "
+                              f"operator-supplied {OPERATOR_COPY['last_modified']} release the mirror holds; keeping "
+                              f"the current mirror (re-ingest with {OPERATOR_COPY_ENV}=<path to that file>, or wait "
+                              "for a newer upstream file)", kind="keep_current", url=src["url"])
         try:
             units = list(self._plan(src))
         except SourceError as e:

@@ -223,7 +223,7 @@ def test_summary_headers_cover_every_table():
 
 
 def test_mirror_plan_adds_one_unit_per_summary_table(monkeypatch):
-    src = {"url": fa.S3_URL, "size": 1, "last_modified": None, "etag": '"e"', "via": "contractor_s3_copy", "probe": ""}
+    src = {"url": fa.S3_URL, "size": 1, "last_modified": "2026-11-01", "etag": '"e"', "via": "contractor_s3_copy", "probe": ""}
     monkeypatch.setattr(fa, "source", lambda demote=None: src)
     monkeypatch.setattr(fa.UsForeignAssistance, "_plan", lambda self, s: iter([]))
     monkeypatch.setattr(fa, "table_source", lambda t, demote=None: dict(src, url=fa.S3_BASE + fa.SUMMARY_TABLES[t]["file"]))
@@ -267,3 +267,80 @@ def test_source_uses_s3_when_official_head_has_no_length(monkeypatch):
     src = fa.source()
     assert src["url"] == fa.S3_URL and src["via"] == "contractor_s3_copy" and "no usable content-length" in src["probe"]
     monkeypatch.setattr(fa, "_SOURCE", None)
+
+
+def test_operator_copy_is_read_locally_and_labelled(monkeypatch, tmp_path):
+    buf = io.StringIO()
+    w = csv.writer(buf, lineterminator="\n")
+    w.writerow(fa.HEADER)
+    w.writerows(rec(Fiscal_Year=str(y)) for y in (2023, 2024, 2025))
+    body = buf.getvalue()
+    path = tmp_path / "us_foreign_aid_complete.csv"
+    path.write_text(body)
+    monkeypatch.setattr(fa, "_SOURCE", None)
+    monkeypatch.setattr(fa, "_LOCAL", {})
+    monkeypatch.setattr(fa, "OPERATOR_COPY", dict(fa.OPERATOR_COPY, size=len(body.encode())))
+    monkeypatch.setenv(fa.OPERATOR_COPY_ENV, str(path))
+    monkeypatch.setattr(fa, "probe_csv", lambda u: pytest.fail("operator copy must not probe the official host"))
+    monkeypatch.setattr(fa.http, "iter_bytes", lambda *a, **k: pytest.fail("operator copy must not hit the network"))
+    monkeypatch.setattr(fa.http, "read_range", lambda *a, **k: pytest.fail("operator copy must not hit the network"))
+    src = fa.source()
+    assert src["via"] == "operator_copy" and src["url"] == fa.OFFICIAL_URL and src["last_modified"] == "2026-10-30"
+    label = fa.release_label(src)
+    assert label.startswith("October 2026 release: the official complete CSV") and "operator" in label
+    start = fa.header_end(src["url"])
+    assert [r[fa.I_FY] for r in fa.records(src["url"], start)] == ["2023", "2024", "2025"]
+    assert [r[fa.I_FY] for r in fa.records(src["url"], 0)] == ["2023", "2024", "2025"]
+    # Summary files were not supplied: they follow the S3 copy, without probing the official host.
+    monkeypatch.setattr(fa, "_TABLE_SOURCES", {})
+
+    class H:
+        headers = {"content-length": "5376998", "last-modified": "Wed, 02 Sep 2026 17:40:59 GMT", "etag": '"s"'}
+
+    monkeypatch.setattr(fa.http, "head", lambda url: H())
+    t = fa.table_source("summary_managing_agency")
+    assert t["via"] == "contractor_s3_copy" and "operator supplied only the complete file" in t["probe"]
+    monkeypatch.setattr(fa, "_SOURCE", None)
+    monkeypatch.setattr(fa, "_TABLE_SOURCES", {})
+
+
+def test_operator_copy_size_must_match(monkeypatch, tmp_path):
+    path = tmp_path / "x.csv"
+    path.write_text("short")
+    monkeypatch.setattr(fa, "_SOURCE", None)
+    monkeypatch.setenv(fa.OPERATOR_COPY_ENV, str(path))
+    with pytest.raises(SourceError, match="expected"):
+        fa.source()
+    monkeypatch.setattr(fa, "_SOURCE", None)
+
+
+def test_mirror_plan_keeps_current_when_upstream_is_older(monkeypatch):
+    src = {"url": fa.S3_URL, "size": 1, "last_modified": "2026-09-02", "etag": '"e"', "via": "contractor_s3_copy",
+           "probe": ""}
+    monkeypatch.setattr(fa, "source", lambda demote=None: src)
+    monkeypatch.setattr(fa.UsForeignAssistance, "_plan", lambda self, s: pytest.fail("must not plan"))
+    with pytest.raises(SourceError) as ei:
+        fa.ADAPTER.mirror_plan()
+    assert ei.value.kind == "keep_current" and "2026-10-30" in str(ei.value)
+
+
+def test_mirror_run_skips_keep_current(monkeypatch, tmp_path):
+    from odc import mirror
+
+    def ingest(e, out, log, resume=False):
+        raise SourceError("upstream older", kind="keep_current")
+
+    monkeypatch.setattr(mirror, "ingest", ingest)
+    report = tmp_path / "r.json"
+    rc = mirror.run(["us-foreign-assistance"], only_due=False, dry_run=True, log=lambda *a: None, report_path=report)
+    import json
+    d = json.loads(report.read_text())
+    assert rc == 0 and d["failed"] == [] and d["skipped"][0]["source_id"] == "us-foreign-assistance"
+
+
+def test_dot_is_null_only_in_activity_budget_amount():
+    r = rec()
+    r[fa.COL["activity_budget_amount"]] = "."
+    assert fa.to_row(r)["activity_budget_amount"] is None
+    with pytest.raises(SourceError):
+        fa.to_row(rec(Current_Dollar_Amount="."))
