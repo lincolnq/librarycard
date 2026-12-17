@@ -336,3 +336,9 @@ def test_mirror_run_skips_keep_current(monkeypatch, tmp_path):
     import json
     d = json.loads(report.read_text())
     assert rc == 0 and d["failed"] == [] and d["skipped"][0]["source_id"] == "us-foreign-assistance"
+
+
+def test_dot_is_null_only_in_activity_budget_amount():
+    assert fa.to_row(rec(activity_budget_amount="."))["activity_budget_amount"] is None
+    with pytest.raises(SourceError):
+        fa.to_row(rec(Current_Dollar_Amount="."))

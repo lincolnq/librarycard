@@ -270,7 +270,7 @@ caveats:
     often "redacted ID" at source.
   - >-
     Activity descriptions and names are free text from agency systems (up to 2,000 and 300 characters) and vary in
-    quality; activity_budget_amount, when present, is the whole activity's expected budget, not a transaction amount,
+    quality; activity_budget_amount, when present (null in most rows; the 2026-10-30 file marks it missing with ".", served as null), is the whole activity's expected budget, not a transaction amount,
     so never sum it across rows.
 related: [oecd-crs, usaspending-spending-by-geography, data-commons]
 status: healthy

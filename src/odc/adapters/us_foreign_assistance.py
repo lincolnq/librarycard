@@ -437,7 +437,9 @@ def to_row(rec: list[str]) -> dict:
         raise SourceError(f"row has {len(rec)} fields, expected {NCOL}: {rec[:4]}", kind="schema")
     row: dict = {"table": TRANSACTIONS}
     for c, v in zip(HEADER, rec):
-        if v == "" or v == "NULL":
+        if v == "" or v == "NULL" or (v == "." and c == "activity_budget_amount"):
+            # "." is a missing-value marker in activity_budget_amount (3.16M rows in the 2026-10-30 file); any other
+            # non-numeric amount still fails loudly in _num().
             row[c] = None
         elif c in INT_COLS:
             row[c] = int(v) if v.lstrip("-").isdigit() else v
