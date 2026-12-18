@@ -1,0 +1,91 @@
+{
+  "generated_at": "2026-12-18T16:22:26+00:00",
+  "checked": [
+    "bea-regional",
+    "bls-laus",
+    "census-acs-summary-file",
+    "census-cbp",
+    "census-pep",
+    "fec-all-candidates",
+    "fec-individual-contributions",
+    "federal-register-documents",
+    "fema-disaster-declarations",
+    "fhfa-hpi",
+    "lehd-lodes",
+    "noaa-nclimgrid-daily",
+    "unitedstates-congress-legislators",
+    "usaspending-spending-by-geography",
+    "voteview-congress",
+    "wjp-rule-of-law-index",
+    "worldbank-wgi"
+  ],
+  "changed": [
+    {
+      "source_id": "census-pep",
+      "method": "regex",
+      "url": "https://www2.census.gov/programs-surveys/popest/datasets/",
+      "previous_fingerprint": "c74bbaa3fb7d9cbd",
+      "previous_detail": "matches=[\"2020-2021\", \"2020-2022\", \"2020-2023\", \"2020-2024\", \"2020-2025\"]",
+      "new_fingerprint": "c44a5c9986274b92",
+      "new_detail": "matches=[\"2020-2021\", \"2020-2022\", \"2020-2023\", \"2020-2024\", \"2020-2025\", \"2020-2026\"]",
+      "previous_checked": "2026-12-11T03:38:16+00:00"
+    },
+    {
+      "source_id": "fec-individual-contributions",
+      "method": "http_headers",
+      "url": "https://www.fec.gov/files/bulk-downloads/2026/indiv26.zip",
+      "previous_fingerprint": "4ce8a239e9db1f9b",
+      "previous_detail": "etag=\"2efb4dcd195eb1d87c223260c1bc6088-322\", last-modified=Sun, 06 Dec 2026 17:03:05 GMT",
+      "new_fingerprint": "b94d5a9bc5bf7508",
+      "new_detail": "etag=\"67dda6457418c7ca5dfa1d7b2a6c36f9-326\", last-modified=Sun, 13 Dec 2026 18:54:43 GMT",
+      "previous_checked": "2026-12-11T03:38:16+00:00"
+    },
+    {
+      "source_id": "noaa-nclimgrid-daily",
+      "method": "http_headers",
+      "url": "https://noaa-nclimgrid-daily-pds.s3.amazonaws.com/doc/nclimgrid-daily_status-web.txt",
+      "previous_fingerprint": "bbb1dc4c6afc3f7c",
+      "previous_detail": "etag=\"4c629f9533b20ab9369639f42d7e3731\", last-modified=Thu, 03 Dec 2026 15:38:06 GMT",
+      "new_fingerprint": "250ee34a4a95637e",
+      "new_detail": "etag=\"4c629f9533b20ab9369639f42d7e3731\"",
+      "previous_checked": "2026-12-11T03:38:16+00:00"
+    }
+  ],
+  "unreachable": [],
+  "errors_below_threshold": [],
+  "not_due": [
+    "cdc-places",
+    "cdc-svi",
+    "census-decennial-2020-pl",
+    "census-gazetteer",
+    "census-saipe",
+    "cms-medicare-geographic-variation",
+    "county-health-rankings",
+    "dhs-program-indicators",
+    "eac-eavs",
+    "imf-financial-access-survey",
+    "mit-election-president-state",
+    "mit-election-senate-state",
+    "nhtsa-fars",
+    "oecd-crs",
+    "un-world-population-prospects",
+    "unicef-data-warehouse",
+    "urban-education-data-ccd",
+    "us-foreign-assistance",
+    "usda-ers-rural-urban-codes",
+    "who-gho",
+    "worldbank-global-findex"
+  ],
+  "skipped": [
+    "census-data-api",
+    "congress-gov-api",
+    "data-commons",
+    "dhs-program-microdata",
+    "fbi-crime-data-explorer",
+    "hud-fair-market-rents",
+    "ihme-gbd-results",
+    "mit-election-county-president",
+    "mit-election-house",
+    "ocha-hdx"
+  ]
+}

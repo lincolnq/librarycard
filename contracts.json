@@ -1,0 +1,156 @@
+{
+  "generated_at": "2026-12-18T16:22:41+00:00",
+  "sources_tested": 6,
+  "sources_failed": 0,
+  "total_active_sources": 38,
+  "results": [
+    {
+      "source_id": "cdc-places",
+      "status": "healthy",
+      "status_since": "2026-11-24",
+      "passed": true,
+      "cases": [
+        {
+          "source_id": "cdc-places",
+          "case": "delaware_county_obesity_2025",
+          "passed": true,
+          "kind": null,
+          "message": "ok",
+          "seconds": 0.27,
+          "rows": 3
+        },
+        {
+          "source_id": "cdc-places",
+          "case": "delaware_tract_diabetes_2024",
+          "passed": true,
+          "kind": null,
+          "message": "ok",
+          "seconds": 2.28,
+          "rows": 257
+        }
+      ]
+    },
+    {
+      "source_id": "cdc-svi",
+      "status": "healthy",
+      "status_since": "2026-11-24",
+      "passed": true,
+      "cases": [
+        {
+          "source_id": "cdc-svi",
+          "case": "us_counties_2022",
+          "passed": true,
+          "kind": null,
+          "message": "ok",
+          "seconds": 0.18,
+          "rows": 3144
+        },
+        {
+          "source_id": "cdc-svi",
+          "case": "delaware_tracts_state_ranked_2022",
+          "passed": true,
+          "kind": null,
+          "message": "ok",
+          "seconds": 0.08,
+          "rows": 259
+        }
+      ]
+    },
+    {
+      "source_id": "census-acs-summary-file",
+      "status": "healthy",
+      "status_since": "2026-11-24",
+      "passed": true,
+      "cases": [
+        {
+          "source_id": "census-acs-summary-file",
+          "case": "state_median_income",
+          "passed": true,
+          "kind": null,
+          "message": "ok",
+          "seconds": 5.55,
+          "rows": 52
+        },
+        {
+          "source_id": "census-acs-summary-file",
+          "case": "tract_population_one_state",
+          "passed": true,
+          "kind": null,
+          "message": "ok",
+          "seconds": 0.8,
+          "rows": 262
+        }
+      ]
+    },
+    {
+      "source_id": "census-cbp",
+      "status": "healthy",
+      "status_since": "2026-11-24",
+      "passed": true,
+      "cases": [
+        {
+          "source_id": "census-cbp",
+          "case": "delaware_counties_total_2022",
+          "passed": true,
+          "kind": null,
+          "message": "ok",
+          "seconds": 2.89,
+          "rows": 4
+        },
+        {
+          "source_id": "census-cbp",
+          "case": "us_sectors_2021",
+          "passed": true,
+          "kind": null,
+          "message": "ok",
+          "seconds": 0.16,
+          "rows": 20
+        }
+      ]
+    },
+    {
+      "source_id": "census-decennial-2020-pl",
+      "status": "healthy",
+      "status_since": "2026-11-24",
+      "passed": true,
+      "cases": [
+        {
+          "source_id": "census-decennial-2020-pl",
+          "case": "delaware_counties_p1",
+          "passed": true,
+          "kind": null,
+          "message": "ok",
+          "seconds": 0.41,
+          "rows": 3
+        }
+      ]
+    },
+    {
+      "source_id": "census-gazetteer",
+      "status": "healthy",
+      "status_since": "2026-11-24",
+      "passed": true,
+      "cases": [
+        {
+          "source_id": "census-gazetteer",
+          "case": "delaware_counties_2023",
+          "passed": true,
+          "kind": null,
+          "message": "ok",
+          "seconds": 0.09,
+          "rows": 3
+        },
+        {
+          "source_id": "census-gazetteer",
+          "case": "congressional_districts_2025",
+          "passed": true,
+          "kind": null,
+          "message": "ok",
+          "seconds": 0.14,
+          "rows": 1
+        }
+      ]
+    }
+  ],
+  "quarantine_overdue": []
+}
