@@ -42,10 +42,21 @@ def vintages() -> list[int]:
     return vs
 
 
-def latest_vintage() -> int:
-    if "v" not in _latest:
-        _latest["v"] = max(vintages())
-    return _latest["v"]
+def latest_vintage(kind: str = "state") -> int:
+    """Highest vintage whose `kind` ('county' or 'state') file is published. Census releases the state file in
+    December and the county file the following March, so for about three months the newest vintage directory
+    has no counties/ subdirectory and the two kinds have different latest vintages."""
+    if kind not in _latest:
+        for v in sorted(vintages(), reverse=True):
+            try:
+                file_url(v, kind)
+            except FilterError:  # this vintage has no file of this kind yet
+                continue
+            _latest[kind] = v
+            break
+        else:
+            raise SourceError(f"no vintage under {ROOT} has a {kind} totals file")
+    return _latest[kind]
 
 
 def file_url(vintage: int, kind: str) -> str:
@@ -60,10 +71,12 @@ def file_url(vintage: int, kind: str) -> str:
         html = _listing(d)
     except SourceError as e:
         if e.status == 404:
-            raise FilterError(f"vintage {vintage} not found at {d}; vintages available: {vintages()}") from None
+            raise FilterError(f"vintage {vintage} has no {kind} totals yet ({d} not found; county files follow the "
+                              f"state files by about three months); vintage directories: {vintages()}") from None
         raise
     m = re.search(rf'href="({pat})"', html, re.I)
-    require(m is not None, f"{d}: no file matching /{pat}/i in directory listing")
+    if m is None:
+        raise FilterError(f"vintage {vintage} has no {kind} totals file yet ({d} has no file matching /{pat}/i)")
     _files[key] = d + m.group(1)
     return _files[key]
 
@@ -85,16 +98,18 @@ def _num(v: str | None):
 
 class CensusPep(SourceAdapter):
     source_id = "census-pep"
-    version = "1.0.0"
+    version = "1.1.0"
     usage = ("One row per area for one vintage, with wide columns <MEASURE><YEAR> for every year 2020..vintage: "
              "POPESTIMATE (July 1 resident population), NPOPCHG, BIRTHS, DEATHS, NATURALCHG, INTERNATIONALMIG, "
              "DOMESTICMIG, NETMIG, RESIDUAL, GQESTIMATES, and rates per 1,000 (RBIRTH, RDEATH, RNETMIG, ...). "
              "Use `year` to keep only one year's columns and `variables` to pick measures. Each new vintage revises "
-             "all earlier years, so always compare years within one vintage. Default vintage is the latest published.")
+             "all earlier years, so always compare years within one vintage. Default vintage is the latest published "
+             "for the requested geography: county files appear about three months after state files (March vs "
+             "December), so in that window the county default is one vintage behind the state default.")
     filters = [
         FilterSpec("geography", "string", "Summary level: nation, region, division, state (incl. Puerto Rico) or county.",
                    enum=list(SUMLEV), default="county", example="county"),
-        FilterSpec("vintage", "integer", f"Estimates vintage (year of the latest estimate), {FIRST_VINTAGE} or later. Default: latest available.",
+        FilterSpec("vintage", "integer", f"Estimates vintage (year of the latest estimate), {FIRST_VINTAGE} or later. Default: latest available for the geography.",
                    example=2024),
         FilterSpec("state", "string", "Restrict state/county rows to one state (postal code or FIPS).", example="TX"),
         FilterSpec("county_fips", "string_list", "5-digit county GEOIDs (state+county FIPS), e.g. ['48201'] (geography=county only).",
@@ -127,7 +142,8 @@ class CensusPep(SourceAdapter):
 
     def _fetch(self, f: dict, limit: int, cache_allowed: bool) -> FetchResult:
         geo = f.get("geography", "county")
-        vintage = f.get("vintage") or latest_vintage()
+        kind = "county" if geo == "county" else "state"
+        vintage = f.get("vintage") or latest_vintage(kind)
         if vintage < FIRST_VINTAGE:
             raise FilterError(f"vintage must be {FIRST_VINTAGE} or later (2010s vintages use a different layout and are not served)")
         year = f.get("year")
@@ -144,7 +160,7 @@ class CensusPep(SourceAdapter):
             if bad:
                 raise FilterError(f"county_fips must be 5-digit state+county FIPS codes, got {bad}")
         sumlev = SUMLEV[geo]
-        url = file_url(vintage, "county" if geo == "county" else "state")
+        url = file_url(vintage, kind)
 
         def keep(row: dict) -> bool:
             if row.get("SUMLEV") != sumlev:
@@ -186,6 +202,13 @@ class CensusPep(SourceAdapter):
         notes = [f"Vintage {vintage} estimates (July 1 reference dates, 2020-{vintage}); file {url}.",
                  "Component columns for 2020 cover April 1-June 30, 2020 only; later years cover July 1-June 30.",
                  "Rate columns (R*) are per 1,000 average population and start in 2021."]
+        if not f.get("vintage"):
+            other = "state" if kind == "county" else "county"
+            v2 = latest_vintage(other)
+            if v2 != vintage:
+                notes.append(f"Latest vintage differs by geography right now: {vintage} for {geo}, {v2} for "
+                             f"{'nation/region/division/state' if other == 'state' else 'county'} (county files follow "
+                             "state files by about three months). Do not mix vintages; pass `vintage` to align them.")
         if geo == "state":
             notes.append("State rows come from the national/state file and include Puerto Rico (STATE 72).")
         return FetchResult(out, [url], notes, total_available=matched, metadata={"vintage": vintage, "geography": geo})
@@ -201,7 +224,10 @@ class CensusPep(SourceAdapter):
 
     def mirror_rows(self, unit):
         rows, urls, notes, meta = super().mirror_rows(unit)
-        return [{"geography": unit.partition["geography"], **r} for r in rows], urls, notes, meta
+        g = unit.partition["geography"]
+        v = meta.get("vintage")
+        meta = {"vintage_by_geography": {g: v}}
+        return [{"geography": g, "VINTAGE": v, **r} for r in rows], urls, notes, meta
 
 
 ADAPTER = CensusPep()

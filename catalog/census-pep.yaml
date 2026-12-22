@@ -21,18 +21,18 @@ coverage:
   geographic_granularity: [nation, census_region, census_division, state, county]
   time_range:
     start: "2020"
-    end: "2025"
-    notes: Vintage 2025 (released Dec 2025 / Mar 2026) covers July 1, 2020 through July 1, 2025 plus the April 1, 2020 estimates base. The adapter serves 2020s vintages 2021 onward; 2010s vintages and intercensal series use other layouts and are not served.
+    end: "2026"
+    notes: Vintage 2026 nation/region/division/state totals (released December 2026) cover July 1, 2020 through July 1, 2026 plus the April 1, 2020 estimates base. County totals are still Vintage 2025 (through July 1, 2025) until the Vintage 2026 county file is published (expected March 2027). The adapter serves 2020s vintages 2021 onward; 2010s vintages and intercensal series use other layouts and are not served.
   temporal_granularity: annual
   unit_of_observation: Geographic area × vintage (wide columns, one per measure and year)
 access:
   method: bulk_download
   endpoints:
     - url: https://www2.census.gov/programs-surveys/popest/datasets/
-      description: Vintage directories 2020-<V>/; the adapter picks the highest V unless `vintage` is given.
+      description: Vintage directories 2020-<V>/; unless `vintage` is given the adapter picks the highest V that has the file for the requested geography (state file in December, county file the following March).
     - url: https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/counties/totals/co-est2025-alldata.csv
       description: County (and state) totals and components, pattern 2020-<V>/counties/totals/co-est<V>-alldata.csv (latin-1).
-    - url: https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/state/totals/NST-EST2025-ALLDATA.csv
+    - url: https://www2.census.gov/programs-surveys/popest/datasets/2020-2026/state/totals/NST-EST2026-ALLDATA.csv
       description: Nation/region/division/state (incl. PR) totals and components, pattern 2020-<V>/state/totals/NST-EST<V>-ALLDATA.csv (case varies by vintage).
   formats: [csv]
   rate_limits: None published. County file ~2 MB, state file ~55 KB; cached 30 days (license allows).
@@ -46,7 +46,7 @@ change_detection:
   url: https://www2.census.gov/programs-surveys/popest/datasets/
   pattern: 'href="(2020-20\d\d)/"'
   poll_interval_days: 7
-  notes: Fires when a new vintage directory appears (December, with state totals; county files follow in March). On change, confirm the county file exists and update coverage.time_range.end.
+  notes: Fires when a new vintage directory appears (December, with state totals only). The county file arrives in March inside the existing directory, which this signal does not see; the mirror then picks it up at its next age-based rebuild (at most 30 days later) unless mirror.yml is dispatched sooner, and the weekly maintainer should update coverage.time_range.notes and the first caveat.
 license:
   name: Creative Commons Zero 1.0 (public domain dedication), per census.gov data.json
   spdx: CC0-1.0
@@ -55,11 +55,14 @@ license:
   commercial_use: "yes"
   attribution: "U.S. Census Bureau, Population Estimates Program, Vintage <V> population and components of change estimates."
   evidence: evidence/licenses/census-pep/
-  checked_at: "2026-11-24"
+  checked_at: "2026-12-22"
 key_variables:
   - name: GEOID
     label: Geographic identifier
     definition: 2-digit state FIPS (geography=state) or 5-digit state+county FIPS (geography=county); null for nation/region/division (use REGION/DIVISION codes). Added by the adapter from STATE and COUNTY.
+  - name: VINTAGE
+    label: Estimates vintage
+    definition: Vintage the row was taken from. Mirror (production `fetch`) rows only, added by the adapter; in direct fetches the vintage is in `metadata.vintage` and `notes`. State-and-above rows and county rows can carry different vintages between December and March.
   - name: NAME
     label: Area name
     definition: Area name (publisher's NAME in the state file, CTYNAME in the county file). STNAME carries the state name for county rows.
@@ -92,6 +95,7 @@ key_variables:
     unit: per 1,000 average population
     definition: Component rates per 1,000 mid-period population, from 2021 onward.
 caveats:
+  - Between December and March the latest vintage differs by geography - the new vintage's nation/region/division/state file is out but its county file is not, so county rows are one vintage behind (as of 2026-12, state and above = Vintage 2026, county = Vintage 2025). County populations then do not sum to the newer state totals, and the newest year exists only for states and above. Check VINTAGE (mirror) or `metadata.vintage` and pass `vintage` explicitly to compare like with like.
   - Every vintage revises all prior years back to 2020. Never mix years taken from different vintages (e.g. POPESTIMATE2023 from vintage 2023 with POPESTIMATE2024 from vintage 2024); compare years within one vintage and cite the vintage.
   - The 2020 component columns cover only April 1 to June 30, 2020 (a quarter year); they are not comparable with full-year components for 2021 onward.
   - Vintage 2024 and later incorporate a revised (much higher) net international migration methodology; earlier vintages understate 2022-2023 immigration relative to them.
@@ -103,6 +107,6 @@ related: [census-acs-summary-file, census-saipe, census-gazetteer, data-commons]
 status: healthy
 status_reason: Onboarded; contract tests pass.
 status_since: "2026-11-24"
-last_verified: "2026-11-24"
+last_verified: "2026-12-22"
 adapter: census_pep
-adapter_version: 1.0.0
+adapter_version: 1.1.0
