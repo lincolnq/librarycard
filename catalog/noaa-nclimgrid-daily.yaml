@@ -59,7 +59,7 @@ license:
   commercial_use: "yes"
   attribution: "NOAA National Centers for Environmental Information, nClimGrid-Daily (v1.0.0) area averages, via the NOAA Open Data Dissemination program. Values reshaped by open-data-catalog; not endorsed by NOAA."
   evidence: evidence/licenses/noaa-nclimgrid-daily/
-  checked_at: "2026-12-15"
+  checked_at: "2026-12-22"
 key_variables:
   - name: fips
     definition: 5-digit county FIPS (or 2-digit state FIPS), converted by the adapter from NCEI's own state numbering.
@@ -90,6 +90,6 @@ related: [fema-disaster-declarations]
 status: healthy
 status_reason: Onboarded; contract tests pass.
 status_since: "2026-11-24"
-last_verified: "2026-12-15"
+last_verified: "2026-12-22"
 adapter: noaa_nclimgrid_daily
 adapter_version: 1.1.0
