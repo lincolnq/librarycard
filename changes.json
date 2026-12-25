@@ -1,0 +1,88 @@
+{
+  "generated_at": "2026-12-25T17:16:48+00:00",
+  "checked": [
+    "bea-regional",
+    "bls-laus",
+    "census-acs-summary-file",
+    "census-cbp",
+    "census-pep",
+    "fec-all-candidates",
+    "fec-individual-contributions",
+    "federal-register-documents",
+    "fema-disaster-declarations",
+    "fhfa-hpi",
+    "lehd-lodes",
+    "mit-election-president-state",
+    "mit-election-senate-state",
+    "noaa-nclimgrid-daily",
+    "unitedstates-congress-legislators",
+    "usaspending-spending-by-geography",
+    "voteview-congress",
+    "wjp-rule-of-law-index",
+    "worldbank-wgi"
+  ],
+  "changed": [
+    {
+      "source_id": "fec-individual-contributions",
+      "method": "http_headers",
+      "url": "https://www.fec.gov/files/bulk-downloads/2026/indiv26.zip",
+      "previous_fingerprint": "b94d5a9bc5bf7508",
+      "previous_detail": "etag=\"67dda6457418c7ca5dfa1d7b2a6c36f9-326\", last-modified=Sun, 13 Dec 2026 18:54:43 GMT",
+      "new_fingerprint": "4926b9c16f93ba9a",
+      "new_detail": "etag=\"81e3160265a7cbff47568a3de995af2b-329\", last-modified=Sun, 20 Dec 2026 19:18:23 GMT",
+      "previous_checked": "2026-12-18T16:22:26+00:00"
+    }
+  ],
+  "unreachable": [
+    {
+      "source_id": "mit-election-president-state",
+      "kind": "http",
+      "error": "[http] HTTP 403 from https://dataverse.harvard.edu/api/datasets/:persistentId/?persistentId=doi:10.7910/DVN/42MVDX: <html>\r\n<head><title>403 Forbidden</title></head>\r\n<body>\r\n<center><h1>403 Forbidden</h1></center>\r\n</body>\r\n</html>\r\n",
+      "url": "https://dataverse.harvard.edu/api/datasets/:persistentId/?persistentId=doi:10.7910/DVN/42MVDX",
+      "method": "json_field",
+      "consecutive_errors": 2
+    },
+    {
+      "source_id": "mit-election-senate-state",
+      "kind": "http",
+      "error": "[http] HTTP 403 from https://dataverse.harvard.edu/api/datasets/:persistentId/?persistentId=doi:10.7910/DVN/PEJ5QU: <html>\r\n<head><title>403 Forbidden</title></head>\r\n<body>\r\n<center><h1>403 Forbidden</h1></center>\r\n</body>\r\n</html>\r\n",
+      "url": "https://dataverse.harvard.edu/api/datasets/:persistentId/?persistentId=doi:10.7910/DVN/PEJ5QU",
+      "method": "json_field",
+      "consecutive_errors": 2
+    }
+  ],
+  "errors_below_threshold": [],
+  "not_due": [
+    "cdc-places",
+    "cdc-svi",
+    "census-decennial-2020-pl",
+    "census-gazetteer",
+    "census-saipe",
+    "cms-medicare-geographic-variation",
+    "county-health-rankings",
+    "dhs-program-indicators",
+    "eac-eavs",
+    "imf-financial-access-survey",
+    "nhtsa-fars",
+    "oecd-crs",
+    "un-world-population-prospects",
+    "unicef-data-warehouse",
+    "urban-education-data-ccd",
+    "us-foreign-assistance",
+    "usda-ers-rural-urban-codes",
+    "who-gho",
+    "worldbank-global-findex"
+  ],
+  "skipped": [
+    "census-data-api",
+    "congress-gov-api",
+    "data-commons",
+    "dhs-program-microdata",
+    "fbi-crime-data-explorer",
+    "hud-fair-market-rents",
+    "ihme-gbd-results",
+    "mit-election-county-president",
+    "mit-election-house",
+    "ocha-hdx"
+  ]
+}

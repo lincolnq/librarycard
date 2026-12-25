@@ -1,0 +1,147 @@
+{
+  "generated_at": "2026-12-25T17:16:55+00:00",
+  "sources_tested": 6,
+  "sources_failed": 0,
+  "total_active_sources": 38,
+  "results": [
+    {
+      "source_id": "census-decennial-2020-pl",
+      "status": "healthy",
+      "status_since": "2026-11-24",
+      "passed": true,
+      "cases": [
+        {
+          "source_id": "census-decennial-2020-pl",
+          "case": "delaware_counties_p1",
+          "passed": true,
+          "kind": null,
+          "message": "ok",
+          "seconds": 0.62,
+          "rows": 3
+        }
+      ]
+    },
+    {
+      "source_id": "census-gazetteer",
+      "status": "healthy",
+      "status_since": "2026-11-24",
+      "passed": true,
+      "cases": [
+        {
+          "source_id": "census-gazetteer",
+          "case": "delaware_counties_2023",
+          "passed": true,
+          "kind": null,
+          "message": "ok",
+          "seconds": 0.31,
+          "rows": 3
+        },
+        {
+          "source_id": "census-gazetteer",
+          "case": "congressional_districts_2025",
+          "passed": true,
+          "kind": null,
+          "message": "ok",
+          "seconds": 0.08,
+          "rows": 1
+        }
+      ]
+    },
+    {
+      "source_id": "census-pep",
+      "status": "healthy",
+      "status_since": "2026-11-24",
+      "passed": true,
+      "cases": [
+        {
+          "source_id": "census-pep",
+          "case": "state_totals_v2024",
+          "passed": true,
+          "kind": null,
+          "message": "ok",
+          "seconds": 0.07,
+          "rows": 52
+        },
+        {
+          "source_id": "census-pep",
+          "case": "delaware_counties_v2024",
+          "passed": true,
+          "kind": null,
+          "message": "ok",
+          "seconds": 0.12,
+          "rows": 3
+        }
+      ]
+    },
+    {
+      "source_id": "census-saipe",
+      "status": "healthy",
+      "status_since": "2026-11-24",
+      "passed": true,
+      "cases": [
+        {
+          "source_id": "census-saipe",
+          "case": "state_poverty_2022",
+          "passed": true,
+          "kind": null,
+          "message": "ok",
+          "seconds": 0.11,
+          "rows": 51
+        },
+        {
+          "source_id": "census-saipe",
+          "case": "delaware_school_districts_2022",
+          "passed": true,
+          "kind": null,
+          "message": "ok",
+          "seconds": 0.13,
+          "rows": 16
+        }
+      ]
+    },
+    {
+      "source_id": "cms-medicare-geographic-variation",
+      "status": "healthy",
+      "status_since": "2026-11-24",
+      "passed": true,
+      "cases": [
+        {
+          "source_id": "cms-medicare-geographic-variation",
+          "case": "delaware_counties_2022",
+          "passed": true,
+          "kind": null,
+          "message": "ok",
+          "seconds": 0.17,
+          "rows": 4
+        },
+        {
+          "source_id": "cms-medicare-geographic-variation",
+          "case": "states_2019_all_ages",
+          "passed": true,
+          "kind": null,
+          "message": "ok",
+          "seconds": 0.63,
+          "rows": 55
+        }
+      ]
+    },
+    {
+      "source_id": "county-health-rankings",
+      "status": "healthy",
+      "status_since": "2026-11-24",
+      "passed": true,
+      "cases": [
+        {
+          "source_id": "county-health-rankings",
+          "case": "dane_county_wi_2025",
+          "passed": true,
+          "kind": null,
+          "message": "ok",
+          "seconds": 0.48,
+          "rows": 1
+        }
+      ]
+    }
+  ],
+  "quarantine_overdue": []
+}
