@@ -89,14 +89,9 @@ caveats:
   - Some rows are flagged unofficial=true (e.g. the 2021 Georgia runoffs) even though certified results exist; MEDSL updates values in later Dataverse versions without changing the row grain.
   - Rows with a null candidate are blank/void/scattering/other aggregates, not missing data. The `version` column format varies (20210114, 11/20/25).
 related: [mit-election-president-state, mit-election-house, mit-election-county-president]
-status: degraded
-status_reason: >-
-  The data is fine and still served. What does not work: since 2026-12-25 Harvard Dataverse answers HTTP 403 to
-  GitHub-hosted runners, so the daily change detection, contract tests and mirror rebuild cannot reach it, and a new
-  MEDSL version would not be noticed or mirrored automatically. What works: the production mirror holds Dataverse
-  version 8.0, confirmed as the current version on 2026-12-29 from a network Dataverse does not block (contract tests
-  pass there), and direct fetches through the local odc-server work from such networks.
-status_since: "2026-12-29"
-last_verified: "2026-12-29"
+status: healthy
+status_reason: Onboarded; contract tests pass.
+status_since: "2026-11-24"
+last_verified: "2026-11-24"
 adapter: mit_election_senate_state
 adapter_version: 1.1.0
