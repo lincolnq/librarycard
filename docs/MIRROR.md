@@ -118,6 +118,11 @@ Rules and guidance:
   fetch cites the files behind the rows returned. Return the exact file URLs from `mirror_rows`.
 - Bump `adapter_version` when the row shape changes. That marks the mirror `--due` for re-ingest.
 
+Failures: an ingest that fails is listed under `failed` in the report and files or updates a `needs-repair` issue.
+It makes `odc mirror` exit 1 (the workflow goes red) unless the source is already `degraded`: then the problem is
+known and recorded, so it is reported with `"degraded": true` and the run still passes; the current mirror keeps
+being served. An adapter can also raise `kind="keep_current"` (upstream older than the mirror), which is a skip.
+
 ## The Worker (`worker/`)
 
 - `src/index.ts`: MCP over Streamable HTTP, stateless JSON-RPC (initialize, ping, tools/list, tools/call).
