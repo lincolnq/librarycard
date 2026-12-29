@@ -16,6 +16,11 @@
 - `2026-11-30-oecd-data-api-documentation-excerpt.txt` — OECD Data API documentation PDF (OECD GitLab), sha256 7faab988…: says data and API are "subject to your acceptance of OECD Terms and Conditions".
 - `2026-11-30-oecd-data-explorer-copyright-config-excerpt.txt` — Data Explorer page config: "© OECD", link to the terms page; no dataset-level licence in the SDMX metadata.
 - `2026-11-30-terms-search-excerpt.txt` — secondary sources (web search result, third-party quote of the 2023 terms).
+- `2026-12-29-www-oecd-org-en-about-terms-conditions-html-unavailable.txt` — https://www.oecd.org/en/about/terms-conditions.html — FETCH FAILED 2026-12-29T14:07:38+00:00: HTTP 403, Cloudflare "Just a moment..." challenge again.
+- `2026-12-29-crs-dataflow-1.8-metadata-restrictions-check.txt` — 2026-12-29 re-check (December 2026 release under
+  dataflow version 1.8, issue #43): the dataset-level check repeated on 1.8, no additional restrictions or third-party
+  notes. The terms page could not be re-read (challenge), so the operative text remains the operator-supplied copy of
+  2026-11-30 and `license.checked_at` stays at that date. Classification unchanged.
 
 ## Operative terms (current: OECD Terms and Conditions, last updated 1 July 2024)
 - §3 Data, "Permitted Use" (`2026-11-30-oecd-terms-conditions-operator-upload.txt`): "Except where additional

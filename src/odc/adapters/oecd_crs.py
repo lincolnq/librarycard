@@ -1,6 +1,6 @@
 """OECD Creditor Reporting System (CRS), project-level records. Catalog: catalog/oecd-crs.yaml
 
-Source: the OECD Data API (SDMX REST, keyless), dataflow OECD.DCD.FSD,DSD_CRS@DF_CRS,1.7. The dataflow holds both
+Source: the OECD Data API (SDMX REST, keyless), dataflow OECD.DCD.FSD,DSD_CRS@DF_CRS,1.8. The dataflow holds both
 aggregates (MD_DIM=_T) and the CRS microdata (MD_DIM=DD, "Project/programme"): one observation per CRS activity record
 per flow type (C commitments, D disbursements) per price base (V current USD, Q constant USD of BASE_PER). Each
 observation carries the CRS record attributes (OECD_ID, DONOR_AGENCY, DONOR_PROJECT_ID, titles, descriptions, policy
@@ -45,9 +45,14 @@ from .. import http
 from ..http import SourceError
 from .base import Check, ContractCase, FetchResult, FilterError, FilterSpec, SourceAdapter
 
-DATAFLOW = "OECD.DCD.FSD,DSD_CRS@DF_CRS,1.7"
+# OECD publishes a release under a new dataflow version now and then and FREEZES the old one: 1.7 stopped at the
+# October 2026 release (v20261006) and still answers, while the December 2026 release (v20261218, full 2025 year) is
+# only in 1.8. So a stale pin fails silently. When change detection fires, compare this with the version served at
+# .../dataflow/OECD.DCD.FSD/DSD_CRS@DF_CRS/latest (the catalog's change_detection fingerprints it too).
+DATAFLOW_VERSION = "1.8"
+DATAFLOW = f"OECD.DCD.FSD,DSD_CRS@DF_CRS,{DATAFLOW_VERSION}"
 BASE = f"https://sdmx.oecd.org/dcd-public/rest/data/{DATAFLOW}"
-STRUCTURE_URL = "https://sdmx.oecd.org/dcd-public/rest/dataflow/OECD.DCD.FSD/DSD_CRS@DF_CRS/1.7?references=all"
+STRUCTURE_URL = f"https://sdmx.oecd.org/dcd-public/rest/dataflow/OECD.DCD.FSD/DSD_CRS@DF_CRS/{DATAFLOW_VERSION}?references=all"
 CODELIST_URL = "https://sdmx.oecd.org/dcd-public/rest/codelist/OECD.DCD.FSD/{}"
 DIMS = ["DONOR", "RECIPIENT", "SECTOR", "MEASURE", "CHANNEL", "MODALITY", "FLOW_TYPE", "PRICE_BASE", "MD_DIM",
         "MD_ID", "UNIT_MEASURE"]
@@ -164,7 +169,7 @@ def _records(reader, url: str):
 
 class OecdCrs(SourceAdapter):
     source_id = "oecd-crs"
-    version = "1.1.0"
+    version = "1.1.1"
     usage = ("One row per CRS activity record x flow type (C commitments / D gross disbursements) x price base, "
              "from the OECD Data API. Give `recipient` (ISO3 like 'KEN', or a regional code) and/or `donor` (e.g. "
              "'USA', '9PRIV1601' Gates Foundation), plus `year` or year_from/year_to. Narrow by `sector` (exact 5-digit "

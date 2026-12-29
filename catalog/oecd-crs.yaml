@@ -29,15 +29,15 @@ coverage:
     end: "2025"
     notes: >-
       Project-level reporting is sparse before ~1995 and fully comprehensive (commitments and disbursements for all
-      DAC members) from about 2002. The 2025 year is the newest in the October 2026 release (release tag
-      v20261006). Private foundations report from 2009 onward (varies by foundation); multilateral outflows were
+      DAC members) from about 2002. The 2025 year is the newest in the December 2026 release (release tag
+      v20261218, dataflow version 1.8). Private foundations report from 2009 onward (varies by foundation); multilateral outflows were
       added in April 2026.
   temporal_granularity: annual
   unit_of_observation: One CRS activity record x flow type (commitment or gross disbursement) x price base in a year
 access:
   method: api
   endpoints:
-    - url: "https://sdmx.oecd.org/dcd-public/rest/data/OECD.DCD.FSD,DSD_CRS@DF_CRS,1.7/{DONOR}.{RECIPIENT}.{SECTOR}.{MEASURE}..{FLOW_TYPE}.{PRICE_BASE}.DD..?startPeriod={year}&endPeriod={year}&format=csvfilewithlabels"
+    - url: "https://sdmx.oecd.org/dcd-public/rest/data/OECD.DCD.FSD,DSD_CRS@DF_CRS,1.8/{DONOR}.{RECIPIENT}.{SECTOR}.{MEASURE}..{FLOW_TYPE}.{PRICE_BASE}.DD..?startPeriod={year}&endPeriod={year}&format=csvfilewithlabels"
       description: >-
         OECD Data API (SDMX REST, keyless). MD_DIM=DD selects the project/programme microdata; empty key positions
         are wildcards and '+' joins codes. The adapter streams the SDMX-CSV and stops at `limit`.
@@ -61,16 +61,19 @@ update:
   cadence: annual
   expected_lag: >-
     Final data for year N released around December of N+1 (preliminary in spring); OECD also issues corrections
-    between releases (e.g. July and October 2026).
+    between releases (e.g. July and October 2026). A release can arrive under a new dataflow version (the December
+    2026 release is 1.8); the previous version then stays online but frozen.
 change_detection:
   method: regex
   url: https://sdmx.oecd.org/dcd-public/rest/dataflow/OECD.DCD.FSD/DSD_CRS@DF_CRS/latest
-  pattern: '\(dotStat format\)-(v\d{8})'
+  pattern: '((?<=\(dotStat format\)-)v\d{8}|(?<=id="DSD_CRS@DF_CRS" agencyID="OECD.DCD.FSD" )version="[\d.]+")'
   poll_interval_days: 7
   notes: >-
-    Fingerprints the release tag OECD stamps on the CRS bulk-file links in the dataflow annotations (v20261006 on
-    2026-11-30). It moves when OECD publishes a new CRS release or correction, not on routine API traffic. A new
-    dataflow version (1.8) would also break the contract tests, which pin 1.7.
+    Fingerprints the release tag OECD stamps on the CRS bulk-file links in the dataflow annotations (v20261218 on
+    2026-12-29) and the dataflow version served at /latest (version="1.8"). It moves when OECD publishes a new CRS
+    release or correction, not on routine API traffic. When the version part moves, the adapter's DATAFLOW_VERSION
+    and the endpoint above must follow: OECD keeps the old version online but frozen, so the contract tests keep
+    passing against stale data (this happened with 1.7 in December 2026).
 license:
   name: OECD Terms and Conditions (section 3, Data; last updated 1 July 2024)
   spdx: null
@@ -121,15 +124,17 @@ caveats:
     Mirror scope: the served rows are current-USD (PRICE_BASE V) project records for 2014 through the latest
     published year, partitioned by TIME_PERIOD and RECIPIENT (filter on both, e.g. {"TIME_PERIOD": 2022,
     "RECIPIENT": "KEN", "SECTOR": {"prefix": "12"}}). Constant-price rows (PRICE_BASE Q) and years before 2014 are
-    not mirrored; get them from the OECD Data API (keyless; see access.endpoints) or the local odc-server. The newest
-    year is preliminary and partial (in the October 2026 release 2025 had ~18k current-USD rows against ~494k for
-    2024), so do not compare it with earlier years.
+    not mirrored; get them from the OECD Data API (keyless; see access.endpoints) or the local odc-server. A year
+    is preliminary and partial until the December release of the following year (in the October 2026 release 2025 had
+    ~18k current-USD rows against ~494k for 2024); the full 2025 year arrived with the December 2026 release
+    (v20261218). Every release also revises earlier years, so totals for 2024 and before can differ slightly from
+    figures pulled earlier.
   - >-
     License: OECD Terms and Conditions section 3 lets anyone "extract from, download, copy, adapt, print, distribute,
     share and embed Data for any purpose, even for commercial use", with credit in the OECD citation format (see
     provenance.license.attribution). If you share or license work built on these rows, your sub-licence must require
     the same acknowledgment. The CRS dataflow carries no extra restrictions or third-party ownership notes (checked
-    2026-11-30).
+    2026-11-30, and again for dataflow version 1.8 on 2026-12-29).
   - >-
     Never add commitments (FLOW_TYPE C) and disbursements (D) together, and pick one price base: PRICE_BASE V is
     current USD, Q is constant USD of BASE_PER (rebased each release, so constant-price values change between
@@ -166,6 +171,6 @@ related: [data-commons]
 status: healthy
 status_reason: Onboarded; contract tests pass.
 status_since: "2026-11-30"
-last_verified: "2026-11-30"
+last_verified: "2026-12-29"
 adapter: oecd_crs
-adapter_version: 1.1.0
+adapter_version: 1.1.1
