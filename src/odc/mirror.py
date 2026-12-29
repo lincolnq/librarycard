@@ -519,9 +519,14 @@ def run(source_ids: list[str] | None, only_due: bool, dry_run: bool, out_root: P
                 report["skipped"].append({"source_id": sid, "reason": str(ex)})
                 continue
             import traceback
-            failures += 1
-            log(f"FAILED {sid}: {type(ex).__name__}: {ex}")
-            report["failed"].append({"source_id": sid, "kind": getattr(ex, "kind", "error"),
+            # A source already marked `degraded` has a known, recorded problem (catalog reason + open needs-repair
+            # issue): its failure is still reported (and still files/updates the issue) but does not fail the run,
+            # so the workflow stays red only for new breakage. The current mirror keeps being served.
+            known = e.get("status") == "degraded"
+            if not known:
+                failures += 1
+            log(f"FAILED {sid}{' (already degraded; not failing the run)' if known else ''}: {type(ex).__name__}: {ex}")
+            report["failed"].append({"source_id": sid, "kind": getattr(ex, "kind", "error"), "degraded": known,
                                      "error": "".join(traceback.format_exception(ex))[-4000:]})
         finally:
             if out_root is None:
