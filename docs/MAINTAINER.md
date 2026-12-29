@@ -61,6 +61,15 @@ If nothing happened, still post a two-line digest. Silence should mean something
 
 **Report and act** (tell the operator in the digest): everything else in the runbooks.
 
+**Standing decisions (operator delegated these on 2026-12-29):**
+- *Blocked from GitHub runners only* (e.g. Harvard Dataverse, which has answered 403 to runners since 2026-12-25 for
+  `mit-election-president-state` and `mit-election-senate-state`; #51): mark the source `degraded`, keep serving the
+  current mirror, and do **not** rebuild it from the maintainer session or any other network to get past the block.
+  The daily monitor shows when the block lifts; then return the source to `healthy`. Re-check in each digest, and if
+  a publisher release is known to be missed, escalate.
+- *Merging a PR whose only red check records the problem it documents* (e.g. a degrade PR whose live-contract job
+  hits the same block): merge it; say so in the PR and the digest. Any other red check still blocks merging.
+
 ## Thresholds (escalate with `needs-human` if crossed)
 
 | Signal | Threshold |
