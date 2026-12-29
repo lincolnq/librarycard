@@ -54,7 +54,7 @@ change_detection:
   pattern: 'FAS (20\d\d) Annual Report'
   poll_interval_days: 14
   notes: >-
-    The dataset page's Highlights link names the latest annual report ("FAS 2025 Annual Report"); the year moves once
+    The dataset page's Highlights link names the latest annual report ("FAS 2026 Annual Report" since December 2026); the year moves once
     per annual release. Routine refreshes do not move it, and nothing is mirrored. Layout changes surface through the
     adapter's header check in the contract tests.
 license:
@@ -69,7 +69,7 @@ license:
     values unchanged. Use is subject to the IMF's Copyright and Usage terms
     (https://www.imf.org/en/about/copyright-and-terms).
   evidence: evidence/licenses/imf-financial-access-survey/
-  checked_at: "2026-12-08"
+  checked_at: "2026-12-29"
   notes: >-
     The IMF lets users "download, extract, copy, create derivative works, publish, distribute, and use" its data with
     attribution, but adds a duty on redistributors to promote their users' compliance, asks for permission before
@@ -132,6 +132,6 @@ related: [worldbank-global-findex, data-commons]
 status: healthy
 status_reason: Onboarded; contract tests pass.
 status_since: "2026-12-08"
-last_verified: "2026-12-08"
+last_verified: "2026-12-29"
 adapter: imf_financial_access_survey
 adapter_version: 1.0.0

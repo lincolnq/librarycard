@@ -21,8 +21,8 @@ coverage:
   geographic_granularity: [nation, state, county, school_district]
   time_range:
     start: "2010"
-    end: "2024"
-    notes: The adapter serves 2010 onward (stable fixed-width layout). SAIPE files exist back to 1989 (state/county) and 1995 (districts) with older layouts. 2024 estimates were released Jan-Feb 2026.
+    end: "2025"
+    notes: The adapter serves 2010 onward (stable fixed-width layout). SAIPE files exist back to 1989 (state/county) and 1995 (districts) with older layouts. 2024 estimates were released Jan-Feb 2026; 2025 estimates in December 2026 (state/county file dated 10 Dec, school districts 15 Dec).
   temporal_granularity: annual
   unit_of_observation: Geographic area × estimate year
 access:
@@ -30,9 +30,9 @@ access:
   endpoints:
     - url: https://www2.census.gov/programs-surveys/saipe/datasets/
       description: Year directories <YEAR>/; the adapter picks the latest year with a state/county file.
-    - url: https://www2.census.gov/programs-surveys/saipe/datasets/2024/2024-state-and-county/est24all.txt
+    - url: https://www2.census.gov/programs-surveys/saipe/datasets/2025/2025-state-and-county/est25all.txt
       description: US/state/county estimates, pattern <YEAR>/<YEAR>-state-and-county/est<YY>all.txt (fixed-width).
-    - url: https://www2.census.gov/programs-surveys/saipe/datasets/2024/2024-school-districts/ussd24.txt
+    - url: https://www2.census.gov/programs-surveys/saipe/datasets/2025/2025-school-districts/ussd25.txt
       description: School-district estimates, pattern <YEAR>/<YEAR>-school-districts/ussd<YY>.txt (fixed-width, latin-1).
     - url: https://www2.census.gov/programs-surveys/saipe/technical-documentation/file-layouts/
       description: Record layouts per year (state-county/<YEAR>-estimate-layout.txt, school-district/<YEAR>-district-layout.txt).
@@ -49,7 +49,7 @@ change_detection:
   url: https://www2.census.gov/programs-surveys/saipe/datasets/
   pattern: 'href="(\d{4})/"'
   poll_interval_days: 14
-  notes: Fires when a new estimate-year directory appears. On change, diff the new year's layout files against the previous year (the adapter hard-codes the 2010-2024 layout) and update coverage.time_range.end.
+  notes: Fires when a new estimate-year directory appears. On change, diff the new year's layout files against the previous year (the adapter hard-codes the 2010-2025 layout; 2025 has the same line lengths as 2024, 264 and 131 characters) and update coverage.time_range.end. The signal only sees the year directory, and a new year's school-district file can arrive days after the state/county file (five days in 2025), so check that the mirror manifest lists the new year for every geography and rebuild it (`odc mirror census-saipe`) if not.
 license:
   name: Creative Commons Zero 1.0 (public domain dedication), per census.gov data.json
   spdx: CC0-1.0
@@ -58,7 +58,7 @@ license:
   commercial_use: "yes"
   attribution: "U.S. Census Bureau, Small Area Income and Poverty Estimates (SAIPE) Program, <YEAR> estimates."
   evidence: evidence/licenses/census-saipe/
-  checked_at: "2026-11-24"
+  checked_at: "2026-12-29"
 key_variables:
   - name: GEOID
     label: Geographic identifier
@@ -99,6 +99,6 @@ related: [census-acs-summary-file, census-pep, data-commons]
 status: healthy
 status_reason: Onboarded; contract tests pass.
 status_since: "2026-11-24"
-last_verified: "2026-11-24"
+last_verified: "2026-12-29"
 adapter: census_saipe
 adapter_version: 1.1.0

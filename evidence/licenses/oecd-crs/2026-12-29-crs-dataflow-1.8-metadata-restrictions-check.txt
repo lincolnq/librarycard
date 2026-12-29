@@ -1,0 +1,33 @@
+Re-check of dataset-level "additional restrictions" / third-party ownership on the CRS dataflow after OECD published
+the December 2026 release (v20261218) under a new dataflow version, 1.8 (issue #43). Same checks as
+2026-11-30-crs-dataflow-metadata-restrictions-check.txt. All requests 2026-12-29, keyless, from the publisher's own
+API (sdmx.oecd.org, webfs-dcd.oecd.org).
+
+1. Dataflow definition
+   GET https://sdmx.oecd.org/dcd-public/rest/dataflow/OECD.DCD.FSD/DSD_CRS@DF_CRS/latest
+   HTTP 200, 23613 bytes, sha256 04473591ca0195e1c3f9d93c525aed8a7751577f9810a54ef14888613dcfd80e
+   Now <structure:Dataflow id="DSD_CRS@DF_CRS" agencyID="OECD.DCD.FSD" version="1.8" isFinal="true">; bulk-file
+   annotations tagged v20261218. Version 1.7 is still served but its annotations stay at v20261006 and its data stop
+   at the October release (e.g. Denmark -> Kenya, current USD: no 2025 rows in 1.7, 147 in 1.8).
+   The English description gained one sentence ("Creditor Reporting System (CRS) commitments data are available from
+   1995 and disbursements from 2002.") and is otherwise the same text about content, codes, related files and
+   guidance. Keyword search of the whole 1.8 dataflow JSON for licen / copyright / restrict / third part / terms /
+   permission / ownership: no matches.
+
+2. Data structure definition DSD_CRS 1.8 (GET .../dataflow/OECD.DCD.FSD/DSD_CRS@DF_CRS/1.8?references=datastructure)
+   Same 11 dimensions and the same 37 attributes as 1.7. No source/rights/licence attribute.
+
+3. Reference metadata (the Data Explorer's information icon / "source" tab)
+   GET https://sdmx.oecd.org/dcd-public/rest/v2/data/dataflow/OECD.DCD.FSD/DSD_CRS@DF_CRS/1.8/*?attributes=msd&measures=none
+   -> HTTP 204 No Content (none attached, as for 1.7).
+
+4. Bulk-file readme
+   GET https://webfs-dcd.oecd.org/files/dotStat/DSD_CRS/crs%20readme_en.txt
+   HTTP 200, 1403 bytes, sha256 9d9bb6dd122e181f0d09c54aad7ffb8eeb871db1ac7d0a0fea931697ce729891 (byte-identical to
+   2026-11-30). No use restrictions.
+
+Result: no additional restrictions or third-party ownership notes on DSD_CRS@DF_CRS 1.8.
+
+Not re-read: the OECD Terms and Conditions page itself. https://www.oecd.org/en/about/terms-conditions.html again
+answered with a Cloudflare challenge (2026-12-29-www-oecd-org-en-about-terms-conditions-html-unavailable.txt), so the
+operative text is still the operator-supplied copy of 2026-11-30 ("Last updated on 1 July 2024").
