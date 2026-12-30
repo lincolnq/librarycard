@@ -158,3 +158,38 @@ def test_mirror_failure_becomes_repair_issue(cat):
     fi.plan_and_file(gh, cat, {"changed": []}, fi.merge_mirror_failures({"results": []}, rep))
     assert len(gh.actions) == 1 and gh.actions[0]["labels"] == ["needs-repair"]
     assert "mirror_ingest" in gh.actions[0]["body"] and "odc mirror census-pep" in gh.actions[0]["body"]
+
+
+def test_alternating_failures_comment_once_each(cat):
+    """Monitor and mirror report different output for one source; neither may re-comment once it has been posted."""
+    sid = "census-acs-summary-file"
+    a, b = _contract_report([sid]), _contract_report([sid])
+    b["results"][0]["cases"][0]["message"] = "HTTP 403"
+    gh = fi.DryRun()
+    fi.plan_and_file(gh, cat, {"changed": []}, a)
+    created = gh.actions[0]
+    issue = {"number": 7, "title": created["title"], "body": created["body"]}
+    gh2 = fi.DryRun({"needs-repair": [issue]})
+    fi.plan_and_file(gh2, cat, {"changed": []}, b)
+    assert [x["action"] for x in gh2.actions] == ["comment"]
+    gh3 = fi.DryRun({"needs-repair": [issue]})
+    gh3.comments = lambda n: [{"body": gh2.actions[0]["body"]}]
+    for rep in (a, b):
+        fi.plan_and_file(gh3, cat, {"changed": []}, rep)
+    assert gh3.actions == []
+
+
+def test_degraded_source_gets_no_followups(cat):
+    sid = "census-acs-summary-file"
+    entry = dict(cat.get(sid), status="degraded")
+
+    class C:
+        entries = {**cat.entries, sid: entry}
+
+    rep = _contract_report([sid])
+    gh = fi.DryRun({"needs-repair": [{"number": 7, "title": f"[{sid}] needs repair: x", "body": "old"}]})
+    fi.plan_and_file(gh, C, {"changed": []}, rep)
+    assert gh.actions == []
+    gh2 = fi.DryRun()  # no open issue yet: still created
+    fi.plan_and_file(gh2, C, {"changed": []}, rep)
+    assert [x["action"] for x in gh2.actions] == ["create"]
