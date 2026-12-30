@@ -9,7 +9,8 @@ Rules (see docs/POLICY.md and docs/RUNBOOKS.md):
 * One OPEN issue per (source, label). Titles start with "[<source_id>]"; that
   prefix plus the label is the dedup key. Existing issue -> add a comment,
   but only if the fingerprint of the new information differs from the last
-  one posted (hidden ``<!-- odc-fp:... -->`` marker), so daily runs don't spam.
+  one already posted on it (hidden ``<!-- odc-fp:... -->`` markers), so daily runs don't spam. Sources already
+  `degraded` get no follow-up comments on their open issue (the problem is known and recorded).
 * Labels: source-changed, needs-repair, needs-human.
 * If many sources fail at once (>= SYSTEMIC_MIN sources AND >= SYSTEMIC_FRACTION
   of those checked), that is probably our bug or the CI network, not N
@@ -122,20 +123,22 @@ def marker(source_id: str, label: str, f: str) -> str:
     return f"<!-- odc:source={source_id} label={label} -->\n<!-- odc-fp:{f} -->"
 
 
-def last_fp(gh, issue: dict) -> str | None:
+def seen_fps(gh, issue: dict) -> set[str]:
+    """Every fingerprint already posted on the issue. Compared as a set, not just the latest: the daily monitor and
+    the nightly mirror run report different failure output for the same source, and comparing only the latest made
+    them alternate and comment twice a day."""
     texts = [issue.get("body") or ""] + [c.get("body") or "" for c in gh.comments(issue["number"])]
-    found = None
-    for t in texts:
-        m = re.findall(r"<!-- odc-fp:([0-9a-f]+) -->", t)
-        if m:
-            found = m[-1]
-    return found
+    return {f for t in texts for f in re.findall(r"<!-- odc-fp:([0-9a-f]+) -->", t)}
 
 
-def upsert(gh, label: str, source_id: str, title: str, body: str, comment_body: str, f: str, index: dict) -> str:
+def upsert(gh, label: str, source_id: str, title: str, body: str, comment_body: str, f: str, index: dict,
+           quiet: bool = False) -> str:
+    """quiet: the problem is already known (source is `degraded`): keep an open issue but post no follow-ups."""
     existing = index.get((label, source_id))
     if existing:
-        if last_fp(gh, existing) == f:
+        if quiet:
+            return f"known (degraded) #{existing['number']}"
+        if f in seen_fps(gh, existing):
             return f"unchanged #{existing['number']}"
         gh.comment(existing["number"], comment_body + "\n\n" + marker(source_id, label, f))
         return f"commented #{existing['number']}"
@@ -285,7 +288,8 @@ def plan_and_file(gh, cat: Catalog | None, changes: dict, contracts: dict) -> li
                     "u": (u or {}).get("kind")})
             kinds = sorted({x["kind"] for x in (c or {}).get("cases", []) if not x["passed"]} | ({u["kind"]} if u else set()))
             title = f"[{sid}] needs repair: {', '.join(kinds)} failure"
-            log.append(f"needs-repair {sid}: " + upsert(gh, "needs-repair", sid, title, body, comment, f, idx))
+            quiet = (entries.get(sid) or {}).get("status") == "degraded"
+            log.append(f"needs-repair {sid}: " + upsert(gh, "needs-repair", sid, title, body, comment, f, idx, quiet))
 
     for c in changes.get("changed", []):
         sid = c["source_id"]
