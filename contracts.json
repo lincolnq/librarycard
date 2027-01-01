@@ -1,0 +1,165 @@
+{
+  "generated_at": "2027-01-01T18:19:54+00:00",
+  "sources_tested": 6,
+  "sources_failed": 0,
+  "total_active_sources": 38,
+  "results": [
+    {
+      "source_id": "cms-medicare-geographic-variation",
+      "status": "healthy",
+      "status_since": "2026-11-24",
+      "passed": true,
+      "cases": [
+        {
+          "source_id": "cms-medicare-geographic-variation",
+          "case": "delaware_counties_2022",
+          "passed": true,
+          "kind": null,
+          "message": "ok",
+          "seconds": 0.35,
+          "rows": 4
+        },
+        {
+          "source_id": "cms-medicare-geographic-variation",
+          "case": "states_2019_all_ages",
+          "passed": true,
+          "kind": null,
+          "message": "ok",
+          "seconds": 0.79,
+          "rows": 55
+        }
+      ]
+    },
+    {
+      "source_id": "county-health-rankings",
+      "status": "healthy",
+      "status_since": "2026-11-24",
+      "passed": true,
+      "cases": [
+        {
+          "source_id": "county-health-rankings",
+          "case": "dane_county_wi_2025",
+          "passed": true,
+          "kind": null,
+          "message": "ok",
+          "seconds": 0.54,
+          "rows": 1
+        }
+      ]
+    },
+    {
+      "source_id": "dhs-program-indicators",
+      "status": "healthy",
+      "status_since": "2026-11-30",
+      "passed": true,
+      "cases": [
+        {
+          "source_id": "dhs-program-indicators",
+          "case": "kenya_under5_mortality_national_history",
+          "passed": true,
+          "kind": null,
+          "message": "ok",
+          "seconds": 0.63,
+          "rows": 12
+        },
+        {
+          "source_id": "dhs-program-indicators",
+          "case": "kenya_2022_stunting_subnational",
+          "passed": true,
+          "kind": null,
+          "message": "ok",
+          "seconds": 0.28,
+          "rows": 54
+        },
+        {
+          "source_id": "dhs-program-indicators",
+          "case": "nigeria_2018_vaccination_by_wealth_iso3",
+          "passed": true,
+          "kind": null,
+          "message": "ok",
+          "seconds": 0.12,
+          "rows": 5
+        }
+      ]
+    },
+    {
+      "source_id": "eac-eavs",
+      "status": "healthy",
+      "status_since": "2026-11-24",
+      "passed": true,
+      "cases": [
+        {
+          "source_id": "eac-eavs",
+          "case": "california_2024_core_items",
+          "passed": true,
+          "kind": null,
+          "message": "ok",
+          "seconds": 0.68,
+          "rows": 58
+        },
+        {
+          "source_id": "eac-eavs",
+          "case": "delaware_2020_counties",
+          "passed": true,
+          "kind": null,
+          "message": "ok",
+          "seconds": 0.56,
+          "rows": 3
+        }
+      ]
+    },
+    {
+      "source_id": "fec-all-candidates",
+      "status": "healthy",
+      "status_since": "2026-11-24",
+      "passed": true,
+      "cases": [
+        {
+          "source_id": "fec-all-candidates",
+          "case": "ny_house_2024",
+          "passed": true,
+          "kind": null,
+          "message": "ok",
+          "seconds": 0.67,
+          "rows": 195
+        },
+        {
+          "source_id": "fec-all-candidates",
+          "case": "senate_2020_big_spenders",
+          "passed": true,
+          "kind": null,
+          "message": "ok",
+          "seconds": 0.67,
+          "rows": 14
+        }
+      ]
+    },
+    {
+      "source_id": "fec-individual-contributions",
+      "status": "healthy",
+      "status_since": "2026-11-25",
+      "passed": true,
+      "cases": [
+        {
+          "source_id": "fec-individual-contributions",
+          "case": "vt_early_october_2024",
+          "passed": true,
+          "kind": null,
+          "message": "ok",
+          "seconds": 3.5,
+          "rows": 40
+        },
+        {
+          "source_id": "fec-individual-contributions",
+          "case": "actblue_earmarks_july_2024",
+          "passed": true,
+          "kind": null,
+          "message": "ok",
+          "seconds": 3.88,
+          "rows": 20
+        }
+      ]
+    }
+  ],
+  "quarantine_overdue": []
+}
